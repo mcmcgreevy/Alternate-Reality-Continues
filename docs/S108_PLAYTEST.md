@@ -1,6 +1,6 @@
 # S108 focused playtest
 
-Build: `codex/s108-city-map-corrections`, November 28, 2026. Status: not yet run by the player. Allow about 10–15 minutes.
+Build: `codex/s108-city-map-corrections`, November 28, 2026. Status: checkpoints 1–8 passed November 29; save/restart and return-route acceptance pending. Allow about 10–15 minutes.
 
 ## Start safely
 
@@ -21,7 +21,7 @@ Choose **1–8** to replace only the isolated S108 test save with that checkpoin
 | 7 | 30N 27E | South | Restored wall |
 | 8 | 29N 27E | North | Restored wall, opposite side |
 
-For **1–6**: after F9, verify a closed door is visible and W cannot cross it. Press E, then W; the doorway should open and allow travel. Turn around; that approached face starts closed independently, so open it with E before returning. Record any invisible wall, incorrect door appearance or unexpected movement.
+For **1–6**: after F9, verify a closed door is visible and W cannot cross it. Press E, then W; the doorway should open and allow travel. Turn around; that approached face starts closed independently, so open it with E before returning. Once both sides have been opened, both remain open on subsequent crossings. Doors do not automatically close behind you; the initially closed reverse face can give that impression. Record any invisible wall, incorrect door appearance or unexpected movement.
 
 For **7–8**: verify a solid wall. W must not cross it, and E must not turn it into an opening. The intentionally stale save keys must not bypass it.
 
@@ -32,3 +32,7 @@ For **7–8**: verify a solid wall. W must not cross it, and E must not turn it 
 3. Take the existing northern Dungeon excursion and return. Confirm the Dungeon remains dark in the distance, SPD remains visible and the City return still works. The automated suite covers every newly accessible cell, both tavern cells, the south exit and the unchanged southeast behavior; no need to walk to the southeast corner solely for this test.
 
 Report the build/branch, checkpoint numbers passed, save/restart and return-route results, plus any failure's coordinates, facing and screenshot. S108 remains in Playtest until these results are accepted. No full rerun of the prior sprint checklist is required.
+
+## Player results — November 29, 2026
+
+Checkpoints 1–6 pass: each approached face initially blocks, opens normally and permits crossing. After opening both faces, subsequent crossings leave them open, matching the independent persistent face-state contract. Checkpoints 7–8 work as expected. Save/restart, return-route and Dungeon round-trip results remain unreported; S108 stays in Playtest. No behavior change requested or made.

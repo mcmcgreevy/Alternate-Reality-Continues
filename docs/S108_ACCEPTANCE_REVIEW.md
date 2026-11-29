@@ -36,3 +36,7 @@ No production save/door check was weakened to make tests pass. The new test init
 ## Manual handoff
 
 Use [the S108 playtest](S108_PLAYTEST.md) and `Play-S108.cmd`. The eight checkpoints are intentionally stale-key legacy saves in a dedicated folder. Final closure and merge wait for the player's route/visual acceptance and resolution of any findings.
+
+## Manual progress — November 29, 2026
+
+Player confirms all eight boundary checkpoints pass. Doors retain independent opened state on each approached face; after both faces are opened, neither auto-closes. Wall checkpoints behave as expected. Save/restart and return-route/Dungeon acceptance remain pending; no merge or story closure.
