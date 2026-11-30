@@ -1,5 +1,9 @@
 # S06 movement implementation and acceptance
 
+## Final acceptance — November 30, 2026
+
+The user reports all tests pass for build `3f5056c`. The focused movement playtest is accepted, completing S06 acceptance alongside the approved calibration and automated evidence. Earlier pending statements below are historical and superseded. No gameplay changes follow this acceptance.
+
 November 30, 2026. Baseline: accepted main `f837355` (S108). Work branch: `codex/s06-movement-acceptance`. Calibration/control decision accepted; automated checks and final focused player acceptance are recorded below. S06 is not complete until the new timing correction's handoff is accepted.
 
 ## Source and approved calibration

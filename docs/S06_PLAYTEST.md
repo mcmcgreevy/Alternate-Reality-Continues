@@ -1,5 +1,9 @@
 # S06 focused movement playtest
 
+## Final acceptance — November 30, 2026
+
+The user reports all tests pass for build `3f5056c`. The focused movement playtest is accepted, completing S06 acceptance alongside the approved calibration and automated evidence. Earlier pending statements below are historical and superseded. No gameplay changes follow this acceptance.
+
 November 30, 2026. Branch: `codex/s06-movement-acceptance`. Not yet run by the player. Allow about 3–5 minutes. This checks the build after a timing correction; the chosen movement pace and tile completion have already been approved.
 
 Close the game and run **Play-S06.cmd**. This uses `tools/appdata-s06-playtest`, separate from your regular, S108 and previous sprint saves. Start at the tavern and choose **3** to leave. Find a clear stretch of street; use Tab if helpful.
