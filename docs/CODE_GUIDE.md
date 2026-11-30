@@ -176,3 +176,7 @@ Dungeon distance follow-up (2026-11-28): `original_view.gd` retains a reusable C
 ## City inventory audit tooling
 
 `tools/audit_s05_inventory.py` reconstructs 81 equal-location-code components from the unchanged game map and cross-checks canonical occurrences, candidate identity and live issue ownership. It produces the `docs/s05/identity-*` ledgers; these are development evidence, not runtime map inputs. Refresh the ignored issue snapshot before running as described in `docs/S05_ACCEPTANCE_REVIEW.md`. The historical 78-component ledger omitted the three gate components and is not the current inventory authority.
+
+## Frame movement and timed Speed changes
+
+`OriginalWorld.advance_movement_clock()` advances the ordinary clock once and integrates walking units using ordered Speed-action timestamps and the initial conversion remainder. `main.gd` passes those units to the current stride. At most one cell is committed per frame; excess movement is discarded, not simulation time. Completed arrivals use `_move_to_next_cell()` even if Speed becomes zero later in the same frame. Future timer actions beyond the current Speed-bonus contract require extending the integration evidence. `test_movement_acceptance.gd` covers frame rates, expiry and restore/input boundaries.
