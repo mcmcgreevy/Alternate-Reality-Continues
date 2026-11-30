@@ -1,5 +1,9 @@
 # S108 implementation and acceptance
 
+## Final acceptance — November 30, 2026
+
+The player confirms the final Dungeon check works properly. Together with the accepted doors, walls, save and return checks, all S108 manual acceptance is complete. Earlier pending/reopened statements below are historical and superseded. S108 is accepted for closure and integration. The broader door-closing policy remains S112 and is not part of this acceptance.
+
 November 28, 2026. Implemented on `codex/s108-city-map-corrections`. Automated acceptance passes; manual route/visual acceptance remains pending. S108 is not Done and this gameplay branch is not merged.
 
 ## Door behavior follow-up — November 29
