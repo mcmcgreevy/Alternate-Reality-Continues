@@ -29,3 +29,7 @@ Regression checks cover opening from either side, immediate return without anoth
 ## Acceptance status
 
 Checkpoints 1–6 are reopened for the corrected shared-door behavior. Wall checkpoints 7–8 remain accepted. Save/restart and the return-route/Dungeon checks remain pending as previously reported. S108 and draft PR #149 stay open and unmerged until the updated player acceptance is complete.
+
+## Broader reconciliation follow-up
+
+[S112 #150](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/150) tracks consistent ordinary two-way door state and explicit decisions on whether, how and when doors close, including controls/triggers, timing, occupancy and persistence. No closing policy has been approved. This remains outside S108 and the committed sprint.
