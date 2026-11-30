@@ -59,3 +59,7 @@ This decision establishes direction; it does not claim those systems have alread
 ## Playtest UI choices — 2026-11-27
 
 User approved always displaying SPD in the remake HUD. The underlying historical reveal flag remains intact for saves and rules. Dungeon geometry beyond the rendered neighborhood uses black background/fog without City sky contribution.
+
+## Approved S108 ordinary-door interaction — November 29, 2026
+
+The three confirmed two-way S108 doorways use one persistent open state: E from either side opens the doorway for both directions, retained through crossing and save/load. This is an explicitly approved remake choice, not verified ST persistence behavior. Other directional, secret and service boundaries are unchanged. Evidence, limits and migration: [S108 door reconciliation](S108_DOOR_BEHAVIOR.md).

@@ -1,0 +1,553 @@
+{
+  "source_sha256": "8dcd198113217567d412f50af3ce7b2dd33a8981d14a8cde5b8545b319e56190",
+  "entry": "module05 $1058",
+  "stop_before": [
+    "module05 $10a8 arrival handling",
+    "module05 $10f0 blocked continuation"
+  ],
+  "cases": [
+    {
+      "face": 0,
+      "crossed": true,
+      "coordinate_before": 20,
+      "coordinate_after": 19,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "107a",
+        "107c",
+        "1098",
+        "109c",
+        "10a0",
+        "10a4",
+        "10a8"
+      ],
+      "writes": [
+        {
+          "a5_offset": 6196,
+          "size": 2,
+          "value": 19
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 1,
+      "crossed": true,
+      "coordinate_before": 20,
+      "coordinate_after": 19,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "107a",
+        "107c",
+        "107e",
+        "1082",
+        "1084",
+        "108a",
+        "1092",
+        "1098",
+        "109c",
+        "10a0",
+        "10a4",
+        "10a8"
+      ],
+      "writes": [
+        {
+          "a5_offset": -18056,
+          "size": 1,
+          "value": 8
+        },
+        {
+          "a5_offset": -18087,
+          "size": 1,
+          "value": 16
+        },
+        {
+          "a5_offset": 6196,
+          "size": 2,
+          "value": 19
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 2,
+      "crossed": true,
+      "coordinate_before": 20,
+      "coordinate_after": 19,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "107a",
+        "107c",
+        "107e",
+        "1082",
+        "1084",
+        "108a",
+        "1092",
+        "1098",
+        "109c",
+        "10a0",
+        "10a4",
+        "10a8"
+      ],
+      "writes": [
+        {
+          "a5_offset": -18056,
+          "size": 1,
+          "value": 8
+        },
+        {
+          "a5_offset": -18087,
+          "size": 1,
+          "value": 16
+        },
+        {
+          "a5_offset": 6196,
+          "size": 2,
+          "value": 19
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 3,
+      "crossed": true,
+      "coordinate_before": 20,
+      "coordinate_after": 19,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "107a",
+        "107c",
+        "107e",
+        "1082",
+        "1084",
+        "108a",
+        "1092",
+        "1098",
+        "109c",
+        "10a0",
+        "10a4",
+        "10a8"
+      ],
+      "writes": [
+        {
+          "a5_offset": -18056,
+          "size": 1,
+          "value": 8
+        },
+        {
+          "a5_offset": -18087,
+          "size": 1,
+          "value": 16
+        },
+        {
+          "a5_offset": 6196,
+          "size": 2,
+          "value": 19
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 4,
+      "crossed": true,
+      "coordinate_before": 20,
+      "coordinate_after": 19,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "107a",
+        "107c",
+        "107e",
+        "1082",
+        "1084",
+        "108a",
+        "1092",
+        "1098",
+        "109c",
+        "10a0",
+        "10a4",
+        "10a8"
+      ],
+      "writes": [
+        {
+          "a5_offset": -18056,
+          "size": 1,
+          "value": 8
+        },
+        {
+          "a5_offset": -18087,
+          "size": 1,
+          "value": 16
+        },
+        {
+          "a5_offset": 6196,
+          "size": 2,
+          "value": 19
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 5,
+      "crossed": true,
+      "coordinate_before": 20,
+      "coordinate_after": 19,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "107a",
+        "107c",
+        "107e",
+        "1082",
+        "108c",
+        "1092",
+        "1098",
+        "109c",
+        "10a0",
+        "10a4",
+        "10a8"
+      ],
+      "writes": [
+        {
+          "a5_offset": -18056,
+          "size": 1,
+          "value": 9
+        },
+        {
+          "a5_offset": -18087,
+          "size": 1,
+          "value": 16
+        },
+        {
+          "a5_offset": 6196,
+          "size": 2,
+          "value": 19
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 6,
+      "crossed": true,
+      "coordinate_before": 20,
+      "coordinate_after": 19,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "107a",
+        "107c",
+        "107e",
+        "1082",
+        "108c",
+        "1092",
+        "1098",
+        "109c",
+        "10a0",
+        "10a4",
+        "10a8"
+      ],
+      "writes": [
+        {
+          "a5_offset": -18056,
+          "size": 1,
+          "value": 9
+        },
+        {
+          "a5_offset": -18087,
+          "size": 1,
+          "value": 16
+        },
+        {
+          "a5_offset": 6196,
+          "size": 2,
+          "value": 19
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 7,
+      "crossed": false,
+      "coordinate_before": 20,
+      "coordinate_after": 20,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "106c",
+        "1070",
+        "1076",
+        "10f0"
+      ],
+      "writes": [
+        {
+          "a5_offset": 6202,
+          "size": 2,
+          "value": 0
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 8,
+      "crossed": false,
+      "coordinate_before": 20,
+      "coordinate_after": 20,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "106c",
+        "1070",
+        "1076",
+        "10f0"
+      ],
+      "writes": [
+        {
+          "a5_offset": 6202,
+          "size": 2,
+          "value": 0
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 9,
+      "crossed": false,
+      "coordinate_before": 20,
+      "coordinate_after": 20,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "106c",
+        "1070",
+        "1076",
+        "10f0"
+      ],
+      "writes": [
+        {
+          "a5_offset": 6202,
+          "size": 2,
+          "value": 0
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 10,
+      "crossed": false,
+      "coordinate_before": 20,
+      "coordinate_after": 20,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "106c",
+        "1070",
+        "1076",
+        "10f0"
+      ],
+      "writes": [
+        {
+          "a5_offset": 6202,
+          "size": 2,
+          "value": 0
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 11,
+      "crossed": false,
+      "coordinate_before": 20,
+      "coordinate_after": 20,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "106c",
+        "1070",
+        "1076",
+        "10f0"
+      ],
+      "writes": [
+        {
+          "a5_offset": 6202,
+          "size": 2,
+          "value": 0
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 12,
+      "crossed": false,
+      "coordinate_before": 20,
+      "coordinate_after": 20,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "106c",
+        "1070",
+        "1076",
+        "10f0"
+      ],
+      "writes": [
+        {
+          "a5_offset": 6202,
+          "size": 2,
+          "value": 0
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 13,
+      "crossed": false,
+      "coordinate_before": 20,
+      "coordinate_after": 20,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "106c",
+        "1070",
+        "1076",
+        "10f0"
+      ],
+      "writes": [
+        {
+          "a5_offset": 6202,
+          "size": 2,
+          "value": 0
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 14,
+      "crossed": false,
+      "coordinate_before": 20,
+      "coordinate_after": 20,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "106c",
+        "1070",
+        "1076",
+        "10f0"
+      ],
+      "writes": [
+        {
+          "a5_offset": 6202,
+          "size": 2,
+          "value": 0
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    },
+    {
+      "face": 15,
+      "crossed": false,
+      "coordinate_before": 20,
+      "coordinate_after": 20,
+      "trace": [
+        "1058",
+        "105c",
+        "1060",
+        "1062",
+        "1066",
+        "106a",
+        "106c",
+        "1070",
+        "1076",
+        "10f0"
+      ],
+      "writes": [
+        {
+          "a5_offset": 6202,
+          "size": 2,
+          "value": 0
+        }
+      ],
+      "view_face_unchanged": true,
+      "module_and_map_bytes_unchanged": true
+    }
+  ],
+  "conclusion": "This branch crosses face 3 without a separate open flag and does not rewrite the source face. The remake directional open-key model is not established by this evidence.",
+  "limits": "Isolated branch with initialized movement registers; excludes earlier input, arrival callbacks and rendering. Does not prove full-game animation, automatic closing or persistent state elsewhere."
+}
