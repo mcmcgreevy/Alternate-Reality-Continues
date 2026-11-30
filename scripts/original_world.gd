@@ -138,7 +138,7 @@ func door_key(cell_position: Vector2i, direction_index: int) -> String:
 	return "%s:%d,%d:%d" % [chapter, cell_position.x, cell_position.y, direction_index]
 
 func door_open(cell_position: Vector2i, direction_index: int) -> bool:
-	return doors.get(door_key(cell_position, direction_index), false)
+	return doors.get(CityGeometry.open_state_key(door_key(cell_position, direction_index)), false)
 
 func in_tavern() -> bool:
 	return chapter == "city" and position in TAVERN_CELLS
@@ -321,8 +321,9 @@ func interact() -> void:
 		return
 	var boundary_code := edge(position, facing)
 	if examinable_boundary(position, facing):
-		doors[door_key(position, facing)] = true
-		# Store only the approached face: one-way boundaries must stay one-way.
+		# Only S108's three confirmed ordinary doors share state. Access still
+		# checks the approached boundary; other/one-way faces remain independent.
+		doors[CityGeometry.open_state_key(door_key(position, facing))] = true
 		revision += 1
 		journal = "A concealed passage opens." if boundary_code in [5, 6] else "The door opens."
 		return
@@ -589,7 +590,7 @@ func _validated_save(input: Variant) -> Dictionary:
 	if not CharacterStats.integer_value(save_data.get("version"), 9) or save_data.version < 3:
 		return {}
 	if save_data.version == 9:
-		if not CharacterStats.integer_value(save_data.get("city_geometry_revision"), CityGeometry.REVISION) or save_data.city_geometry_revision != CityGeometry.REVISION:
+		if not CharacterStats.integer_value(save_data.get("city_geometry_revision"), CityGeometry.REVISION) or save_data.city_geometry_revision < 1:
 			return {}
 	elif save_data.has("city_geometry_revision"):
 		return {} # Do not reinterpret a downgraded revision-aware save as legacy.
