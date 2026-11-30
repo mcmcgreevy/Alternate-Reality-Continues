@@ -63,3 +63,7 @@ User approved always displaying SPD in the remake HUD. The underlying historical
 ## Approved S108 ordinary-door interaction — November 29, 2026
 
 The three confirmed two-way S108 doorways use one persistent open state: E from either side opens the doorway for both directions, retained through crossing and save/load. This is an explicitly approved remake choice, not verified ST persistence behavior. Other directional, secret and service boundaries are unchanged. Evidence, limits and migration: [S108 door reconciliation](S108_DOOR_BEHAVIOR.md).
+
+## Approved S06 movement calibration — November 30, 2026
+
+The user chose to keep the playtested pace (six walking units per tile, approximately one real second at starting Speed 13) and finish the active tile after releasing movement without starting another. Apply the same calibration in City and Dungeon. These are approved remake choices, not measured ST tile timing. The documented ST walking-rate formula and 15x ordinary clock remain authoritative. See [S06 acceptance](S06_ACCEPTANCE_REVIEW.md).

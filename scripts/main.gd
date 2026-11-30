@@ -67,8 +67,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	rain_time = fmod(rain_time + delta, 60.0)
 	if application_focused and not show_chapters:
-		world.advance_real_seconds(delta)
-		advance_held_movement(delta)
+		var elapsed: Dictionary = world.advance_movement_clock(delta)
+		if elapsed.ok:
+			advance_held_movement(delta, elapsed.walking_units)
 	weather_effects.advance(world, delta, music.muted)
 	first_person.sync(world)
 	update_guide()
@@ -110,10 +111,10 @@ func perform_movement(key_code: int) -> bool:
 
 ## A tap completes one stride. Release cancels subsequent strides, not the current
 ## one. Discard excess travel delta after arrival so a stalled frame cannot skip cells.
-func advance_held_movement(delta: float) -> void:
+func advance_held_movement(delta: float, walking_units: float = -1.0) -> void:
 	var revision_before: int = world.revision
 	if world.is_travelling():
-		if not world.advance_travel(delta):
+		if not world.advance_travel(delta, walking_units):
 			return
 		music.set_tavern(world.in_tavern())
 		if world.revision != revision_before or world.position == Vector2i(49, 3):

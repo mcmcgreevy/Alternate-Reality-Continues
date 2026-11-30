@@ -245,16 +245,19 @@ func begin_travel(direction: Vector2i) -> bool:
 
 ## Keep the committed cell until arrival. Links and tavern entry fire exactly once,
 ## at the destination center; neither rendering nor the map can trigger them.
-func advance_travel(real_seconds: float) -> bool:
+func advance_travel(real_seconds: float, walking_units: float = -1.0) -> bool:
 	if not is_travelling():
 		return false
-	travel_progress = minf(1.0, travel_progress + real_seconds * walking_speed() / WALKING_UNITS_PER_TILE)
+	var distance_units := real_seconds * walking_speed() if walking_units < 0.0 else walking_units
+	travel_progress = minf(1.0, travel_progress + distance_units / WALKING_UNITS_PER_TILE)
 	if travel_progress < 1.0:
 		return false
 	var completed_direction := travel_direction
 	travel_direction = Vector2i.ZERO
 	travel_progress = 0.0
-	move(completed_direction, false)
+	# Distance may have reached this center before an effect expired later in
+	# the frame. Do not discard that completed stride because the final rate is 0.
+	_move_to_next_cell(completed_direction, false)
 	return true
 
 func can_move(direction: Vector2i) -> bool:
@@ -275,7 +278,12 @@ func can_move(direction: Vector2i) -> bool:
 
 ## Direct model actions use the same travel duration as animated movement.
 func move(direction: Vector2i, charge_travel_time: bool = true) -> bool:
-	if walking_speed() == 0 or not can_move(direction):
+	if walking_speed() == 0:
+		return false
+	return _move_to_next_cell(direction, charge_travel_time)
+
+func _move_to_next_cell(direction: Vector2i, charge_travel_time: bool) -> bool:
+	if not can_move(direction):
 		return false
 	position += direction
 	if charge_travel_time:
@@ -360,6 +368,31 @@ func advance_real_seconds(real_seconds: float, mode: String = "ordinary") -> Dic
 	if not _bind_effect_clock():
 		return game_clock.rejected("Effect clock is busy or requires rebinding.")
 	return EffectClock.new(self, journey_effects.runtime).advance_real_seconds(real_seconds, mode)
+
+## Charge one ordinary frame and integrate walking distance across timed Speed
+## actions. Applying the final rate to the entire frame loses pre-expiry motion.
+## The supported timer actions affect speed_bonus; their ordered trace carries
+## the value after each action. Future non-Speed actions need their own contract.
+func advance_movement_clock(real_seconds: float) -> Dictionary:
+	var walking_character := character.duplicate(true)
+	var start_game_microseconds := game_time_boundary()
+	var start_remainder: float = game_clock.conversion_remainder
+	var result := advance_real_seconds(real_seconds)
+	if not result.ok:
+		return result
+	var previous_real_seconds := 0.0
+	var walking_units := 0.0
+	var game_microseconds_per_real_second := float(GameClock.ORDINARY_RATE * GameClock.GAME_MICROSECONDS_PER_SECOND)
+	for entry in result.trace:
+		if entry.kind != "action":
+			continue
+		var action_real_seconds := clampf((float(entry.at - start_game_microseconds) - start_remainder) / game_microseconds_per_real_second, 0.0, real_seconds)
+		walking_units += (action_real_seconds - previous_real_seconds) * CharacterStats.walking_speed(walking_character)
+		walking_character.speed_bonus = entry.bonus
+		previous_real_seconds = action_real_seconds
+	walking_units += (real_seconds - previous_real_seconds) * CharacterStats.walking_speed(walking_character)
+	result["walking_units"] = walking_units
+	return result
 
 ## Adapter-only commit: conversion/effects have already been validated. Calling
 ## the public elapsed method here would recurse and execute the interval twice.

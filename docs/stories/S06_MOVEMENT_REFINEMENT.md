@@ -1,4 +1,6 @@
 # S06 — Speed and incremental travel
+
+November 30 update: integrated movement is on main; the user explicitly approved the current pace and active-tile completion. New acceptance checks exposed and corrected frame-spanning effect expiry. See [S06 acceptance](../S06_ACCEPTANCE_REVIEW.md). Earlier uncommitted/pending-calibration statements below are historical. Final focused playtest remains pending.
 Parent: F06 (#13). Refined 2026-11-22. Awaiting user movement feedback and calibration disposition; no new code authorized.
 
 ## Existing evidence
