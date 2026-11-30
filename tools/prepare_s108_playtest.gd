@@ -3,7 +3,7 @@ extends SceneTree
 const World = preload("res://scripts/original_world.gd")
 const Geometry = preload("res://scripts/city_geometry.gd")
 const CHECKPOINTS := [[10,30,2], [10,31,0], [11,31,1], [12,31,3],
-	[10,32,1], [11,32,3], [26,34,2], [26,35,0]]
+	[10,32,1], [11,32,3], [26,34,2], [26,35,0], [49,3,1]]
 
 func _initialize() -> void:
 	var user_directory := OS.get_user_data_dir().replace("\\", "/")
@@ -23,7 +23,7 @@ func _initialize() -> void:
 	var world = World.new()
 	world.position = Vector2i(location[0], location[1])
 	world.facing = location[2]
-	world.flags.visited_dungeon = true # Guide these isolated fixtures back to the tavern.
+	world.flags.visited_dungeon = checkpoint != 9 # Door fixtures return home; checkpoint 9 starts the Dungeon trip.
 	var fixture: Dictionary = world.save_snapshot()
 	fixture.version = 8
 	fixture.erase("city_geometry_revision")

@@ -48,3 +48,7 @@ The player's checkpoints 1–6 revealed an incoherent two-face opening requireme
 ## November 29 regression validation
 
 After the shared-door correction, all seven focused suites pass: City geometry/migration (391 checks), persistence, original route, hold movement, journey effects, calendar/persistence integration and City environment. The ST candidate probe passes all 16 face cases with its stated local-branch limitations. No additional map payload changed. Existing environment exit cleanup warnings remain.
+
+## Player acceptance — November 30, 2026
+
+Doors, walls, save and return confirmed working. Dungeon round trip remains unreported because the original fixture marked the excursion visited/completed. Added isolated checkpoint 9 at the northern City entrance for a direct E-to-enter/E-to-return retest. No game behavior changed; this fixes the test setup and instructions. S108 stays open and unmerged pending that result.
