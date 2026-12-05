@@ -25,9 +25,13 @@ func run() -> void:
 	music.seek(60.0)
 	await create_timer(0.1).timeout
 	var before: float = music.song_time()
+	var switch_started_microseconds := Time.get_ticks_usec()
 	music.toggle_vocals()
 	await create_timer(0.1).timeout
-	check(music.song_time() >= before - 0.05 and music.song_time() < before + 0.5, "Vocal switch preserves playhead")
+	# SceneTree timers resume on a frame, which can arrive well after 0.1 seconds
+	# under load. Compare the independent audio clock with actual elapsed time.
+	var switch_elapsed_seconds := (Time.get_ticks_usec() - switch_started_microseconds) / 1000000.0
+	check(absf((music.song_time() - before) - switch_elapsed_seconds) < 0.25, "Vocal switch preserves playhead")
 	check(music.synchronized.get_sync_stream_volume(0) <= -80 and music.synchronized.get_sync_stream_volume(1) == 0, "Instrumental only, without double mixing")
 	check(music.subtitles_enabled, "Vocal toggle leaves subtitles enabled")
 	music.seek(Music.LENGTH - 0.15)

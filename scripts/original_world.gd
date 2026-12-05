@@ -101,8 +101,8 @@ func displayed_hit_points() -> int:
 func primary_stats_text() -> String:
 	var text := "STR %d     STA %d" % [stat_snapshot("strength").displayed, stat_snapshot("stamina").displayed]
 	var speed := stat_snapshot("speed")
-	# Remake HUD choice: show Speed even before a historical reveal event.
-	if speed.ok:
+	# Speed's view is always hidden under the approved remake UI policy.
+	if speed.ok and speed.visible:
 		text += "  SPD %d" % speed.displayed
 	return text
 

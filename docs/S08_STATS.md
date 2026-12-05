@@ -1,5 +1,7 @@
 # S08 — Primary and secondary stat model
 
+December 5, 2026 presentation override: user requires Speed always hidden. `primary_snapshot("speed").visible` is now false even when the retained legacy `speed_revealed` field is true. Arithmetic, effect behavior and saved values remain unchanged. This supersedes the reveal-dependent UI descriptions below, which document the historical S08 contract.
+
 Completed 2026-11-20 for the shared stat representation and action interface.
 This is not completion of combat, metabolism, character creation or spell content.
 

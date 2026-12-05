@@ -106,7 +106,7 @@ Menu: Character.
 
 ### F07 — Creation
 
-2026-11-22 refinement: [S07 source contract and initialization gaps](stories/S07_CREATION_REFINEMENT.md). Research-ready; full implementation remains gated.
+2026-12-05: S07 player tests accepted, final always-hidden SPD correction verified. [F07 acceptance](F07_ACCEPTANCE_REVIEW.md) reconciles the bounded feature criteria; integration pending. Historical refinement remains in [S07](stories/S07_CREATION_REFINEMENT.md).
 
 Parent: E03 · Milestone: M1 · Coverage: Not built · Source: [characterCreation](../assets/documentation/kroah-city-st-v2/characterCreation.html).
 
@@ -118,7 +118,7 @@ Acceptance: Extract creation rules and initial state; test valid ranges and dete
 
 Parent: E03 · Milestone: M1 · Coverage: Prototype · Source: [characterStats](../assets/documentation/kroah-city-st-v2/characterStats.html).
 
-**S08:** As a player, my abilities reflect base values, temporary effects and earned changes. Completed; [implementation and acceptance](S08_STATS.md). F08 still needs bounded feature-level acceptance reconciliation; do not duplicate creation/metabolism/combat work here.
+**S08:** As a player, my abilities reflect base values, temporary effects and earned changes. Completed; [implementation and acceptance](S08_STATS.md). [F08 bounded acceptance](F08_ACCEPTANCE_REVIEW.md) is satisfied December 5; integration pending. Creation/metabolism/combat retain their own owners.
 
 S30 prerequisite: [S08-SPEED — typed Speed-bonus actions and fixtures](stories/S08_STAT_ACTION_INTERFACE.md). This narrow deliverable does not require completion of every stat system.
 

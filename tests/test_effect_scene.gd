@@ -20,11 +20,12 @@ func _initialize() -> void:
 
 func run() -> void:
 	scene = load("res://scenes/main.tscn").instantiate()
+	scene.start_at_title = false  # Existing-journey fixture; creation has its own suite.
 	root.add_child(scene)
 	scene.set_process(false)
 	scene.application_focused = true
 	key(KEY_F7)
-	check(scene.world.primary_stats_text().ends_with("SPD 18"), "F7 activates production effect and reveals effective Speed")
+	check(scene.world.stat_snapshot("speed").effective == 18 and not scene.world.primary_stats_text().contains("SPD"), "F7 activates production effect while SPD stays hidden")
 	check(scene.world.journal.contains("30 game minutes"), "Test activation explains duration")
 	scene._process(40)
 	check(scene.world.physical_speed_remaining_game_microseconds() == 20 * 60000000, "Real scene frames consume ten game minutes")
@@ -50,7 +51,7 @@ func run() -> void:
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://tools/reference/s31-restored-speed.png")
 	scene._process(80)
-	check(scene.world.primary_stats_text().ends_with("SPD 13") and scene.world.physical_speed_remaining_game_microseconds() == 0, "Resumed scene expires effect and updates HUD")
+	check(scene.world.stat_snapshot("speed").effective == 13 and not scene.world.primary_stats_text().contains("SPD") and scene.world.physical_speed_remaining_game_microseconds() == 0, "Resumed scene expires effect while SPD stays hidden")
 	key(KEY_F5)
 	key(KEY_F9)
 	check(scene.world.character.speed_bonus == 0 and scene.world.physical_speed_remaining_game_microseconds() == 0, "Saving/reloading after expiry cannot resurrect bonus")

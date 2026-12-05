@@ -40,7 +40,9 @@ static func primary_snapshot(character: Dictionary, stat: String) -> Dictionary:
 	var displayed: int = presentation.get(stat, effective)
 	return {"ok": true, "base": base, "bonus": int(bonus), "penalty": int(penalty),
 		"effective": effective, "displayed": displayed,
-		"visible": stat != "speed" or character.get("speed_revealed", false)}
+		# Approved remake UI policy: Speed stays hidden even for historical reveal
+		# state. Retain that saved field for compatibility, not player visibility.
+		"visible": stat != "speed"}
 
 static func walking_speed(character: Dictionary) -> int:
 	var speed := primary_snapshot(character, "speed")

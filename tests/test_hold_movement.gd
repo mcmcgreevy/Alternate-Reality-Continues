@@ -37,6 +37,7 @@ func corridor():
     check(false, 'Find real open corridor fixture')
 func run():
     scene = load('res://scenes/main.tscn').instantiate()
+    scene.start_at_title = false  # Existing-journey fixture; creation has its own suite.
     scene.controls_path = 'user://test_controls.cfg'
     DirAccess.remove_absolute(scene.controls_path)
     root.add_child(scene)

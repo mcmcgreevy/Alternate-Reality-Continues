@@ -16,6 +16,8 @@ Start with `project.godot`, which opens `scenes/main.tscn` and attaches `scripts
 | File | Owns |
 | --- | --- |
 | `scripts/main.gd` | Keyboard routing, held-key cadence, tavern menus, map/guide, HUD and foreground rain. |
+| `scripts/character_creation.gd` | Detached portal rolls, independent RNG, exact draw injection and real-time lane cadence. |
+| `scripts/new_journey.gd` | Complete validated new-world initialization at the Floating Gate; no save writes. |
 | `scripts/original_world.gd` | Authoritative current-game state, directional passage rules, transitions, services, game clock, weather schedule, pathfinding and save/load. |
 | `scripts/world.gd` | Shared character fields and cardinal step/turn helpers; also contains the legacy prototype's map and rules, overridden by OriginalWorld. |
 | `scripts/original_view.gd` | Local 3D geometry, camera placement, ceilings, weather/daylight lighting and source-edge visualization. |
@@ -159,7 +161,7 @@ Registration and queue validation precede mutation. Dispatch runs synchronously 
 
 ## S08 shared stat views and actions
 
-`character_stats.gd` separates fractional primary base, aggregate bonus/penalty, integer effective, displayed and visibility state. OriginalWorld exposes `stat_snapshot`, `set_stat_base`, `set_stat_modifiers`, `set_stat_display`, secondary access and `apply_stat_actions`. The latter accepts only ordered byte Speed-bonus Add/Sub; it validates an entire batch before mutation and never performs removal rollback. Existing `needs` owns hunger/thirst; missing creation/secondary values stay uninitialized. The HUD consumes displayed values and reveals Speed only when flagged. Version 6 uses full-precision JSON and validates detached character state; versions 3/4/5 migrate without truncating base fractions. Source/representation boundaries, deferred producers and the 107 focused checks are documented in `docs/S08_STATS.md`.
+`character_stats.gd` separates fractional primary base, aggregate bonus/penalty, integer effective, displayed and visibility state. OriginalWorld exposes `stat_snapshot`, `set_stat_base`, `set_stat_modifiers`, `set_stat_display`, secondary access and `apply_stat_actions`. The latter accepts only ordered byte Speed-bonus Add/Sub; it validates an entire batch before mutation and never performs removal rollback. Existing `needs` owns hunger/thirst; missing creation/secondary values stay uninitialized. The HUD consumes displayed values; Speed is always hidden under the December 5 presentation decision, even when the legacy reveal flag is set. Version 6 uses full-precision JSON and validates detached character state; versions 3/4/5 migrate without truncating base fractions. Source/representation boundaries, deferred producers and the 107 focused checks are documented in `docs/S08_STATS.md`.
 
 ## S30 timed-effect runtime
 
@@ -169,7 +171,7 @@ Registration and queue validation precede mutation. Dispatch runs synchronously 
 
 `journey_effects.gd` owns trusted, revisioned Physical Speed content, atomic grant/activation and validation of its bounded saved shapes. `OriginalWorld` owns the runtime and routes every elapsed-time entry point through `effect_clock_adapter.gd`; its internal `_advance_clock_only` avoids recursion and duplicate needs updates. Save versions 7 and 8 require effect payload version 1; versions 3â€“6 migrate to empty effect state. Loading reconstructs trusted records without replaying Add5 and commits only after all world/effect validation passes. F7 is a debug-only input using production activation; F5/F9 use the ordinary save handlers. See [S31 contract/tests](S31_ACCEPTANCE_REVIEW.md) and [F01 closure](F01_ACCEPTANCE_REVIEW.md). The earlier S30 handoff described the pre-integration boundary.
 
-Playtest presentation (2026-11-27): `original_world.gd` always includes SPD in the HUD as an approved remake choice, independent of the persisted reveal flag. `original_view.gd` removes sky contribution and fog illumination underground so finite geometry ends in black, restoring outdoor settings on return to City.
+Playtest presentation: the November 27 always-visible SPD choice was superseded November 30. The December 5 follow-up hides Speed unconditionally in player stat views in both chapters, preserving its values and legacy saved reveal flag. `original_view.gd` removes sky contribution and fog illumination underground so finite geometry ends in black, restoring outdoor settings on return to City.
 
 Dungeon distance follow-up (2026-11-28): `original_view.gd` retains a reusable City Sky resource but assigns it only outdoors. Detaching it indoors prevents the Compatibility renderer from drawing that sky beyond finite geometry despite black background/fog settings. `tests/test_dungeon_distance_render.gd` must run without `--headless`; it checks actual corridor pixels and City sky restoration.
 
@@ -180,3 +182,9 @@ Dungeon distance follow-up (2026-11-28): `original_view.gd` retains a reusable C
 ## Frame movement and timed Speed changes
 
 `OriginalWorld.advance_movement_clock()` advances the ordinary clock once and integrates walking units using ordered Speed-action timestamps and the initial conversion remainder. `main.gd` passes those units to the current stride. At most one cell is committed per frame; excess movement is discarded, not simulation time. Completed arrivals use `_move_to_next_cell()` even if Speed becomes zero later in the same frame. Future timer actions beyond the current Speed-bonus contract require extending the integration evidence. `test_movement_acceptance.gd` covers frame rates, expiry and restore/input boundaries.
+
+## S07 creation research
+
+Production S07 uses a title/name/portal state in `main.gd`. While active, the continuing world clock is paused and a separate world supplies the visual preview. Confirmation swaps a fully validated `new_journey.gd` candidate; cancellation discards the draft. Existing saves keep version 9. See [creation contract and isolated playtest](S07_CREATION.md). No full startup cinematic is included.
+
+S07 research: `tools/probe_s07_st_creation.py` checks the pinned module-06 hash and executes 21 unchanged-code fragment scenarios for initial values, untouched-state sentinels and portal selection phases. It emits a focused disassembly and `tests/fixtures/s07_st_creation_results.json`; see `docs/S07_ST_CREATION_RESEARCH.md` for reproduction and limits. This is development evidence, not a production character factory or full-game emulator.
