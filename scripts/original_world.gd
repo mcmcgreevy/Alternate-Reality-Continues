@@ -329,7 +329,7 @@ func interact() -> void:
 		return
 	var boundary_code := edge(position, facing)
 	if examinable_boundary(position, facing):
-		# Only S108's three confirmed ordinary doors share state. Access still
+		# Only explicitly reviewed ordinary doors share state. Access still
 		# checks the approached boundary; other/one-way faces remain independent.
 		doors[CityGeometry.open_state_key(door_key(position, facing))] = true
 		revision += 1
