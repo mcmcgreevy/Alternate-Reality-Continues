@@ -1,6 +1,6 @@
 # F07 creation acceptance
 
-Reviewed December 5, 2026 against live issues #14 and #40. The user reports all isolated player tests passed. Their final correction, always-hidden SPD, is implemented and verified. Bounded F07/S07 acceptance is satisfied; integration is pending.
+Reviewed December 5, 2026 against live issues #14 and #40. The user reports all isolated player tests passed. Their final correction, always-hidden SPD, is implemented and verified. Bounded F07/S07 acceptance is satisfied. Merged December 5 in PR #153 (2217b64); both issues are closed and Project Status is Done.
 
 | Feature criterion | Delivered evidence |
 | --- | --- |

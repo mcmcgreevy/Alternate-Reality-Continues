@@ -1,6 +1,6 @@
 # S07 creation implementation and playtest
 
-Implemented December 3, 2026. On December 5 the user reported all playtests passed, with one correction: SPD must always stay hidden. That correction is implemented locally with focused regression verification. No merge or Done status is claimed.
+Implemented December 3, 2026. On December 5 the user reported all playtests passed, with one correction: SPD must always stay hidden. That correction passed focused regression verification. Accepted and merged December 5 in PR #153 (2217b64); S07 and F07 are Done. See [sprint closeout](SPRINT_CLOSEOUT_2026-12-05.md).
 
 ## Approved contract
 

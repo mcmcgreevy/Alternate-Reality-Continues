@@ -1,6 +1,6 @@
 # F08 bounded acceptance review
 
-Reviewed December 5, 2026 against live issue #15. Bounded feature acceptance is satisfied, including the user's accepted creation playtest and final always-hidden-SPD correction. Integration is pending; closing this feature does not complete downstream combat, metabolism or other stat producers.
+Reviewed December 5, 2026 against live issue #15. Bounded feature acceptance is satisfied, including the user's accepted creation playtest and final always-hidden-SPD correction. Merged December 5 in PR #153 (2217b64); F08 is closed and Project Status is Done. Closing this feature does not complete downstream combat, metabolism or other stat producers.
 
 | Feature criterion | Evidence and conclusion |
 | --- | --- |

@@ -1,6 +1,6 @@
 # S07 — Character creation
 
-December 5 follow-up: user reports all playtests passed. Their final correction requires SPD always hidden, including revealed saves and F7; that local correction supersedes reveal-dependent UI descriptions below. Implementation remains unmerged.
+December 5 follow-up: user reports all playtests passed. Their final correction requires SPD always hidden, including revealed saves and F7; that local correction supersedes reveal-dependent UI descriptions below. Accepted and merged December 5 in PR #153; S07 is Done. Earlier pending-acceptance text below is historical.
 Parent: F07 (#14). Refined 2026-11-22; implementation handoff December 3. Local creation implementation is ready for focused player testing under the approved bounded contract linked below. Earlier readiness gaps are retained as research history; remaining historical qualifications are explicit adaptations, not undocumented defaults. Not yet accepted or merged.
 
 ## Player outcome
