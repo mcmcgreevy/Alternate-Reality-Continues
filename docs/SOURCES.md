@@ -2,6 +2,10 @@
 
 **Current source policy:** [Atari ST City v2.0 via Kroah is the canonical City rules baseline](SOURCE_BASELINE.md), accepted 2026-11-16. Shared-mechanics precedence across chapters was approved 2026-11-27: default to ST City unless a documented Dungeon-specific requirement justifies a recorded exception. Verified 8-bit Dungeon evidence remains authoritative for Dungeon-specific content. Earlier entries below preserve implementation provenance; they do not supersede this decision.
 
+## Additional comparison reference - November 30, 2026
+
+User supplied [Robert Hagenstrom FAQ v1.05 on GameFAQs](https://gamefaqs.gamespot.com/atari8bit/575500-alternate-reality-the-city/faqs/1531). Listed under Atari 8-bit, it includes multi-edition City/Dungeon discussion. Qualify each platform claim before applying it; Kroah remains canonical. Earlier provisional tavern references below already cite this FAQ. The original HTML download returned HTTP 403. The user subsequently supplied a PDF, now [archived unchanged](../assets/documentation/gamefaqs-1531-hagenstrom.pdf) with receipt date, original filename and SHA-256 in the catalog. No rules are adopted from this intake. S07 separately records the user decision to restore hidden SPD in normal play.
+
 ## Archived documentation
 
 - 2026-11-22: [S05 labeled-location comparison](S05_LOCATION_COMPARISON.md) uses the unchanged Kroah ST map/legend and preserves the existing ARX 0.82 description file in `assets/documentation/s05-arx-reference/` as comparison evidence. Catalog records its hash and local-extraction provenance. Numbered footprints do not establish runtime accessibility or door semantics; no game data changed.
@@ -93,3 +97,23 @@ S29 completion: [acceptance review](S29_ACCEPTANCE_REVIEW.md) reconciles generic
 ### S05 candidate ST map evidence
 
 [Map extraction and directional comparison](S05_ST_MAP_DATA.md) uses the unchanged, cataloged S29 ST v2.0 candidate ZIP and checksum-verified module 05. All 463 Kroah numbered cells agree; this does not establish byte identity with Kroah's disk or replace the canonical baseline. No new source download.
+
+
+## Amiga presentation reference - November 30, 2026
+
+The user accepts Amiga visuals as a reference for creation/UI and opening presentation, using https://www.lemonamiga.com/game/alternate-reality-the-city. This permits Amiga-informed art direction; it does not replace the canonical ST City v2.0 mechanics or require pixel-identical recreation. Preserve the hidden-SPD decision and approved existing music choices. Compare song versions before selecting replacements; availability alone does not select a track for the game.
+
+The page is cataloged as URL-only: direct retrieval returned HTTP 403. Indexed content identifies a screenshot gallery and music information/download at ExoticA; individual screenshots and songs have not been inspected or archived. Use the user-identified creation/UI screenshots for S07 refinement when accessible, and coordinate opening imagery/music with S26/S113. Archive available references and provenance before relying on them for implementation; record unresolved details explicitly.
+
+
+November 30 screenshot follow-up: the user supplied three Amiga PNGs, now archived unchanged with hashes. See [creation/exploration/encounter observations](AMIGA_CITY_UI_REFERENCES.md). This supersedes the screenshot archival limitation above; full page and music files remain unarchived.
+
+## December 1 character creation flow
+
+See [S07 player-flow research](stories/S07_CREATION_REFINEMENT.md#december-1-player-flow-research) for the user-supplied walkthrough, the Datasoft guidebook comparison and the archived ST/Mac/PC Survival Handbook. The guidebook is indexed online; the workspace download failed because the host could not be resolved. The separate Lemon Amiga manual URL returned HTTP 403. The candidate ST v2.0 interaction remains to be verified.
+
+## December 3 ST creation follow-up
+
+Arrival clarification: the candidate's X/Y (35,36) agrees with the imported Floating Gate component, not the Tail of the Dog footprint. The [Datasoft OS-9 guidebook](../assets/documentation/arcity-guidebook-coco.pdf) explicitly places arrival before the Floating Gate; the [1985 guidebook](../assets/documentation/arcity-guidebook-1985.pdf) identifies Tail of the Dog as a surrounding establishment. PDFs archived unchanged December 3 with catalog hashes. This resolves the earlier guidebook-download limitation; exact ST heading/fractional placement remains under review.
+
+The already archived ST v2.0 candidate and Kroah Technical Notes support [S07 creation research](S07_ST_CREATION_RESEARCH.md): initialization table, HP copy, independent portal lanes and selection threshold, and name/input handling. The unchanged archive remains under `assets/documentation/s29-st-research/` with existing catalog provenance. New analysis and 21 fragment-probe results are separate from source documents; complete startup clearing and original arrival mapping remain qualified.
