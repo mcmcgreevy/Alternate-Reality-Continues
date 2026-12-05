@@ -95,6 +95,7 @@ func run() -> void:
 	if w.edge(w.position, 2) in [3,4,5,6]: w.interact()
 	check(w.step() and w.position == Vector2i(40,15) and w.facing >= 0 and w.facing < 4, "Random-facing self transition terminates")
 	scene = load("res://scenes/main.tscn").instantiate()
+	scene.start_at_title = false  # Existing-journey fixture; creation has its own suite.
 	root.add_child(scene)
 	await process_frame
 	scene.world.position = Vector2i(49,3)

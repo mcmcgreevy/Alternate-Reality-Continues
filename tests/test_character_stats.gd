@@ -23,15 +23,28 @@ func write_save(data: Dictionary) -> void:
 
 func _initialize() -> void:
 	var world = World.new()
+	# Visibility must survive the production save path without altering Speed.
+	for chapter_id in ["city", "dungeon"]:
+		for revealed in [false, true]:
+			var visibility_world = World.new()
+			visibility_world.chapter = chapter_id
+			if chapter_id == "dungeon":
+				visibility_world.position = Vector2i(1, 1)
+			visibility_world.character.speed = 17
+			visibility_world.character.speed_revealed = revealed
+			check(visibility_world.save_game("user://s07-visibility.json") == OK, "Save visibility fixture")
+			var visibility_restored = World.new()
+			check(visibility_restored.load_game("user://s07-visibility.json"), "Restore visibility fixture")
+			check(visibility_restored.stat_snapshot("speed").base == 17 and visibility_restored.character.speed_revealed == revealed and not visibility_restored.stat_snapshot("speed").visible and not visibility_restored.primary_stats_text().contains("SPD"), "Speed and legacy reveal state survive while HUD stays hidden in " + chapter_id)
 	for stat in Stats.PRIMARY:
 		check(world.set_stat_base(stat, 13.75).ok, "Set fractional " + stat)
 		check(world.set_stat_modifiers(stat, 5, 2).ok, "Set modifiers " + stat)
 		var view: Dictionary = world.stat_snapshot(stat)
 		check(view.base == 13.75 and view.effective == 16 and view.displayed == 16, "Separate base/effective/displayed " + stat)
-	check(not world.stat_snapshot("speed").visible, "Speed hidden until revealed")
-	check(world.primary_stats_text().contains("SPD"), "Remake HUD shows Speed before a reveal event")
+	check(not world.stat_snapshot("speed").visible, "Speed hidden from player views")
+	check(not world.primary_stats_text().contains("SPD"), "Normal HUD hides Speed before a reveal event")
 	world.character.speed_revealed = true
-	check(world.stat_snapshot("speed").visible and world.primary_stats_text().contains("SPD"), "Reveal makes Speed available to HUD")
+	check(not world.stat_snapshot("speed").visible and not world.primary_stats_text().contains("SPD"), "Historical reveal never exposes Speed to the player")
 	var original: Dictionary = world.character.duplicate(true)
 	check(world.set_stat_display({"strength": 255, "hp": 65000}).ok, "Injected display values accepted")
 	check(world.stat_snapshot("strength").effective == 16 and world.stat_snapshot("strength").displayed == 255, "Displayed illusion cannot change effective stat")

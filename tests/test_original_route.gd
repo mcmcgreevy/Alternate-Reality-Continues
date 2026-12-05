@@ -85,6 +85,7 @@ func run() -> void:
 	check(loaded.position == w.position and loaded.doors == w.doors and loaded.facing == w.facing, "Facing and directional door state persist")
 	check(not loaded.load_game("user://test_legacy.json"), "Prototype coordinates cannot enter original map save")
 	scene = load("res://scenes/main.tscn").instantiate()
+	scene.start_at_title = false  # Existing-journey fixture; creation has its own suite.
 	root.add_child(scene)
 	await process_frame
 	await process_frame

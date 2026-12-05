@@ -15,6 +15,7 @@ func capture(name: String) -> void:
 	root.get_texture().get_image().save_png("res://docs/" + name + ".png")
 func run() -> void:
 	scene = load("res://scenes/main.tscn").instantiate()
+	scene.start_at_title = false  # Existing-journey fixture; creation has its own suite.
 	root.add_child(scene)
 	await process_frame
 	var w = scene.world

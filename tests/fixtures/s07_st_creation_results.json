@@ -1,0 +1,329 @@
+{
+  "module_sha256": "fadae541871e04858ac3568209b189796ec741f60389aa2fbcd9d77deaab07a6",
+  "archive_sha256": "1ee57ea2362345c6b6389f4ff5c813ea1c4ca311311d6d503ea7d507368a9000",
+  "image_sha256": "e8088c06a27e87369aaabc714a22b1964787c0c344134a5c5fde5931302eca56",
+  "target_offsets": [
+    "0x1898",
+    "0x18a2",
+    "0x1870",
+    "0x187a",
+    "0x1884",
+    "0x188e",
+    "0x18cd",
+    "0x18d7",
+    "0x18b8",
+    "0x18de",
+    "0x18df",
+    "0x1827",
+    "0x1828",
+    "0x1829",
+    "0x1800",
+    "0x1833",
+    "0x1835",
+    "0x183b",
+    "0x1849",
+    "0x1805",
+    "0x18c9",
+    "0x18d3",
+    "0x186c",
+    "0x186d"
+  ],
+  "results": {
+    "minimum": {
+      "hp": 3,
+      "max_hp": 3,
+      "required_experience": 200,
+      "stealth": 22,
+      "speed": 13,
+      "gold": 1,
+      "copper": 63,
+      "food": 3,
+      "water": 3,
+      "rates": [
+        128,
+        128,
+        128
+      ],
+      "source_x": 35,
+      "source_y": 36
+    },
+    "maximum": {
+      "hp": 24,
+      "max_hp": 24,
+      "required_experience": 200,
+      "stealth": 22,
+      "speed": 13,
+      "gold": 1,
+      "copper": 252,
+      "food": 3,
+      "water": 3,
+      "rates": [
+        128,
+        128,
+        128
+      ],
+      "source_x": 35,
+      "source_y": 36
+    },
+    "mixed": {
+      "hp": 13,
+      "max_hp": 13,
+      "required_experience": 200,
+      "stealth": 22,
+      "speed": 13,
+      "gold": 1,
+      "copper": 157,
+      "food": 3,
+      "water": 3,
+      "rates": [
+        128,
+        128,
+        128
+      ],
+      "source_x": 35,
+      "source_y": 36
+    },
+    "sentinel": {
+      "untouched_offsets": [
+        "0x18e4",
+        "0x18e5",
+        "0x18e6",
+        "0x18e7",
+        "0x18e8",
+        "0x18e9",
+        "0x1872",
+        "0x1873",
+        "0x18c6",
+        "0x18ca",
+        "0x18ce",
+        "0x1830"
+      ],
+      "limitation": "Caller clearing must be traced before claiming full-width defaults."
+    },
+    "selection_phases": [
+      {
+        "phase": 0,
+        "selected": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "phase": 1,
+        "selected": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "phase": 2,
+        "selected": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "phase": 3,
+        "selected": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "phase": 4,
+        "selected": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "phase": 5,
+        "selected": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "phase": 6,
+        "selected": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "phase": 7,
+        "selected": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "phase": 8,
+        "selected": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "phase": 9,
+        "selected": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "phase": 10,
+        "selected": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "phase": 11,
+        "selected": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "phase": 12,
+        "selected": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "phase": 13,
+        "selected": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "phase": 14,
+        "selected": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "phase": 15,
+        "selected": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "phase": 16,
+        "selected": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    ]
+  },
+  "scenarios": 21,
+  "limitation": "Synthetic RAM, no full boot, no RNG/input dispatch execution or wall-clock measurement."
+}

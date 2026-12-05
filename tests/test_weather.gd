@@ -42,6 +42,7 @@ func run():
     file.close()
     check(restored.load_game('user://test_weather_legacy.json') and restored.weather_seed == 1701, 'Old saves gain stable default weather seed')
     var scene = load('res://scenes/main.tscn').instantiate()
+    scene.start_at_title = false  # Existing-journey fixture; creation has its own suite.
     root.add_child(scene)
     scene.world.weather_seed = 12345
     scene.world.minutes = rainy

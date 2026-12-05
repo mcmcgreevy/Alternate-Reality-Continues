@@ -1,6 +1,100 @@
 {
   "documents": [
 {
+  "title": "The City Guidebook (1985), Kathi B. Tremblay",
+  "source_url": "https://www.mocagh.org/datasoft/arcity1st-manual.pdf",
+  "retrieved": "2026-12-03",
+  "edition_platforms": [
+    "1985 general guidebook; separate platform reference card"
+  ],
+  "file": "arcity-guidebook-1985.pdf",
+  "sha256": "502d78717c36d41f2a16f085a924afc460d5d3a9c69ebc4a75c1a3d7b60d8bd3",
+  "archive_scope": "Unchanged PDF. Introductory page places the Floating Gate in the central square, surrounded by establishments including Tail of the Dog. Comparison evidence."
+},
+{
+  "title": "Alternate Reality: The City - Datasoft guidebook",
+  "source_url": "https://colorcomputerarchive.com/repo/Documents/Manuals/Games/Alternate%20Reality%20-%20The%20City%20%28Datasoft%29.pdf",
+  "reviewed": "2026-12-03",
+  "retrieved": "2026-12-03",
+  "edition_platforms": [
+    "Color Computer / OS-9 (comparison evidence)"
+  ],
+  "file": "arcity-guidebook-coco.pdf",
+  "sha256": "5a46068fd06ea0a78deb2b98c95b110876ebc5dd92a3ea6ac0fd9699b6a06a5f",
+  "archive_scope": "Unchanged PDF. Getting Around in The City identifies arrival before the Floating Gate; OS-9 character-disk wording identifies this edition. Not the ST mechanics authority."
+},
+{
+  "title": "Alternate Reality: The City - Lemon Amiga manual",
+  "source_url": "https://www.lemonamiga.com/doc/alternate-reality-the-city/63",
+  "reviewed": "2026-12-01",
+  "retrieved": null,
+  "edition_platforms": [
+    "Amiga"
+  ],
+  "file": null,
+  "sha256": null,
+  "archive_scope": "User-supplied reference. Direct retrieval returned HTTP 403."
+},
+{
+  "title": "Alternate Reality The City - Amiga - Character creation",
+  "source_url": "https://www.lemonamiga.com/game/alternate-reality-the-city",
+  "retrieved": "2026-11-30",
+  "edition_platforms": [
+    "Amiga"
+  ],
+  "file": "amiga-city-screenshots/alternate_reality_-_the_city_03.png",
+  "sha256": "fd00dc23f9f6e4802f7624c4d44c6afc4e55011576e92e663a3835df9b179c49",
+  "archive_scope": "Unchanged user-supplied screenshot, attributed to the previously supplied Lemon Amiga reference. Direct original image URL not independently retrieved. Visual reference only; does not establish ST mechanics."
+},
+{
+  "title": "Alternate Reality The City - Amiga - Exploration UI",
+  "source_url": "https://www.lemonamiga.com/game/alternate-reality-the-city",
+  "retrieved": "2026-11-30",
+  "edition_platforms": [
+    "Amiga"
+  ],
+  "file": "amiga-city-screenshots/alternate_reality_-_the_city_04.png",
+  "sha256": "63c9e04c4a96845938e451123838dd309758f716dedfa076317215373c1263f6",
+  "archive_scope": "Unchanged user-supplied screenshot, attributed to the previously supplied Lemon Amiga reference. Direct original image URL not independently retrieved. Visual reference only; does not establish ST mechanics."
+},
+{
+  "title": "Alternate Reality The City - Amiga - Encounter UI",
+  "source_url": "https://www.lemonamiga.com/game/alternate-reality-the-city",
+  "retrieved": "2026-11-30",
+  "edition_platforms": [
+    "Amiga"
+  ],
+  "file": "amiga-city-screenshots/alternate_reality_-_the_city_05.png",
+  "sha256": "1e5805f05c0bf39c3c50d4c07e651f641adc4d88ea730f86b83170f9ad34edb5",
+  "archive_scope": "Unchanged user-supplied screenshot, attributed to the previously supplied Lemon Amiga reference. Direct original image URL not independently retrieved. Visual reference only; does not establish ST mechanics."
+},
+{
+  "title": "Lemon Amiga - Alternate Reality: The City",
+  "source_url": "https://www.lemonamiga.com/game/alternate-reality-the-city",
+  "reviewed": "2026-11-30",
+  "retrieved": null,
+  "edition_platforms": [
+    "Amiga"
+  ],
+  "file": null,
+  "sha256": null,
+  "archive_scope": "URL only. Direct page retrieval and archival download returned HTTP 403. Indexed page identifies screenshots and an ExoticA music link; individual images and song files not downloaded or inspected. User identifies creation/UI screenshots and accepts Amiga visual reference. Presentation comparison, not ST mechanics evidence."
+},
+{
+  "title": "Alternate Reality FAQ / Guide and Walkthrough v1.05",
+  "author": "Robert Hagenstrom (RHagenstrom)",
+  "source_url": "https://gamefaqs.gamespot.com/atari8bit/575500-alternate-reality-the-city/faqs/1531",
+  "reviewed": "2026-11-30",
+  "retrieved": "2026-11-30",
+  "edition_platforms": [
+    "Atari 8-bit listing; mixed City/Dungeon and platform discussion"
+  ],
+  "file": "gamefaqs-1531-hagenstrom.pdf",
+  "sha256": "09efe09a205293f5d6e26d78cfa094fd89bbdfc71c67ceacf7031e663575204a",
+  "archive_scope": "Unchanged user-supplied PDF of the GameFAQs page, received November 30, 2026. Original HTML download returned HTTP 403; this PDF now supplies the local archive. Comparison evidence only; qualify platform per claim. No claim of byte-equivalence with online HTML.",
+  "original_filename": "Alternate Reality_ The City - Guide and Walkthrough - Atari 8-bit - By RHagenstrom - GameFAQs.pdf"
+},
+{
   "archive_scope": "URL only. No local source copy: local HTML archival requests failed DNS; magazine PDFs located via indexed text only. See docs/DUNGEON_ST_SOURCE_SEARCH.md.",
   "sha256": null,
   "file": null,

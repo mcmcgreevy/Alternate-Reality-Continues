@@ -13,6 +13,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	var scene = load("res://scenes/main.tscn").instantiate()
+	scene.start_at_title = false  # Existing-journey fixture; creation has its own suite.
 	root.add_child(scene)
 	scene.set_process(false)
 	scene.application_focused = true

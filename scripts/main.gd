@@ -5,6 +5,16 @@ const World = preload("res://scripts/original_world.gd")
 const Music = preload("res://scripts/tavern_music.gd")
 const WeatherEffects = preload("res://scripts/weather_effects.gd")
 const FirstPerson = preload("res://scripts/original_view.gd")
+const Creation = preload("res://scripts/character_creation.gd")
+const NewJourney = preload("res://scripts/new_journey.gd")
+@export var start_at_title := true
+var journey_path := World.SAVE_PATH
+var has_journey := false
+var creation_stage := ""
+var creation_name := ""
+var creation_error := ""
+var creation_draft: RefCounted
+var creation_preview: RefCounted
 const INK := Color("d9e0d9")
 const DIM := Color("8b9b9b")
 const AMBER := Color("e5b569")
@@ -62,9 +72,17 @@ func _ready() -> void:
 	viewport.add_child(first_person)
 	first_person.sync(world)
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	has_journey = not start_at_title
+	if start_at_title:
+		open_creation_menu()
 
 ## Simulation time runs while active; chapter overview and focus loss pause it.
 func _process(delta: float) -> void:
+	if not creation_stage.is_empty():
+		if application_focused and creation_stage == "portal":
+			creation_draft.advance(delta)
+		queue_redraw()
+		return
 	rain_time = fmod(rain_time + delta, 60.0)
 	if application_focused and not show_chapters:
 		var elapsed: Dictionary = world.advance_movement_clock(delta)
@@ -93,7 +111,7 @@ func _input(event: InputEvent) -> void:
 
 ## The map is a live navigation aid, not a blocking menu. Tavern and modal screens block travel.
 func movement_allowed() -> bool:
-	return not (world.in_tavern() or show_chapters or show_brief or show_order or not order_id.is_empty())
+	return creation_stage.is_empty() and not (world.in_tavern() or show_chapters or show_brief or show_order or not order_id.is_empty())
 
 ## Translation begins a Speed-driven stride; turns remain discrete quarter turns.
 func perform_movement(key_code: int) -> bool:
@@ -143,6 +161,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
 	cancel_held_movement()
+	if not creation_stage.is_empty():
+		handle_creation_key(event)
+		queue_redraw()
+		return
+	if event.keycode == KEY_F2:
+		if not world.is_travelling():
+			open_creation_menu()
+		return
 	# Do not rotate, interact or save from an uncommitted cell. Audio/map controls
 	# remain usable; there is no queued action that can fire after key release.
 	if world.is_travelling() and event.keycode not in [KEY_M, KEY_L, KEY_K, KEY_TAB, KEY_F6, KEY_H, KEY_C, KEY_ESCAPE]:
@@ -251,9 +277,9 @@ func _handle_key(event: InputEvent) -> void:
 		KEY_SPACE:
 			world.wait_minutes()
 		KEY_C: show_chapters = not show_chapters
-		KEY_F5: world.journal = "Journey saved." if world.save_game() == OK else "Could not save the journey."
+		KEY_F5: world.journal = "Journey saved." if world.save_game(journey_path) == OK else "Could not save the journey."
 		KEY_F9:
-			if not world.load_game():
+			if not world.load_game(journey_path):
 				world.journal = "No valid saved journey found."
 			tour_index = 3
 			show_order = false
@@ -265,6 +291,142 @@ func _handle_key(event: InputEvent) -> void:
 
 func label_at(text: String, x: float, y: float, size: int = 18, color: Color = INK) -> void:
 	draw_string(font, Vector2(x, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+
+func open_creation_menu() -> void:
+	cancel_held_movement()
+	creation_stage = "title"
+	creation_error = ""
+	creation_draft = null
+	creation_preview = World.new()
+	creation_preview.position = NewJourney.FLOATING_GATE
+	creation_preview.facing = 0
+	# Show the City beyond the doorway in the preview only. The confirmed world
+	# retains its own untouched door state; this does not open a gameplay passage.
+	var preview_door: String = creation_preview.door_key(NewJourney.FLOATING_GATE, 0)
+	creation_preview.doors[creation_preview.CityGeometry.open_state_key(preview_door)] = true
+	# A detached preview never changes the existing journey or its RNG stream.
+	creation_preview.weather_override_index = 1
+	first_person.built_revision = -1
+	first_person.sync(creation_preview)
+	music.set_tavern(false)
+	weather_effects.stop_effects()
+	queue_redraw()
+
+func close_creation_menu() -> void:
+	creation_stage = ""
+	creation_draft = null
+	creation_preview = null
+	creation_error = ""
+	cancel_held_movement()
+	first_person.built_revision = -1
+	first_person.sync(world)
+	music.set_tavern(world.in_tavern())
+	queue_redraw()
+
+func reset_journey_panels() -> void:
+	show_map = false
+	show_chapters = false
+	show_brief = false
+	show_order = false
+	order_id = ""
+	order_hour = -1
+	tour_index = 3
+	guide_at = Vector2i(-999, -999)
+	guide_path.clear()
+
+func handle_creation_key(event: InputEventKey) -> void:
+	if event.keycode == KEY_ESCAPE:
+		if has_journey:
+			close_creation_menu()
+		else:
+			creation_stage = "title"
+			creation_draft = null
+			creation_error = ""
+		return
+	if creation_stage == "title":
+		if event.keycode == KEY_N:
+			creation_name = ""
+			creation_error = ""
+			creation_stage = "name"
+		elif event.keycode in [KEY_L, KEY_F9]:
+			var loaded = World.new()
+			if loaded.load_game(journey_path):
+				world = loaded
+				has_journey = true
+				reset_journey_panels()
+				close_creation_menu()
+			else:
+				creation_error = "No valid saved journey found. Your current journey is unchanged."
+		return
+	if creation_stage == "name":
+		if event.keycode in [KEY_ENTER, KEY_KP_ENTER]:
+			creation_name = creation_name.strip_edges()
+			if not Creation.valid_name(creation_name):
+				creation_error = "Enter a name of 1 to 31 characters."
+				return
+			creation_error = ""
+			creation_draft = Creation.new()
+			creation_draft.begin()
+			creation_stage = "portal"
+		elif event.keycode == KEY_BACKSPACE:
+			creation_name = creation_name.left(maxi(0, creation_name.length() - 1))
+		elif not event.ctrl_pressed and not event.alt_pressed and not event.meta_pressed and event.unicode >= 32 and event.unicode != 127 and creation_name.length() < 31:
+			creation_name += String.chr(event.unicode)
+		return
+	if creation_stage == "portal" and event.keycode in [KEY_SPACE, KEY_UP]:
+		# Commit exactly the displayed values. Never roll again on acceptance.
+		var result := NewJourney.create(creation_name, creation_draft.values.duplicate(true))
+		if not result.ok:
+			creation_error = result.error
+			return
+		world = result.world
+		has_journey = true
+		reset_journey_panels()
+		close_creation_menu()
+
+func draw_creation() -> void:
+	draw_rect(Rect2(0, 0, 1152, 768), Color("091216"))
+	label_at("A L T E R N A T E   R E A L I T Y", 56, 54, 17, AMBER)
+	label_at("THE WAY BACK", 56, 101, 38)
+	label_at("THE FLOATING GATE", 780, 88, 22, TEAL)
+	# Original assets stay separate; this framing uses the approved Amiga cues
+	# (seven upper slots, central view and separate copper) in our own UI style.
+	panel(Rect2(48, 128, 1056, 488))
+	draw_texture_rect_region(viewport.get_texture(), Rect2(64, 204, 1024, 392), Rect2(0, 92, 1024, 392))
+	draw_rect(Rect2(64, 204, 1024, 392), Color(0.02, 0.04, 0.06, 0.35))
+	if creation_stage == "portal":
+		for lane in range(7):
+			var x := 76 + lane * 144
+			panel(Rect2(x, 140, 132, 88))
+			label_at(Creation.LABELS[lane], x + 18, 165, 14, AMBER)
+			label_at(str(creation_draft.values[Creation.FIELDS[lane]]), x + 48, 209, 34)
+		panel(Rect2(826, 496, 242, 80))
+		label_at("COPPER", 846, 522, 14, AMBER)
+		label_at(str(creation_draft.values.copper), 968, 557, 31)
+		label_at(creation_name, 84, 566, 24)
+		label_at("[SPACE / UP] Cross the gate with these values", 56, 660, 24, TEAL)
+		if not has_journey:
+			label_at("One gold coin, three food packets and three water flasks accompany you.", 56, 699, 17, DIM)
+	elif creation_stage == "name":
+		panel(Rect2(160, 292, 832, 194))
+		label_at("What is your name?", 192, 338, 28, AMBER)
+		var name_width: float = font.get_string_size(creation_name + "_", HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
+		var name_size := mini(26, int(26 * 760 / maxf(1, name_width)))
+		draw_string(font, Vector2(192, 395), creation_name + "_", HORIZONTAL_ALIGNMENT_LEFT, 760, name_size, INK)
+		label_at("Up to 31 characters. [ENTER] Continue", 192, 452, 18, DIM)
+		label_at("Your abilities will be chosen as you cross the portal.", 56, 660, 23, TEAL)
+	else:
+		panel(Rect2(248, 278, 656, 224))
+		label_at("A new life in Xebec's Demise", 288, 327, 28, AMBER)
+		label_at("[N] Create a new traveller", 288, 390, 25)
+		label_at("[L] Load your saved journey", 288, 448, 25)
+		label_at("Enter the City. Discover the way back.", 56, 660, 25, TEAL)
+	if not creation_error.is_empty():
+		label_at(creation_error, 56, 731, 16, AMBER)
+	else:
+		label_at("[ESC] Cancel and resume your journey" if has_journey else "[ESC] Return to the title", 56, 740, 17, DIM)
+	if has_journey:
+		label_at("Crossing replaces this unsaved journey. Your saved file stays intact until F5.", 56, 700, 16, AMBER)
 
 func panel(rect: Rect2) -> void:
 	draw_style_box(box(Color(0.045, 0.055, 0.060, 0.86), Color("514b40")), rect)
@@ -278,13 +440,19 @@ func box(fill: Color, border: Color) -> StyleBoxFlat:
 	return style
 
 func _draw() -> void:
+	if not creation_stage.is_empty():
+		draw_creation()
+		return
 	draw_rect(Rect2(0, 0, 1152, 768), Color("091216"))
 	label_at("A L T E R N A T E   R E A L I T Y", 24, 30, 15, AMBER)
 	label_at("THE WAY BACK", 24, 63, 29)
 	label_at("CITY + DUNGEON  /  FIRST EXCURSION", 720, 30, 13, DIM)
 	label_at(world.clock_text(), 730, 63, 16, TEAL)
 	draw_line(Vector2(24, 76), Vector2(1128, 76), Color("35484a"))
-	label_at("Tail of the Dog Tavern" if world.in_tavern() else ("Xebec's Demise / City streets" if world.chapter == "city" else world.dungeon_region()), 24, 102, 18, AMBER)
+	var location_title: String = "Tail of the Dog Tavern" if world.in_tavern() else ("Xebec's Demise / City streets" if world.chapter == "city" else world.dungeon_region())
+	if world.chapter == "city" and world.position == NewJourney.FLOATING_GATE:
+		location_title = "Floating Gate / City Square"
+	label_at(location_title, 24, 102, 18, AMBER)
 	label_at("[H] Movement: " + ("HOLD" if hold_movement else "SINGLE STEP"), 650, 102, 14, DIM)
 	label_at(world.weather_selector_label(), 430, 102, 13, AMBER if world.weather_override_index >= 0 else DIM)
 	label_at(world.weather_label(), 900, 102, 13, DIM)
@@ -305,9 +473,15 @@ func _draw() -> void:
 			draw_set_transform(Vector2.ZERO)
 	panel(Rect2(896, 114, 232, 218))
 	label_at("THE TRAVELLER", 910, 145, 15, AMBER)
-	label_at(world.character.name, 910, 180, 25)
+	if font.get_string_size(world.character.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x <= 204:
+		label_at(world.character.name, 910, 178, 18)
+	else:
+		label_at(world.character.name.left(16), 910, 169, 13)
+		label_at(world.character.name.substr(16), 910, 189, 13)
 	label_at("Health  %d / %d" % [world.displayed_hit_points(), world.character.max_hp], 910, 215)
 	label_at(world.primary_stats_text(), 910, 247, 15, DIM)
+	if world.stat_snapshot("charisma").ok:
+		label_at("CHR %d   INT %d   WIS %d   SKL %d" % [world.stat_snapshot("charisma").displayed, world.stat_snapshot("intelligence").displayed, world.stat_snapshot("wisdom").displayed, world.stat_snapshot("skill").displayed], 910, 265, 11, DIM)
 	label_at(world.wallet_text(), 910, 287, 13, AMBER)
 	label_at(world.needs_text(), 910, 313, 16, TEAL)
 	panel(Rect2(896, 347, 232, 251))
@@ -329,7 +503,7 @@ func _draw() -> void:
 		draw_rect(Rect2(32, 723, 1088 * song_time_seconds / music.LENGTH, 3), AMBER)
 	else:
 		label_at(guide_text() if guide_on else "Explore at your own pace. [G] Show guide", 32, 698, 19, DIM)
-	label_at("Choose a numbered option  ESC Back  TAB Map  M Mute  F5/F9 Save/Load  C Chapters" if world.in_tavern() else "W/S Step  A/D Turn  E Use  TAB Map  G Guide  M Mute  F5/F9 Save/Load  C Chapters", 32, 748, 15, DIM)
+	label_at("Choose a numbered option  ESC Back  TAB Map  F2 New/Load  F5/F9 Save/Load" if world.in_tavern() else "W/S Step  A/D Turn  E Use  TAB Map  G Guide  F2 New/Load  F5/F9 Save/Load", 32, 748, 15, DIM)
 	if show_chapters:
 		draw_chapters()
 
@@ -419,7 +593,7 @@ func draw_map() -> void:
 		var cell_screen_position := origin + Vector2(cell_position) * scale_px
 		draw_rect(Rect2(cell_screen_position, Vector2.ONE * scale_px), Color("18292e"))
 		for direction_index in range(4):
-			var boundary_code := world.edge(cell_position, direction_index)
+			var boundary_code: int = world.edge(cell_position, direction_index)
 			if boundary_code == 0:
 				continue
 			var edge_start: Vector2 = [Vector2.ZERO, Vector2(scale_px, 0), Vector2(0, scale_px), Vector2.ZERO][direction_index]

@@ -1,5 +1,9 @@
 # Canonical source baseline
 
+## December 5, 2026: Speed always hidden
+
+After reporting all creation playtests passed, the user specified that SPD must always stay hidden from the player. This supersedes the November 30 reveal-dependent UI choice. All player stat views hide Speed even when `speed_revealed` is true, including after F7 and save/load in either chapter. Keep Speed calculations, effects and persisted values/legacy reveal state intact. This is an approved remake presentation adaptation; Kroah's historical reveal mechanic remains documented evidence, not the current UI policy.
+
 City baseline accepted **2026-11-16**; shared-mechanics precedence approved **2026-11-27**.
 
 **City rules: Atari ST The City v2.0, as documented by Kroah.** This is the project's source of truth for reconstructing City behavior. Start with the [local archive](../assets/documentation/kroah-city-st-v2/README.md), the [research review](KROAH_ST_REVIEW.md), and the [original site](http://bringerp.free.fr/RE/Ar/news.php5).
@@ -28,6 +32,10 @@ This is an approved remake policy for a consistent combined game, not historical
 - Existing approved remake choices remain in force. This decision guides research, story acceptance and implementation; it does not certify existing code, authorize broad rewrites or merging, or waive save migration and playtests.
 
 ### Exception records
+
+December 3 S07 decision: user approved the bounded creation proposal after correcting arrival to the Floating Gate. [Creation contract](S07_CREATION.md) records explicit neutral needs/modifiers, safe name input, independent remake roll cadence, cancellation/save protection, and centered north-facing placement at (35,36). The prior immediate tavern-spawn proposal is withdrawn. These are shared creation/UI adaptations, not a Dungeon-specific mechanics exception or approval of full metabolism fidelity. Existing saves are not repositioned or reinitialized.
+
+S07 follow-up evidence: [ST candidate creation research](S07_ST_CREATION_RESEARCH.md) documents the initialization table, HP copy and portal interaction observations against Kroah's memory map. The Space comparison differs from cross-edition Up Arrow guidance. Complete startup clearing remains qualified; the bounded remake choices were subsequently approved and are recorded in S07_CREATION.md.
 
 Document each exception in the affected system or story and link it here. Record:
 
@@ -58,7 +66,11 @@ This decision establishes direction; it does not claim those systems have alread
 
 ## Playtest UI choices — 2026-11-27
 
-User approved always displaying SPD in the remake HUD. The underlying historical reveal flag remains intact for saves and rules. Dungeon geometry beyond the rendered neighborhood uses black background/fog without City sky contribution.
+User approved always displaying SPD in the remake HUD on November 27. **Superseded November 30 for the upcoming S07 character-creation work:** the user now requests hidden Speed in the normal player UI. Remove the always-visible override during S07; keep Speed in the underlying model and preserve saved values and the supported reveal flag. Creation must not present Speed as a rolled or selectable portal attribute. Any playtest-only display must remain separate from normal play. This is a planned UI correction, not a claim that the current build has changed.
+
+Dungeon geometry beyond the rendered neighborhood uses black background/fog without City sky contribution; that approved rendering choice is unchanged.
+
+December 3 implementation follow-up: the local S07 slice now restores the normal HUD's persisted Speed reveal check in both chapters. Values and save fields are unchanged. This supersedes the planned-only implementation status above; player acceptance and integration remain outstanding.
 
 ## Approved S108 ordinary-door interaction — November 29, 2026
 
@@ -67,3 +79,13 @@ The three confirmed two-way S108 doorways use one persistent open state: E from 
 ## Approved S06 movement calibration — November 30, 2026
 
 The user chose to keep the playtested pace (six walking units per tile, approximately one real second at starting Speed 13) and finish the active tile after releasing movement without starting another. Apply the same calibration in City and Dungeon. These are approved remake choices, not measured ST tile timing. The documented ST walking-rate formula and 15x ordinary clock remain authoritative. See [S06 acceptance](S06_ACCEPTANCE_REVIEW.md).
+
+
+## Amiga presentation reference - November 30, 2026
+
+The user accepts Amiga visuals as a reference for creation/UI and opening presentation, using https://www.lemonamiga.com/game/alternate-reality-the-city. This permits Amiga-informed art direction; it does not replace the canonical ST City v2.0 mechanics or require pixel-identical recreation. Preserve the hidden-SPD decision and approved existing music choices. Compare song versions before selecting replacements; availability alone does not select a track for the game.
+
+The page is cataloged as URL-only: direct retrieval returned HTTP 403. Indexed content identifies a screenshot gallery and music information/download at ExoticA; individual screenshots and songs have not been inspected or archived. Use the user-identified creation/UI screenshots for S07 refinement when accessible, and coordinate opening imagery/music with S26/S113. Archive available references and provenance before relying on them for implementation; record unresolved details explicitly.
+
+
+November 30 screenshot follow-up: the user supplied three Amiga PNGs, now archived unchanged with hashes. See [creation/exploration/encounter observations](AMIGA_CITY_UI_REFERENCES.md). This supersedes the screenshot archival limitation above; full page and music files remain unarchived.
