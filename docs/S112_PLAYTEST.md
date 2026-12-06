@@ -1,5 +1,7 @@
 # Five-door stretch playtest
 
+Accepted December 6, 2026: the user reports all tests pass. Instructions below are retained for reproduction.
+
 December 5, 2026. Isolated saves only. Close the game before choosing a checkpoint. Checkpoints 1–11 replace only the S112 test save; checkpoint 0 resumes it. Normal journeys and earlier S07/S108 tests are separate.
 
 From PowerShell, run (change the final checkpoint number as needed):

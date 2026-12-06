@@ -14,9 +14,9 @@ The five existing door pairs preserve either legacy opening with OR, including v
 - `test_city_geometry.gd`: 471 checks, zero failures, including S108 migration, added shared mappings, invalid future revision and atomic rejection.
 - `test_persistence.gd`: 129 checks, zero failures.
 - `test_movement_acceptance.gd`: 44 checks, zero failures; original-route/scene suite PASS.
-- Real OpenGL captures inspected at the first pair: closed face, opened face and reverse face after crossing. The doorway renders open on both sides. Other pairs still require player visual acceptance.
+- Real OpenGL captures inspected at the first pair: closed face, opened face and reverse face after crossing. The doorway renders open on both sides. The user accepted all player tests on December 6.
 - Isolated checkpoint 1 prepared successfully; normal player saves untouched. [Player instructions](S112_PLAYTEST.md) include all ten starting-side checkpoints and legacy reverse-open checkpoint 11.
 
 ## Remaining delivery steps
 
-Player acceptance is pending. On acceptance, resolve any findings, merge and publish the bounded change, and finalize the sprint review. Do not close broad S112 or claim all City/Dungeon doors reconciled. Original S07/F07/F08 completion remains valid; the sprint now has an additional pending stretch goal.
+Player acceptance completed December 6, 2026: the user reports "All tests pass." No findings remain. Integration and publication follow this recorded acceptance. Do not close broad S112 or claim all City/Dungeon doors reconciled. Original S07/F07/F08 completion remains valid; the sprint now has an additional pending stretch goal.
