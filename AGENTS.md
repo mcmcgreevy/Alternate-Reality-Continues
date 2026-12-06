@@ -1,5 +1,9 @@
 # Project reference documentation
 
+## Sprint cadence
+
+User decision, 2026-12-06: **Regular sprints run Thursday through Wednesday**, aligned with the Thursday usage reset. Reserve capacity for acceptance, fixes, merge/publication and the sprint review before Wednesday closeout. Remaining usage is capacity, not a reason to add unrefined scope or reopen a completed sprint. Reassess dates and capacity before committing stories; do not assume work starts automatically.
+
 ## Sprint story sizing
 
 User decision, 2026-12-06: **Do not commit to a story until refinement provides reasonable confidence that the complete story fits within one sprint.** Establish its outcome, acceptance criteria, dependencies, material uncertainties and effort against available capacity before commitment. Include necessary research, implementation, regression checks, player acceptance, fixes, merge/publication and documentation. Unknown scope is not a commitment: resolve it through a separately bounded research story or further refinement first. Apply this gate to stretch goals as well.
