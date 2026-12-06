@@ -1,5 +1,7 @@
 # Development backlog
 
+**Standing requirement — December 6, 2026:** Commit only after refinement establishes reasonable confidence that the complete story fits a sprint, including testing, acceptance, fixes, integration and documentation. Split oversized stories and retire the original as superseded, not implemented; preserve history and link every requirement to its replacement. Replacement stories belong under the existing feature, which owns overall tracking. Apply the same gate to stretch work and replacements; unresolved scope stays uncommitted. See [project instructions](../AGENTS.md#sprint-story-sizing).
+
 2026-11-28: [S05 scope split](S05_SCOPE_SPLIT.md) adds S108–S111 under F05. S05 retains inventory/identity acceptance; corrections, face classification, visual reconciliation and held passage contracts now have independent owners. All remain open. The user subsequently committed S05, S108 and S06 to the [November 30 sprint](SPRINT_2026-11-30.md); readiness gates remain in force. The earlier coding pause is resolved by the accepted F02/F03 playtests.
 
 2026-11-22: [Location-specific stories S33–S107](LOCATION_STORIES.md) expand the S05 inventory into real GitHub sub-issues under F05, F15–F21 and F23. Existing S15–S21 own shared service behavior; location stories own configuration, integration and acceptance. All new issues remain Backlog and code is paused pending user testing. The original feature/story outline below remains the baseline, not the exhaustive current story list.
@@ -128,7 +130,7 @@ Acceptance: Separate base/effective/displayed values, modifiers and hidden stats
 
 Parent: E03 · Milestone: M2 · Coverage: Prototype · Source: [characterMetabolism](../assets/documentation/kroah-city-st-v2/characterMetabolism.html).
 
-**S09:** As a player, I must manage hunger, thirst, fatigue, digestion, inebriation, warmth and encumbrance.
+**S09:** Retired as superseded December 6, not implemented. F09 owns requirement tracking; S114–S120 are its direct delivery/research children. [S114–S120 split and requirement mapping](S09_SCOPE_SPLIT.md) preserve hunger, thirst, fatigue, digestion, inebriation, warmth and encumbrance. Commit only to complete, refined replacement stories.
 
 Acceptance: Extract each named subsystem and update order; test thresholds, elapsed intervals and recovery; food, shelter and equipment alter the correct quantities.
 

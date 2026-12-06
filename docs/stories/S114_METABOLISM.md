@@ -1,0 +1,22 @@
+# S114 — Resolve the food-and-water implementation contract
+
+GitHub: https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/155
+
+Parent feature: F09 #16. Split from S09 #42 on December 6, 2026. Research story; Ready and committed December 6 to begin December 7. See ../SPRINT_2026-12-07.md. No gameplay authorization from this issue alone.
+
+## Outcome
+Produce an implementable, source-linked contract for hunger, thirst and their required digestion behavior.
+
+## Acceptance
+- Resolve fractional representation, bounds, inclusive stages, first-update phase and ordering with effects/consumption; provide exact boundary fixtures.
+- Resolve severe-need random penalties, target selection, ownership/removal, deterministic RNG and chunked-time equivalence.
+- Define packet/flask use, digestion/bloating, empty/satisfied consumption, controls and time cost; inventory every current tavern/provision writer.
+- Define migration for all supported saves, initial state, chapter travel and hot/sleep inputs. Obtain explicit decisions for material source gaps; unanswered blocking questions do not count as completion.
+- Deliver dependency map and size S115 including implementation, player acceptance, fixes and publication. Split further before commitment if necessary.
+
+## Dependencies and boundaries
+Accepted stats/clock/effects/persistence. Use archived Metabolism, Items and Technical Notes; original-code probes only where necessary. No runtime changes.
+
+## Source and completion policy
+Canonical source: archived Kroah Atari ST City v2.0 in assets/documentation/kroah-city-st-v2/; follow docs/SOURCE_BASELINE.md for both chapters and record Dungeon-specific exceptions. Preserve source documents unchanged. Include provenance, appropriate regression checks and documentation. A runtime story includes player acceptance, fixes, merge and publication in its estimate. Split before sprint commitment if too large; do not deliver partial acceptance as Done. S09 is retired as superseded, not delivered. F09 owns requirement tracking and stays open until all requirements are accounted for.
+

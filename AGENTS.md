@@ -1,5 +1,13 @@
 # Project reference documentation
 
+## Sprint story sizing
+
+User decision, 2026-12-06: **Do not commit to a story until refinement provides reasonable confidence that the complete story fits within one sprint.** Establish its outcome, acceptance criteria, dependencies, material uncertainties and effort against available capacity before commitment. Include necessary research, implementation, regression checks, player acceptance, fixes, merge/publication and documentation. Unknown scope is not a commitment: resolve it through a separately bounded research story or further refinement first. Apply this gate to stretch goals as well.
+
+**Stories too large to fit must be split, and the original story must be retired.** Create visible, independently testable replacement stories under the owning feature; preserve every original requirement and record its new owner. Link the original to its replacements, close it as superseded (not implemented), and remove/archive it from active sprint views while retaining history. Do not keep a split story open as an umbrella or create a duplicate feature; feature-level tracking belongs to the existing parent feature. Retiring the original does not complete that feature.
+
+If work proves too large during a sprint, explicitly split/replan it, retire the original, preserve evidence of completed work and identify remaining acceptance in the replacement stories. Do not redefine partial delivery as Done or hide unfinished scope in checklists. A replacement must independently pass the same readiness and sizing gate before commitment.
+
 ## Canonical City rules baseline
 
 User decision, 2026-11-16: **Atari ST The City v2.0, as documented by Kroah, is the source of truth for City rules.** Consult the archived collection in `assets/documentation/kroah-city-st-v2/` and `docs/SOURCE_BASELINE.md` before implementing or revising City systems. Do not substitute 8-bit City, C64, ARX remake, FAQ, or provisional prototype rules when Kroah documents the ST behavior. Other editions are comparison evidence only. Record gaps, ambiguities and contradictions explicitly; do not invent undocumented details or silently override this baseline. Any independently demonstrated error should be documented for reconciliation.

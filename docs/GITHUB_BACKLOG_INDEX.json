@@ -348,7 +348,21 @@
       "node_id": "I_kwDOVooUmM8AAAABgFKHBw",
       "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/42",
       "parent": "F09",
-      "phase": "M2"
+      "phase": "M2",
+      "status": "Retired",
+      "state": "closed",
+      "state_reason": "not_planned",
+      "superseded_by": [
+        "S114",
+        "S115",
+        "S116",
+        "S117",
+        "S118",
+        "S119",
+        "S120"
+      ],
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhJinhA",
+      "project_archived": true
     },
     "S10": {
       "number": 43,
@@ -1257,6 +1271,70 @@
       "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhM6Xmk",
       "phase": "M1",
       "status": "Backlog"
+    },
+    "S114": {
+      "number": 155,
+      "id": 6827340782,
+      "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/155",
+      "parent": "F09",
+      "phase": "M2",
+      "status": "Ready",
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhO5BYI",
+      "sprint": "2026-12-07"
+    },
+    "S115": {
+      "number": 156,
+      "id": 6827341361,
+      "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/156",
+      "parent": "F09",
+      "phase": "M2",
+      "status": "Backlog",
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhO5BaI"
+    },
+    "S116": {
+      "number": 157,
+      "id": 6827341929,
+      "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/157",
+      "parent": "F09",
+      "phase": "M2",
+      "status": "Backlog",
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhO5Bc4"
+    },
+    "S117": {
+      "number": 158,
+      "id": 6827342487,
+      "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/158",
+      "parent": "F09",
+      "phase": "M2",
+      "status": "Backlog",
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhO5Beg"
+    },
+    "S118": {
+      "number": 159,
+      "id": 6827343035,
+      "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/159",
+      "parent": "F09",
+      "phase": "M2",
+      "status": "Backlog",
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhO5Bf4"
+    },
+    "S119": {
+      "number": 160,
+      "id": 6827343551,
+      "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/160",
+      "parent": "F09",
+      "phase": "M2",
+      "status": "Backlog",
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhO5Big"
+    },
+    "S120": {
+      "number": 161,
+      "id": 6827344072,
+      "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/161",
+      "parent": "F09",
+      "phase": "M2",
+      "status": "Backlog",
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhO5BkU"
     }
   },
   "project": {

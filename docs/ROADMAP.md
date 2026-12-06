@@ -1,5 +1,7 @@
 # Development roadmap
 
+**Standing requirement — December 6, 2026:** Commit only after refinement establishes reasonable confidence that the complete story fits a sprint, including testing, acceptance, fixes, integration and documentation. Split oversized stories and retire the original as superseded, not implemented; preserve history and link every requirement to its replacement. Replacement stories belong under the existing feature, which owns overall tracking. Apply the same gate to stretch work and replacements; unresolved scope stays uncommitted. See [project instructions](../AGENTS.md#sprint-story-sizing).
+
 Published to GitHub on 2026-11-17: [live roadmap and epic index](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/61). Live issues are the workflow-status authority; this file preserves the planning baseline. See [issue ID mapping](GITHUB_BACKLOG_INDEX.json) and the [live GitHub Project](https://github.com/users/mcmcgreevy/projects/1).
 
 Draft for review — 2026-11-17. Goal: a relatively faithful Atari ST City reconstruction before substantial redesign, retaining accepted modern presentation and verified 8-bit Dungeon geography. See [BACKLOG.md](BACKLOG.md) for epic/feature/story IDs and [SOURCE_BASELINE.md](SOURCE_BASELINE.md) for edition policy.
