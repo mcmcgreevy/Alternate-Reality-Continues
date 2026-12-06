@@ -1,0 +1,24 @@
+{
+  "source_sha256": {
+    "data/maps/city.json": "a73f3c189d7ffce1c2a02c6159e46f04e02ee6d32246629249b6ae82435d336c",
+    "data/maps/dungeon.json": "bc0627d682d08584a76289e69afdeab50c37e0338cd7b567e79e8fe3f87f16cb",
+    "docs/s05/directional-pairs.csv": "2cbd76fc6724e0ce31055e58ef7df5e779ae6b12976f6c7c1b4bee5b399649c0"
+  },
+  "interior_pairs": {
+    "city": 8064,
+    "dungeon": 8064
+  },
+  "dispositions": {
+    "city": {
+      "exclude_from_blanket_normalization": 538,
+      "numeric_candidate_only": 73,
+      "hold_candidate_conflict": 8,
+      "approved_shared_S108": 3
+    },
+    "dungeon": {
+      "hold_Dungeon_content_review": 241,
+      "exclude_from_blanket_normalization": 231
+    }
+  },
+  "limitation": "Interior adjacency inventory only. No semantic certification, outer-edge review, original lifecycle trace or Dungeon exception approval."
+}

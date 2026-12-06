@@ -76,6 +76,8 @@ December 3 implementation follow-up: the local S07 slice now restores the normal
 
 The three confirmed two-way S108 doorways use one persistent open state: E from either side opens the doorway for both directions, retained through crossing and save/load. This is an explicitly approved remake choice, not verified ST persistence behavior. Other directional, secret and service boundaries are unchanged. Evidence, limits and migration: [S108 door reconciliation](S108_DOOR_BEHAVIOR.md).
 
+S112 December 5 research: [door lifecycle evidence and proposal](S112_DOOR_RESEARCH.md) finds no established closing rule in the reviewed evidence. User approved the recommendation on December 5: extend shared persistent opening, E-to-open and no closing only to individually reviewed ordinary two-way doors. Retain state across chapter travel and save/load; keep access checks directional and preserve S108. This is a remake adaptation. The candidate inventory is not semantic certification or blanket approval of its pairs; Dungeon content review and any documented exceptions remain required.
+
 ## Approved S06 movement calibration — November 30, 2026
 
 The user chose to keep the playtested pace (six walking units per tile, approximately one real second at starting Speed 13) and finish the active tile after releasing movement without starting another. Apply the same calibration in City and Dungeon. These are approved remake choices, not measured ST tile timing. The documented ST walking-rate formula and 15x ordinary clock remain authoritative. See [S06 acceptance](S06_ACCEPTANCE_REVIEW.md).

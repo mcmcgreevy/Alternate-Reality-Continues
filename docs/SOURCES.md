@@ -6,6 +6,10 @@
 
 User supplied [Robert Hagenstrom FAQ v1.05 on GameFAQs](https://gamefaqs.gamespot.com/atari8bit/575500-alternate-reality-the-city/faqs/1531). Listed under Atari 8-bit, it includes multi-edition City/Dungeon discussion. Qualify each platform claim before applying it; Kroah remains canonical. Earlier provisional tavern references below already cite this FAQ. The original HTML download returned HTTP 403. The user subsequently supplied a PDF, now [archived unchanged](../assets/documentation/gamefaqs-1531-hagenstrom.pdf) with receipt date, original filename and SHA-256 in the catalog. No rules are adopted from this intake. S07 separately records the user decision to restore hidden SPD in normal play.
 
+## December 5 door research
+
+[S112 research](S112_DOOR_RESEARCH.md) reuses archived Kroah World/Technical Notes, checksum-verified candidate branch evidence and current maps. The 16-case passage probe was rerun; derived City/Dungeon inventories retain input hashes. No new external source was adopted or source archive altered. Closing behavior remains unestablished.
+
 ## Archived documentation
 
 - 2026-11-22: [S05 labeled-location comparison](S05_LOCATION_COMPARISON.md) uses the unchanged Kroah ST map/legend and preserves the existing ARX 0.82 description file in `assets/documentation/s05-arx-reference/` as comparison evidence. Catalog records its hash and local-extraction provenance. Numbered footprints do not establish runtime accessibility or door semantics; no game data changed.

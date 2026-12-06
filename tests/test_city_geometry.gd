@@ -103,11 +103,11 @@ func _initialize() -> void:
 			check(restored.load_game(PATH), "Revision 1 playtest save loads")
 			check(restored.doors.get(pair[0]) == (states[0] or states[1]) and not restored.doors.has(pair[1]), "One canonical state preserves either prior opening")
 			check(restored.doors["city:6,7:1"] and not restored.doors["city:7,7:3"], "Unrelated directional state is not merged")
-			check(restored.save_game(PATH) == OK and restored.load_game(PATH) and restored.save_snapshot().city_geometry_revision == 2, "Shared-state migration is stable through resave")
+			check(restored.save_game(PATH) == OK and restored.load_game(PATH) and restored.save_snapshot().city_geometry_revision == Geometry.REVISION, "Shared-state migration is stable through resave")
 	write_save(good)
 	check(restored.load_game(PATH), "Restore current fixture for rejection tests")
 	var before: Dictionary = restored.save_snapshot()
-	for revision in [null, false, 0, 3, "1", 1.5]:
+	for revision in [null, false, 0, Geometry.REVISION + 1, "1", 1.5]:
 		var bad := good.duplicate(true)
 		bad.city_geometry_revision = revision
 		write_save(bad)
