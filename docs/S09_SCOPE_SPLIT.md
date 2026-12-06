@@ -16,6 +16,6 @@ All runtime stories include exact thresholds, elapsed-time ordering, owned recov
 
 Research stories are independently assessable deliverables; they do not certify gameplay. Future implementation stories remain Backlog until dependencies and total effort fit one sprint, and must be split further if refinement reveals otherwise. No partial child delivery closes F09. S09 retirement is administrative, not implementation completion.
 
-The [revised sprint plan](SPRINT_2026-12-07.md) commits S114 for the December 6–9 transition sprint. S115 is explicitly uncommitted until ready and sized, not an assumed partial contribution. This replaces the earlier unconditional playable-loop forecast with an honest initial research goal; any expanded commitment must explicitly revise the goal.
+The [revised sprint plan](SPRINT_2026-12-07.md) now commits playable S121 for the December 6–9 transition sprint and defers S114. S115 is explicitly uncommitted until ready and sized, not an assumed partial contribution. This replaces the earlier unconditional playable-loop forecast with an honest initial research goal; any expanded commitment must explicitly revise the goal.
 
 Local specifications: `docs/stories/S114_METABOLISM.md` through `S120_METABOLISM.md`. GitHub issue bodies carry the same acceptance requirements. No game code changed in this split.

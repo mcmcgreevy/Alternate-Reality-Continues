@@ -1,7 +1,8 @@
 extends SceneTree
 const World = preload("res://scripts/original_world.gd")
 const Geometry = preload("res://scripts/city_geometry.gd")
-const PAIRS := [[12,27,2], [12,29,2], [54,48,2], [12,57,1], [17,58,2]]
+const PAIRS := [[12,27,2], [12,29,2], [54,48,2], [12,57,1], [17,58,2],
+	[5,18,1], [4,23,1]]
 const PATH := "user://s112-regression.json"
 var checks := 0
 var failures := 0
@@ -52,7 +53,7 @@ func _initialize() -> void:
 			check(restored.load_game(PATH) and restored.door_open(second, reverse), "Current save restores shared opening")
 		# Every supported legacy format preserves either legitimate old face.
 		for version in range(3, 10):
-			for revision in ([1, 2] if version == 9 else [0]):
+			for revision in (range(1, Geometry.REVISION) if version == 9 else [0]):
 				for states in [[false,false], [true,false], [false,true], [true,true]]:
 					var source = World.new()
 					var fixture: Dictionary = source.save_snapshot()
@@ -71,6 +72,6 @@ func _initialize() -> void:
 					check(restored.door_open(first, direction) == (states[0] or states[1]) and restored.door_open(second, reverse) == (states[0] or states[1]), "Legacy OR preserves either prior opening")
 					check(not restored.doors.has(second_key), "Reverse duplicate retired")
 					check(restored.doors.get("city:6,7:1") == true and restored.doors.get("city:7,7:3") == false and restored.doors.get("dungeon:12,27:2") == true, "Excluded directional and other-chapter keys preserved")
-					check(restored.save_game(PATH) == OK and restored.load_game(PATH) and restored.save_snapshot().city_geometry_revision == 3, "Migration resaves stably as revision 3")
-	print("S112 doors: %d checks, %d failures" % [checks, failures])
+					check(restored.save_game(PATH) == OK and restored.load_game(PATH) and restored.save_snapshot().city_geometry_revision == Geometry.REVISION, "Migration resaves stably at the current revision")
+	print("S112/S121 street doors: %d checks, %d failures" % [checks, failures])
 	quit(failures)

@@ -1,5 +1,7 @@
 # S112 — Ordinary two-way door state and closing rules
 
+Retired as superseded December 6, not delivered in full. [Requirement transfer to F05 and S121](../S112_RETIREMENT.md) supersedes earlier open-story wording below; accepted history is retained.
+
 Parent: F05 (#12). Requested November 29, 2026 after S108 #144 playtesting. Broad story remains open. On December 5 the user committed the reviewed five-door batch as a sprint stretch goal; other pairs remain backlog.
 
 ## December 5 research refinement

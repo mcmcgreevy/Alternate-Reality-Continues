@@ -1270,7 +1270,14 @@
       "parent": "F05",
       "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhM6Xmk",
       "phase": "M1",
-      "status": "Backlog"
+      "status": "Retired",
+      "state": "closed",
+      "state_reason": "not_planned",
+      "project_archived": true,
+      "superseded_by": [
+        "S121"
+      ],
+      "remaining_scope_owner": "F05"
     },
     "S114": {
       "number": 155,
@@ -1279,8 +1286,7 @@
       "parent": "F09",
       "phase": "M2",
       "status": "Ready",
-      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhO5BYI",
-      "sprint": "2026-12-07"
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhO5BYI"
     },
     "S115": {
       "number": 156,
@@ -1335,6 +1341,16 @@
       "phase": "M2",
       "status": "Backlog",
       "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhO5BkU"
+    },
+    "S121": {
+      "number": 162,
+      "id": 6830887671,
+      "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/162",
+      "parent": "F05",
+      "phase": "M1",
+      "status": "Playtest",
+      "sprint": "2026-12-06",
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhO8HEs"
     }
   },
   "project": {
