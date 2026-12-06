@@ -16,7 +16,7 @@ Creation: 266 focused checks passed after the hidden-Speed correction, repeated 
 
 Door stretch: 1,564 checks passed across new-door behavior (920), S108 geometry/migration (471), persistence (129) and movement (44), plus the original-route/scene suite. Real OpenGL images confirmed the first door closed, open and open from its reverse side. The user subsequently accepted all isolated player checkpoints, including persistence and legacy reverse-side opening. [Detailed record](S112_STRETCH_ACCEPTANCE.md).
 
-Normal player saves were not modified for testing. Geometry revision 3 remains in save format v9, supports prior readers through migration, and is rejected by older binaries that cannot interpret it. Versions 3–8 remain loadable in the new build.
+Normal player saves were not modified for testing. Geometry revision 3 remains in save format v9, accepts prior save revisions through migration, and is rejected by older binaries that cannot interpret it. Versions 3–8 remain loadable in the new build.
 
 ## Decisions and lessons
 
@@ -32,4 +32,4 @@ Broad S112 stays open. Forty-two other ordinary City candidates, 22 service/scen
 
 ## Integration
 
-Original goal: [PR #153](https://github.com/mcmcgreevy/Alternate-Reality-Continues/pull/153). Five-door branch: `codex/s112-five-door-stretch`; final merge/publication reference will be added after integration. No standalone binary release or public deployment is claimed; publication here means the project repository.
+Original goal: [PR #153](https://github.com/mcmcgreevy/Alternate-Reality-Continues/pull/153). Five-door stretch: [PR #154](https://github.com/mcmcgreevy/Alternate-Reality-Continues/pull/154), merged and published to main December 6 at `f0f06f8`. The original goal and added stretch goal are complete; this sprint is closed. No standalone binary release or public deployment is claimed; publication here means the project repository.

@@ -8,13 +8,13 @@ Parent: F05 (#12). Requested November 29, 2026 after S108 #144 playtesting. Broa
 
 ## First bounded implementation handoff
 
-[Five-pair review](../S112_PAIR_REVIEW.md) records exact faces, canonical visual evidence, exclusion groups, versioned migration and acceptance requirements. The five-pair mapping is implemented locally as geometry revision 3; [verification and pending player acceptance](../S112_STRETCH_ACCEPTANCE.md).
+[Five-pair review](../S112_PAIR_REVIEW.md) records exact faces, canonical visual evidence, exclusion groups, versioned migration and acceptance requirements. The five-pair mapping is accepted and merged as geometry revision 3 in PR #154, December 6; [verification and acceptance](../S112_STRETCH_ACCEPTANCE.md). Broad S112 remains open for the remaining pairs.
 
 ## Player outcome
 An ordinary two-way doorway behaves as one physical door from either side, with understandable and explicitly agreed opening/closing rules.
 
 ## Problem and current behavior
-S108's three confirmed two-way doors now share one persistent open state, as explicitly approved. Other supported doors still store directional open states: the reverse face can look closed until separately opened. This is an implementation inconsistency, not an established historical distinction. Neither implementation automatically closes doors, and there is currently no player close-door action. Do not describe the current behavior as auto-closing or player-controlled closing.
+S108's three confirmed pairs and the five accepted S112 pairs now each share one persistent open state, as explicitly approved. Other supported doors still store directional open states: the reverse face can look closed until separately opened. This is an implementation inconsistency, not an established historical distinction. Neither implementation automatically closes doors, and there is currently no player close-door action. Do not describe the current behavior as auto-closing or player-controlled closing.
 
 ## Approved policy and remaining implementation prerequisites
 - Shared persistent opening without a close action or automatic timer is approved as a remake adaptation, not established ST behavior.

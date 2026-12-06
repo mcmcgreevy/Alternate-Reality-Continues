@@ -22,7 +22,7 @@ No normal player save was read, moved or overwritten for validation. The isolate
 
 ## Added stretch goal after original closeout
 
-The user subsequently added a bounded five-door S112 implementation/playtest to this sprint. [Stretch delivery record](S112_STRETCH_ACCEPTANCE.md) tracks its pending acceptance, integration and final review. This document records completion of the original goal, not completion of the added stretch work.
+The user subsequently added a bounded five-door S112 implementation/playtest to this sprint. [Stretch delivery record](S112_STRETCH_ACCEPTANCE.md) records acceptance and integration in PR #154 on December 6. [Final sprint review](SPRINT_REVIEW_2026-12-06.md) closes the added work. This document records completion of the original goal, not completion of the added stretch work.
 
 ## Boundaries and follow-up
 
