@@ -36,6 +36,6 @@ Updated 2026-11-22: F01 and stories S03/S08 are implemented. F02/F03 have [autom
 
 ## Planning cadence
 
-Standing cadence: Thursday through Wednesday, aligned with the Thursday usage reset. Reserve review, fixes, publication and closeout capacity before Wednesday. December 6–9 is a one-time S114 research transition sprint; the next regular window is December 10–16. Completed sprints stay closed.
+Standing cadence: Thursday through Wednesday, aligned with the Thursday usage reset. Reserve review, fixes, publication and closeout capacity before Wednesday. December 6–9 is a one-time S121 two-door playable transition sprint (S114 research deferred); the next regular window is December 10–16. Completed sprints stay closed.
 
 Keep only the next small batch of stories Ready. At each milestone, playtest its exit scenario, update coverage and deviations, and refine the next milestone. New discoveries become research/defect stories linked to their parent feature. Set dates only after estimating refined work; a dependency-ordered roadmap is more honest than a calendar assembled from guesses.

@@ -84,6 +84,8 @@ Acceptance: Extract documented types, weights, durations and temperature calcula
 
 ### F05 — Map and establishments
 
+December 6: S112 retired as superseded; [F05 requirement mapping](S112_RETIREMENT.md) retains its residual scope. S121 #162 is the committed two-door playable story, currently awaiting player acceptance. S114 research is deferred from this transition sprint.
+
 2026-11-22 refinement: [S05 evidence inventory and correction gates](stories/S05_MAP_AUDIT.md). Ready for research, not city-wide implementation.
 
 Parent: E02 · Milestone: M1 · Coverage: Partial · Source: [world](../assets/documentation/kroah-city-st-v2/world.html).

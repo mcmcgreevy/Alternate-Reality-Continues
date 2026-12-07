@@ -1,5 +1,7 @@
 # S114 — Resolve the food-and-water implementation contract
 
+December 6 superseding decision: deferred from the transition sprint in favor of S121. Ready research work, uncommitted and not started; reassess for December 10–16. Earlier commitment wording below is historical.
+
 GitHub: https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/155
 
 Parent feature: F09 #16. Split from S09 #42 on December 6, 2026. Research story; Ready and committed December 6 for the December 6–9 transition sprint; supersedes the December 7 start. See ../SPRINT_2026-12-07.md. No gameplay authorization from this issue alone.
