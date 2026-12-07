@@ -17,6 +17,6 @@ Save format remains v9. Revisions 1–4 load; prior binaries reject revision 4. 
 - Real OpenGL captures of both doors were inspected closed, open and from the reverse side after crossing. Both shared doorways remain visibly open; other farther doors remain independently closed.
 - Isolated checkpoints 1 and 5 prepared successfully. No normal save loaded or overwritten. [Player instructions](S121_PLAYTEST.md).
 
-## Remaining acceptance
+## Player acceptance — December 7, 2026
 
-Player playtest, any required fixes, merge/repository publication and final sprint review are pending. No Done or merge claim. S121 replaces a bounded part of retired S112; broader requirements are retained under F05, not counted delivered.
+User reports all tests pass and explicitly accepts S121. Repeated E on an already-open door still announces opening; this is accepted as separate follow-up S122, not a blocker or permission to add closing. Integration and sprint review follow acceptance. S121 replaces a bounded part of retired S112; broader requirements are retained under F05, not counted delivered.

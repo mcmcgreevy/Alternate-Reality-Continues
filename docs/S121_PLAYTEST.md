@@ -1,6 +1,6 @@
 # S121 two-door playtest
 
-December 6, 2026. Player acceptance pending. These fixtures use a separate S121 save directory; normal journeys and S07/S108/S112 tests are untouched.
+December 6, 2026. Player tests accepted December 7; repeated-E feedback is tracked separately as S122. These fixtures use a separate S121 save directory; normal journeys and S07/S108/S112 tests are untouched.
 
 Close the game before selecting another checkpoint. Run:
 
