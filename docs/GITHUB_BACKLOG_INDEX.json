@@ -1348,9 +1348,18 @@
       "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/162",
       "parent": "F05",
       "phase": "M1",
-      "status": "Playtest",
+      "status": "Done",
       "sprint": "2026-12-06",
-      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhO8HEs"
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhO8HEs",
+      "state": "closed"
+    },
+    "S122": {
+      "number": 164,
+      "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/164",
+      "parent": "F05",
+      "phase": "M1",
+      "status": "Backlog",
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhPKvLs"
     }
   },
   "project": {

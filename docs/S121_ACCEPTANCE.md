@@ -19,4 +19,4 @@ Save format remains v9. Revisions 1–4 load; prior binaries reject revision 4. 
 
 ## Player acceptance — December 7, 2026
 
-User reports all tests pass and explicitly accepts S121. Repeated E on an already-open door still announces opening; this is accepted as separate follow-up S122, not a blocker or permission to add closing. Integration and sprint review follow acceptance. S121 replaces a bounded part of retired S112; broader requirements are retained under F05, not counted delivered.
+User reports all tests pass and explicitly accepts S121. Repeated E on an already-open door still announces opening; this is accepted as separate follow-up S122, not a blocker or permission to add closing. Merged and published December 7 in PR #163 (6216eb9). S121 is Done. [Final sprint review](SPRINT_REVIEW_2026-12-07.md). S121 replaces a bounded part of retired S112; broader requirements are retained under F05, not counted delivered.
