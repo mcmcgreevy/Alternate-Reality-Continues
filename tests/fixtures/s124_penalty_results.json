@@ -1,0 +1,2980 @@
+{
+  "archive_sha256": "1ee57ea2362345c6b6389f4ff5c813ea1c4ca311311d6d503ea7d507368a9000",
+  "canonical_source_hashes": {
+    "kroah-city-st-v2/characterMetabolism.html": "9079143a40b3c69c0e848514b136b9355346918363dc67bef5739ad91f2ecfce",
+    "kroah-city-st-v2/characterStats.html": "607c3c371e9b13aaac840a7a57165af316f6d4f7808686a8da3fd69f875ed6f5",
+    "kroah-city-st-v2/technicalNotes.html": "1e181bd1f0dc81ebe8e9542b552205f7160371456f9ce19f83131ed9dfcad041"
+  },
+  "stat_order": [
+    "strength",
+    "intelligence",
+    "wisdom",
+    "skill",
+    "stamina",
+    "charisma",
+    "speed"
+  ],
+  "all_targets": [
+    {
+      "owner": "hunger",
+      "target": "strength",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32768,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        0
+      ],
+      "status_countdown": 12
+    },
+    {
+      "owner": "hunger",
+      "target": "intelligence",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32769,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        1
+      ],
+      "status_countdown": 12
+    },
+    {
+      "owner": "hunger",
+      "target": "wisdom",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32770,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        2
+      ],
+      "status_countdown": 12
+    },
+    {
+      "owner": "hunger",
+      "target": "skill",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32771,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        3
+      ],
+      "status_countdown": 12
+    },
+    {
+      "owner": "hunger",
+      "target": "stamina",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32772,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        4
+      ],
+      "status_countdown": 12
+    },
+    {
+      "owner": "hunger",
+      "target": "charisma",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32773,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        5
+      ],
+      "status_countdown": 12
+    },
+    {
+      "owner": "hunger",
+      "target": "speed",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32774,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        6
+      ],
+      "status_countdown": 12
+    },
+    {
+      "owner": "thirst",
+      "target": "strength",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32768,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        0
+      ],
+      "status_countdown": 12
+    },
+    {
+      "owner": "thirst",
+      "target": "intelligence",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32769,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        1
+      ],
+      "status_countdown": 12
+    },
+    {
+      "owner": "thirst",
+      "target": "wisdom",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32770,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        2
+      ],
+      "status_countdown": 12
+    },
+    {
+      "owner": "thirst",
+      "target": "skill",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32771,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        3
+      ],
+      "status_countdown": 12
+    },
+    {
+      "owner": "thirst",
+      "target": "stamina",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32772,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        4
+      ],
+      "status_countdown": 12
+    },
+    {
+      "owner": "thirst",
+      "target": "charisma",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32773,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        5
+      ],
+      "status_countdown": 12
+    },
+    {
+      "owner": "thirst",
+      "target": "speed",
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32774,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        6
+      ],
+      "status_countdown": 12
+    }
+  ],
+  "gate_boundaries": [
+    {
+      "gate": 0,
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 6,
+      "rng_rotation": 0,
+      "draws": [
+        0
+      ],
+      "status_countdown": 12
+    },
+    {
+      "gate": 127,
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32518,
+      "rng_rotation": 0,
+      "draws": [
+        127
+      ],
+      "status_countdown": 12
+    },
+    {
+      "gate": 128,
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 32774,
+      "rng_rotation": 65528,
+      "draws": [
+        128,
+        6
+      ],
+      "status_countdown": 12
+    },
+    {
+      "gate": 255,
+      "owners": {
+        "generic": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hunger": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "fatigue": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "thirst": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bonus": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rng_word": 65286,
+      "rng_rotation": 65528,
+      "draws": [
+        255,
+        6
+      ],
+      "status_countdown": 12
+    }
+  ],
+  "target_rejection": {
+    "owners": {
+      "generic": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hunger": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "fatigue": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "thirst": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bonus": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "rng_word": 550849425,
+    "rng_rotation": 10,
+    "draws": [
+      128,
+      7,
+      53
+    ],
+    "status_countdown": 12
+  },
+  "penalty_byte_overflow": {
+    "owners": {
+      "generic": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hunger": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fatigue": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "thirst": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bonus": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "rng_word": 32768,
+    "rng_rotation": 65528,
+    "draws": [
+      128,
+      0
+    ],
+    "status_countdown": 12
+  },
+  "recovery_and_intermediate_stages": [
+    {
+      "owner": "hunger",
+      "raw_value": 4351,
+      "before": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      },
+      "after": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      }
+    },
+    {
+      "owner": "hunger",
+      "raw_value": 4352,
+      "before": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      },
+      "after": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      }
+    },
+    {
+      "owner": "hunger",
+      "raw_value": 24831,
+      "before": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      },
+      "after": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      }
+    },
+    {
+      "owner": "hunger",
+      "raw_value": 24832,
+      "before": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      },
+      "after": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 65528,
+        "draws": [
+          128,
+          0
+        ],
+        "status_countdown": 12
+      }
+    },
+    {
+      "owner": "thirst",
+      "raw_value": 4351,
+      "before": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      },
+      "after": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      }
+    },
+    {
+      "owner": "thirst",
+      "raw_value": 4352,
+      "before": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      },
+      "after": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      }
+    },
+    {
+      "owner": "thirst",
+      "raw_value": 14591,
+      "before": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      },
+      "after": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      }
+    },
+    {
+      "owner": "thirst",
+      "raw_value": 14592,
+      "before": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 8,
+        "draws": [],
+        "status_countdown": 12
+      },
+      "after": {
+        "owners": {
+          "generic": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "hunger": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "fatigue": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "thirst": [
+            10,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "bonus": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "rng_word": 32768,
+        "rng_rotation": 65528,
+        "draws": [
+          128,
+          0
+        ],
+        "status_countdown": 12
+      }
+    }
+  ],
+  "bloating_cycles": [
+    {
+      "baseline": 0,
+      "observations": [
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 4,
+          "bloated": true
+        },
+        {
+          "digestion": 255,
+          "generic_speed_penalty": 4,
+          "bloated": true
+        },
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 4,
+          "bloated": true
+        },
+        {
+          "digestion": 127,
+          "generic_speed_penalty": 0,
+          "bloated": false
+        },
+        {
+          "digestion": 0,
+          "generic_speed_penalty": 0,
+          "bloated": false
+        },
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 4,
+          "bloated": true
+        },
+        {
+          "digestion": 127,
+          "generic_speed_penalty": 0,
+          "bloated": false
+        }
+      ]
+    },
+    {
+      "baseline": 7,
+      "observations": [
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 11,
+          "bloated": true
+        },
+        {
+          "digestion": 255,
+          "generic_speed_penalty": 11,
+          "bloated": true
+        },
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 11,
+          "bloated": true
+        },
+        {
+          "digestion": 127,
+          "generic_speed_penalty": 7,
+          "bloated": false
+        },
+        {
+          "digestion": 0,
+          "generic_speed_penalty": 7,
+          "bloated": false
+        },
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 11,
+          "bloated": true
+        },
+        {
+          "digestion": 127,
+          "generic_speed_penalty": 7,
+          "bloated": false
+        }
+      ]
+    },
+    {
+      "baseline": 252,
+      "observations": [
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 255,
+          "bloated": true
+        },
+        {
+          "digestion": 255,
+          "generic_speed_penalty": 255,
+          "bloated": true
+        },
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 255,
+          "bloated": true
+        },
+        {
+          "digestion": 127,
+          "generic_speed_penalty": 251,
+          "bloated": false
+        },
+        {
+          "digestion": 0,
+          "generic_speed_penalty": 251,
+          "bloated": false
+        },
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 255,
+          "bloated": true
+        },
+        {
+          "digestion": 127,
+          "generic_speed_penalty": 251,
+          "bloated": false
+        }
+      ]
+    },
+    {
+      "baseline": 254,
+      "observations": [
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 255,
+          "bloated": true
+        },
+        {
+          "digestion": 255,
+          "generic_speed_penalty": 255,
+          "bloated": true
+        },
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 255,
+          "bloated": true
+        },
+        {
+          "digestion": 127,
+          "generic_speed_penalty": 251,
+          "bloated": false
+        },
+        {
+          "digestion": 0,
+          "generic_speed_penalty": 251,
+          "bloated": false
+        },
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 255,
+          "bloated": true
+        },
+        {
+          "digestion": 127,
+          "generic_speed_penalty": 251,
+          "bloated": false
+        }
+      ]
+    },
+    {
+      "baseline": 255,
+      "observations": [
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 255,
+          "bloated": true
+        },
+        {
+          "digestion": 255,
+          "generic_speed_penalty": 255,
+          "bloated": true
+        },
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 255,
+          "bloated": true
+        },
+        {
+          "digestion": 127,
+          "generic_speed_penalty": 251,
+          "bloated": false
+        },
+        {
+          "digestion": 0,
+          "generic_speed_penalty": 251,
+          "bloated": false
+        },
+        {
+          "digestion": 128,
+          "generic_speed_penalty": 255,
+          "bloated": true
+        },
+        {
+          "digestion": 127,
+          "generic_speed_penalty": 251,
+          "bloated": false
+        }
+      ]
+    }
+  ],
+  "status_cadence_and_chunking": [
+    {
+      "accelerated": false,
+      "chunks": [
+        3600
+      ],
+      "status_updates": 60,
+      "final": {
+        "owners": {
+          "generic": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hunger": [
+            7,
+            1,
+            3,
+            5,
+            3,
+            3,
+            5
+          ],
+          "fatigue": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "thirst": [
+            7,
+            3,
+            4,
+            6,
+            6,
+            2,
+            4
+          ],
+          "bonus": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rng_word": 2036305207,
+        "rng_rotation": 10,
+        "draws": [
+          141,
+          21,
+          158,
+          134,
+          57,
+          60,
+          23,
+          181,
+          170,
+          151,
+          192,
+          243,
+          252,
+          166,
+          179,
+          36,
+          52,
+          19,
+          214,
+          204,
+          50,
+          248,
+          31,
+          130,
+          220,
+          160,
+          119,
+          170,
+          229,
+          26,
+          167,
+          70,
+          75,
+          248,
+          11,
+          5,
+          155,
+          155,
+          184,
+          12,
+          113,
+          219,
+          7,
+          22,
+          121,
+          84,
+          116,
+          103,
+          166,
+          73,
+          210,
+          56,
+          173,
+          49,
+          242,
+          113,
+          169,
+          4,
+          64,
+          61,
+          21,
+          140,
+          139,
+          190,
+          48,
+          16,
+          69,
+          160,
+          123,
+          43,
+          29,
+          146,
+          162,
+          131,
+          2,
+          71,
+          29,
+          35,
+          202,
+          27,
+          200,
+          230,
+          30,
+          141,
+          223,
+          190,
+          204,
+          103,
+          117,
+          210,
+          104,
+          79,
+          242,
+          88,
+          170,
+          104,
+          27,
+          202,
+          90,
+          129,
+          235,
+          104,
+          134,
+          11,
+          46,
+          72,
+          26,
+          122,
+          194,
+          116,
+          124,
+          109,
+          178,
+          70,
+          211,
+          40,
+          21,
+          236,
+          156,
+          63,
+          6,
+          34,
+          179,
+          208,
+          61,
+          69,
+          102,
+          127,
+          69,
+          45,
+          179,
+          228,
+          125,
+          62,
+          75,
+          132,
+          175,
+          151,
+          35,
+          228,
+          175,
+          122,
+          214,
+          98,
+          144,
+          224,
+          54,
+          112,
+          16,
+          181,
+          88,
+          236,
+          159,
+          22,
+          242,
+          118,
+          136,
+          56,
+          217,
+          76,
+          66,
+          113,
+          158,
+          11,
+          91,
+          251,
+          136,
+          166,
+          200,
+          112,
+          61,
+          64,
+          198,
+          241,
+          197,
+          45,
+          224,
+          70,
+          243,
+          5,
+          252,
+          227,
+          99,
+          180,
+          140,
+          17,
+          87
+        ],
+        "status_countdown": 12
+      }
+    },
+    {
+      "accelerated": false,
+      "chunks": [
+        12,
+        58,
+        3530
+      ],
+      "status_updates": 60,
+      "final": {
+        "owners": {
+          "generic": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hunger": [
+            7,
+            1,
+            3,
+            5,
+            3,
+            3,
+            5
+          ],
+          "fatigue": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "thirst": [
+            7,
+            3,
+            4,
+            6,
+            6,
+            2,
+            4
+          ],
+          "bonus": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rng_word": 2036305207,
+        "rng_rotation": 10,
+        "draws": [
+          141,
+          21,
+          158,
+          134,
+          57,
+          60,
+          23,
+          181,
+          170,
+          151,
+          192,
+          243,
+          252,
+          166,
+          179,
+          36,
+          52,
+          19,
+          214,
+          204,
+          50,
+          248,
+          31,
+          130,
+          220,
+          160,
+          119,
+          170,
+          229,
+          26,
+          167,
+          70,
+          75,
+          248,
+          11,
+          5,
+          155,
+          155,
+          184,
+          12,
+          113,
+          219,
+          7,
+          22,
+          121,
+          84,
+          116,
+          103,
+          166,
+          73,
+          210,
+          56,
+          173,
+          49,
+          242,
+          113,
+          169,
+          4,
+          64,
+          61,
+          21,
+          140,
+          139,
+          190,
+          48,
+          16,
+          69,
+          160,
+          123,
+          43,
+          29,
+          146,
+          162,
+          131,
+          2,
+          71,
+          29,
+          35,
+          202,
+          27,
+          200,
+          230,
+          30,
+          141,
+          223,
+          190,
+          204,
+          103,
+          117,
+          210,
+          104,
+          79,
+          242,
+          88,
+          170,
+          104,
+          27,
+          202,
+          90,
+          129,
+          235,
+          104,
+          134,
+          11,
+          46,
+          72,
+          26,
+          122,
+          194,
+          116,
+          124,
+          109,
+          178,
+          70,
+          211,
+          40,
+          21,
+          236,
+          156,
+          63,
+          6,
+          34,
+          179,
+          208,
+          61,
+          69,
+          102,
+          127,
+          69,
+          45,
+          179,
+          228,
+          125,
+          62,
+          75,
+          132,
+          175,
+          151,
+          35,
+          228,
+          175,
+          122,
+          214,
+          98,
+          144,
+          224,
+          54,
+          112,
+          16,
+          181,
+          88,
+          236,
+          159,
+          22,
+          242,
+          118,
+          136,
+          56,
+          217,
+          76,
+          66,
+          113,
+          158,
+          11,
+          91,
+          251,
+          136,
+          166,
+          200,
+          112,
+          61,
+          64,
+          198,
+          241,
+          197,
+          45,
+          224,
+          70,
+          243,
+          5,
+          252,
+          227,
+          99,
+          180,
+          140,
+          17,
+          87
+        ],
+        "status_countdown": 12
+      }
+    },
+    {
+      "accelerated": true,
+      "chunks": [
+        15
+      ],
+      "status_updates": 15,
+      "final": {
+        "owners": {
+          "generic": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hunger": [
+            1,
+            0,
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "fatigue": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "thirst": [
+            1,
+            0,
+            1,
+            2,
+            1,
+            1,
+            2
+          ],
+          "bonus": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rng_word": 626119071,
+        "rng_rotation": 2,
+        "draws": [
+          141,
+          21,
+          158,
+          134,
+          57,
+          60,
+          23,
+          181,
+          170,
+          151,
+          192,
+          243,
+          252,
+          166,
+          179,
+          36,
+          52,
+          19,
+          214,
+          204,
+          50,
+          248,
+          31,
+          130,
+          220,
+          160,
+          119,
+          170,
+          229,
+          26,
+          167,
+          70,
+          75,
+          248,
+          11,
+          5,
+          155,
+          155,
+          184,
+          12,
+          113,
+          219,
+          7,
+          22,
+          121,
+          84,
+          116
+        ],
+        "status_countdown": 12
+      }
+    },
+    {
+      "accelerated": true,
+      "chunks": [
+        1,
+        4,
+        10
+      ],
+      "status_updates": 15,
+      "final": {
+        "owners": {
+          "generic": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hunger": [
+            1,
+            0,
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "fatigue": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "thirst": [
+            1,
+            0,
+            1,
+            2,
+            1,
+            1,
+            2
+          ],
+          "bonus": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rng_word": 626119071,
+        "rng_rotation": 2,
+        "draws": [
+          141,
+          21,
+          158,
+          134,
+          57,
+          60,
+          23,
+          181,
+          170,
+          151,
+          192,
+          243,
+          252,
+          166,
+          179,
+          36,
+          52,
+          19,
+          214,
+          204,
+          50,
+          248,
+          31,
+          130,
+          220,
+          160,
+          119,
+          170,
+          229,
+          26,
+          167,
+          70,
+          75,
+          248,
+          11,
+          5,
+          155,
+          155,
+          184,
+          12,
+          113,
+          219,
+          7,
+          22,
+          121,
+          84,
+          116
+        ],
+        "status_countdown": 12
+      }
+    }
+  ]
+}

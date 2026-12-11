@@ -2,7 +2,7 @@
 
 GitHub: https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/169
 
-December 11: player reported “Playtest passed.” Acceptance complete, integration pending in draft PR #170; no runtime changes after acceptance.
+December 11: player reported “Playtest passed,” then authorized merge/closure. Accepted and published in PR #170 (`92d57a3`), closed/Done; no runtime changes after acceptance. The sprint remains open.
 
 Parent F05 #12, drawn from retired S112 residual inventory. [Readiness evidence](../READINESS_2026-12-11.md). Committed December 11 after actual outward and return movement passed for both approaches (66/67 and 40/39 steps). The proposed (26,12) door remains held, not silently included.
 

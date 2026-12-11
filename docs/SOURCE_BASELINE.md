@@ -52,6 +52,8 @@ Evidence-backed exceptions follow this policy. A discretionary new remake adapta
 
 ## Existing implementation awaiting reconciliation
 
+December 11 S124 decisions: after reviewing alternatives, the user approved capping each hunger/thirst penalty contribution at 255 and keeping bloating's 0-or-4 Speed penalty separately owned. These are remake adaptations, not candidate behavior. [Penalty contract and source reconciliation](S124_PENALTY_CONTRACT.md) records the candidate's byte wrap and shared-slot loss. Retain Kroah's documented 15-game-minute severe-penalty cadence despite the candidate's faster status path. No runtime implementation is approved by this research; S125 retains aggregation bounds, stage/phase, RNG integration and save/consumer decisions.
+
 December 11: [S123 numerical evidence](S123_NUMERICAL_EVIDENCE.md) records candidate inclusive integer stage comparisons, startup phases and fractional overflow details against Kroah's canonical documentation. No runtime metabolism rule or adaptation is approved by that research. S125 owns reconciliation decisions before implementation; S124 owns penalty/recovery behavior.
 
 | Area | Current departure / next verification |

@@ -1,6 +1,6 @@
 # S126 — Single street-door acceptance
 
-December 11, 2026. The user reported “Playtest passed.” [S126 #169](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/169) has player acceptance with no reported defects. Integration remains pending in draft PR #170; not Done or merged to main. No runtime change follows acceptance.
+December 11, 2026. The user reported “Playtest passed,” then explicitly authorized merge and closure. [S126 #169](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/169) is accepted, merged and published in PR #170 (`92d57a3`), and closed/Done. No runtime changes followed acceptance. The sprint remains open by user direction.
 
 Only (8,27) E / (9,27) W is added to the explicit shared-state mapping. Geometry revision 5 retains legitimate old face openings with OR. Map data, approached-face access, all ten prior shared pairs and S122 feedback remain unchanged. The proposed (26,12) pair failed incoming-access readiness and stays independent under F05, with no hidden topology fix.
 

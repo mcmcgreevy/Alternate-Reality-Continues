@@ -2,9 +2,11 @@
 
 GitHub: https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/167
 
-Parent F09 #16. Replaces S114 #155 penalty scope; [requirement mapping](../S114_RETIREMENT.md). Backlog, uncommitted.
+Parent F09 #16. Replaces S114 #155 penalty scope; [requirement mapping](../S114_RETIREMENT.md). Committed December 11 after the user's instruction to continue and [bounded readiness review](../S124_READINESS.md). Research only; S125/S115 remain uncommitted. Required policy decisions, review and publication remain part of Done.
 
 Outcome: source-linked severe-need and bloating penalty/recovery contract, with deterministic fixtures and safe ownership of stat contributions.
+
+December 11 progress: [contract/evidence](../S124_PENALTY_CONTRACT.md) and original-code fixtures prepared; 565 contract checks pass. The user approved contribution caps at 255 and separate bloating ownership after reviewing alternatives. Full research acceptance and publication remain pending; no runtime code changed.
 
 Acceptance: resolve update frequency versus the numerical/status clocks, random gate and target domain (including hidden Speed), draw ordering and deterministic RNG interface, accumulation/bounds, hunger/thirst-specific removal, bloating apply-once/removal and coexistence with unrelated effects. Reconcile source contradictions through explicit decisions. Demonstrate boundary/recovery and split-time draw-equivalence cases and hand off ownership/persistence requirements to S125. Review, fixes and publication are part of completion.
 

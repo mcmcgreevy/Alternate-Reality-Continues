@@ -1385,8 +1385,12 @@
       "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/166",
       "parent": "F09",
       "phase": "M2",
-      "status": "In Progress",
-      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhQmDU4"
+      "status": "Done",
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhQmDU4",
+      "state": "closed",
+      "state_reason": "completed",
+      "merged_pr": 170,
+      "merge_commit": "92d57a30309ad9f4d45f695bfa55fdc5829c893f"
     },
     "S124": {
       "number": 167,
@@ -1394,7 +1398,7 @@
       "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/167",
       "parent": "F09",
       "phase": "M2",
-      "status": "Backlog",
+      "status": "In Progress",
       "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhQmDZI"
     },
     "S125": {
@@ -1412,8 +1416,12 @@
       "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/169",
       "parent": "F05",
       "phase": "M1",
-      "status": "Playtest",
-      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhQmDjE"
+      "status": "Done",
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhQmDjE",
+      "state": "closed",
+      "state_reason": "completed",
+      "merged_pr": 170,
+      "merge_commit": "92d57a30309ad9f4d45f695bfa55fdc5829c893f"
     }
   },
   "project": {
