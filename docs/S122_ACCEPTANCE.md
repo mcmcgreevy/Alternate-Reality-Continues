@@ -2,6 +2,8 @@
 
 December 11, 2026: the user reported “Playtest passed.” Player acceptance is complete with no reported defects. Integration/publication remains pending.
 
+Published for integration in [PR #165](https://github.com/mcmcgreevy/Alternate-Reality-Continues/pull/165), implementation commit `5de685b`. GitHub reports a clean, mergeable PR with no configured status checks. Automatic approval review blocked the merge pending explicit user authorization to change main. The story remains open; branch publication is not completed integration.
+
 Automated verification with bundled Godot 4.5.1 and isolated `tools/appdata-s122-tests`: S122 feedback suite 408 checks, zero failures; S112/S121 shared-door and legacy-save suite 1,428 checks, zero failures; original route/directional-door/save/production-scene suite PASS. `git diff --check` passed. The production keyboard test enters an existing journey explicitly; its first run incorrectly left the title screen active and was corrected before the passing run.
 
 The focused scene check verifies E-to-journal routing; the user's subsequent passing playtest supplies player acceptance of visible feedback. No normal player saves were used by automated verification. No runtime changes followed the passing checks or player acceptance.
