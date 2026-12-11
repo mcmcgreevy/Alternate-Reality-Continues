@@ -1,12 +1,12 @@
 # S126 — Single street-door acceptance
 
-December 11, 2026. [S126 #169](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/169) implemented locally and ready for player acceptance; not Done, merged or published to main.
+December 11, 2026. The user reported “Playtest passed.” [S126 #169](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/169) has player acceptance with no reported defects. Integration remains pending in draft PR #170; not Done or merged to main. No runtime change follows acceptance.
 
 Only (8,27) E / (9,27) W is added to the explicit shared-state mapping. Geometry revision 5 retains legitimate old face openings with OR. Map data, approached-face access, all ten prior shared pairs and S122 feedback remain unchanged. The proposed (26,12) pair failed incoming-access readiness and stays independent under F05, with no hidden topology fix.
 
 Verification: 6 actual-route/access checks, 1,792 shared-door/legacy-migration checks, 446 repeated-feedback checks, 519 geometry/migration checks, 129 persistence checks and 44 movement checks passed (2,936 total), plus the original route/scene suite. The access suite actually walks both routes and checks that the held pair remains unchanged. Godot 4.5.1 used isolated `tools/appdata-s126-playtest` storage.
 
-Real OpenGL rendering was inspected for six views: closed, open and crossed/reversed, starting on each side. The closed leaf blocks the view; both opened approaches show the passage with no reverse-side leaf. Reproduction script and images are development-only under `tools/reference/capture_s126.gd` and `s126-{8,9}-{0,1,2}.png`. Player acceptance remains necessary.
+Real OpenGL rendering was inspected for six views: closed, open and crossed/reversed, starting on each side. The closed leaf blocks the view; both opened approaches show the passage with no reverse-side leaf. Reproduction script and images are development-only under `tools/reference/capture_s126.gd` and `s126-{8,9}-{0,1,2}.png`. The user subsequently accepted the playtest below.
 
 ## Five-to-ten-minute player test
 
