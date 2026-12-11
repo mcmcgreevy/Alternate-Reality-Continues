@@ -52,6 +52,8 @@ Evidence-backed exceptions follow this policy. A discretionary new remake adapta
 
 ## Existing implementation awaiting reconciliation
 
+December 11: [S123 numerical evidence](S123_NUMERICAL_EVIDENCE.md) records candidate inclusive integer stage comparisons, startup phases and fractional overflow details against Kroah's canonical documentation. No runtime metabolism rule or adaptation is approved by that research. S125 owns reconciliation decisions before implementation; S124 owns penalty/recovery behavior.
+
 | Area | Current departure / next verification |
 | --- | --- |
 | Calendar and time | S03 reconciles the ST start date, calendar, ordinary/accelerated clock and explicit pause policy; see S03_CLOCK.md. Service content and movement distance calibration remain separately owned. |

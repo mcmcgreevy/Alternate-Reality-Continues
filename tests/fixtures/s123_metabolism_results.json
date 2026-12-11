@@ -1,0 +1,653 @@
+{
+  "module_05_sha256": "8dcd198113217567d412f50af3ce7b2dd33a8981d14a8cde5b8545b319e56190",
+  "archive_sha256": "1ee57ea2362345c6b6389f4ff5c813ea1c4ca311311d6d503ea7d507368a9000",
+  "extracted_image_sha256": "e8088c06a27e87369aaabc714a22b1964787c0c344134a5c5fde5931302eca56",
+  "canonical_source_hashes": {
+    "kroah-city-st-v2/characterMetabolism.html": "9079143a40b3c69c0e848514b136b9355346918363dc67bef5739ad91f2ecfce",
+    "kroah-city-st-v2/characterItems.html": "94570e932ee6095feb69a7d10a6c38bbf4726adef989005f153e0832087e2fec",
+    "kroah-city-st-v2/technicalNotes.html": "1e181bd1f0dc81ebe8e9542b552205f7160371456f9ce19f83131ed9dfcad041"
+  },
+  "initial_countdowns": {
+    "effect": 6,
+    "accumulation": 25,
+    "status": 12,
+    "calendar": 70
+  },
+  "fixed_point_accumulation": [
+    {
+      "rate_raw": 0,
+      "initial_raw": 0,
+      "countdown": 3600,
+      "hunger_raw": 0,
+      "thirst_raw": 0,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 0,
+      "initial_raw": 255,
+      "countdown": 3600,
+      "hunger_raw": 255,
+      "thirst_raw": 255,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 0,
+      "initial_raw": 4096,
+      "countdown": 3600,
+      "hunger_raw": 4096,
+      "thirst_raw": 4096,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 0,
+      "initial_raw": 65280,
+      "countdown": 3600,
+      "hunger_raw": 65280,
+      "thirst_raw": 65280,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 0,
+      "initial_raw": 65408,
+      "countdown": 3600,
+      "hunger_raw": 65408,
+      "thirst_raw": 65408,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 0,
+      "initial_raw": 65535,
+      "countdown": 3600,
+      "hunger_raw": 65535,
+      "thirst_raw": 65535,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 64,
+      "initial_raw": 0,
+      "countdown": 3600,
+      "hunger_raw": 64,
+      "thirst_raw": 64,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 64,
+      "initial_raw": 255,
+      "countdown": 3600,
+      "hunger_raw": 319,
+      "thirst_raw": 319,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 64,
+      "initial_raw": 4096,
+      "countdown": 3600,
+      "hunger_raw": 4160,
+      "thirst_raw": 4160,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 64,
+      "initial_raw": 65280,
+      "countdown": 3600,
+      "hunger_raw": 65344,
+      "thirst_raw": 65344,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 64,
+      "initial_raw": 65408,
+      "countdown": 3600,
+      "hunger_raw": 65472,
+      "thirst_raw": 65472,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 64,
+      "initial_raw": 65535,
+      "countdown": 3600,
+      "hunger_raw": 65343,
+      "thirst_raw": 65343,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 128,
+      "initial_raw": 0,
+      "countdown": 3600,
+      "hunger_raw": 128,
+      "thirst_raw": 128,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 128,
+      "initial_raw": 255,
+      "countdown": 3600,
+      "hunger_raw": 383,
+      "thirst_raw": 383,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 128,
+      "initial_raw": 4096,
+      "countdown": 3600,
+      "hunger_raw": 4224,
+      "thirst_raw": 4224,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 128,
+      "initial_raw": 65280,
+      "countdown": 3600,
+      "hunger_raw": 65408,
+      "thirst_raw": 65408,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 128,
+      "initial_raw": 65408,
+      "countdown": 3600,
+      "hunger_raw": 65280,
+      "thirst_raw": 65280,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 128,
+      "initial_raw": 65535,
+      "countdown": 3600,
+      "hunger_raw": 65407,
+      "thirst_raw": 65407,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 148,
+      "initial_raw": 0,
+      "countdown": 3600,
+      "hunger_raw": 148,
+      "thirst_raw": 148,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 148,
+      "initial_raw": 255,
+      "countdown": 3600,
+      "hunger_raw": 403,
+      "thirst_raw": 403,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 148,
+      "initial_raw": 4096,
+      "countdown": 3600,
+      "hunger_raw": 4244,
+      "thirst_raw": 4244,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 148,
+      "initial_raw": 65280,
+      "countdown": 3600,
+      "hunger_raw": 65428,
+      "thirst_raw": 65428,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 148,
+      "initial_raw": 65408,
+      "countdown": 3600,
+      "hunger_raw": 65300,
+      "thirst_raw": 65300,
+      "digestion": 0
+    },
+    {
+      "rate_raw": 148,
+      "initial_raw": 65535,
+      "countdown": 3600,
+      "hunger_raw": 65427,
+      "thirst_raw": 65427,
+      "digestion": 0
+    }
+  ],
+  "digestion_decay": [
+    {
+      "before": 0,
+      "after": 0
+    },
+    {
+      "before": 1,
+      "after": 0
+    },
+    {
+      "before": 2,
+      "after": 0
+    },
+    {
+      "before": 3,
+      "after": 0
+    },
+    {
+      "before": 4,
+      "after": 1
+    },
+    {
+      "before": 127,
+      "after": 124
+    },
+    {
+      "before": 128,
+      "after": 125
+    },
+    {
+      "before": 130,
+      "after": 127
+    },
+    {
+      "before": 131,
+      "after": 128
+    },
+    {
+      "before": 255,
+      "after": 252
+    }
+  ],
+  "cadence": {
+    "ordinary": {
+      "calls_observed": 7225,
+      "update_calls": [
+        25,
+        3625,
+        7225
+      ],
+      "final": {
+        "countdown": 3600,
+        "hunger_raw": 384,
+        "thirst_raw": 384,
+        "digestion": 0
+      }
+    },
+    "accelerated": {
+      "calls_observed": 31,
+      "update_calls": [
+        1,
+        16,
+        31
+      ],
+      "final": {
+        "countdown": 3600,
+        "hunger_raw": 384,
+        "thirst_raw": 384,
+        "digestion": 0
+      }
+    }
+  },
+  "accelerated_remaining_after_one_call": 3359,
+  "status_gate": {
+    "ordinary": [
+      12,
+      72,
+      132
+    ],
+    "accelerated": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132
+    ]
+  },
+  "stages": {
+    "hunger": [
+      {
+        "raw_value": 0,
+        "status_code": 0,
+        "callback_offset": 8900
+      },
+      {
+        "raw_value": 4095,
+        "status_code": 0,
+        "callback_offset": 8900
+      },
+      {
+        "raw_value": 4096,
+        "status_code": 0,
+        "callback_offset": 8900
+      },
+      {
+        "raw_value": 4097,
+        "status_code": 0,
+        "callback_offset": 8900
+      },
+      {
+        "raw_value": 4351,
+        "status_code": 0,
+        "callback_offset": 8900
+      },
+      {
+        "raw_value": 4352,
+        "status_code": 26,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 12287,
+        "status_code": 26,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 12288,
+        "status_code": 26,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 12289,
+        "status_code": 26,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 12543,
+        "status_code": 26,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 12544,
+        "status_code": 13,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 24575,
+        "status_code": 13,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 24576,
+        "status_code": 13,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 24577,
+        "status_code": 13,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 24831,
+        "status_code": 13,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 24832,
+        "status_code": 39,
+        "callback_offset": 8848
+      },
+      {
+        "raw_value": 65535,
+        "status_code": 39,
+        "callback_offset": 8848
+      }
+    ],
+    "thirst": [
+      {
+        "raw_value": 0,
+        "status_code": 0,
+        "callback_offset": 8924
+      },
+      {
+        "raw_value": 4095,
+        "status_code": 0,
+        "callback_offset": 8924
+      },
+      {
+        "raw_value": 4096,
+        "status_code": 0,
+        "callback_offset": 8924
+      },
+      {
+        "raw_value": 4097,
+        "status_code": 0,
+        "callback_offset": 8924
+      },
+      {
+        "raw_value": 4351,
+        "status_code": 0,
+        "callback_offset": 8924
+      },
+      {
+        "raw_value": 4352,
+        "status_code": 52,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 8191,
+        "status_code": 52,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 8192,
+        "status_code": 52,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 8193,
+        "status_code": 52,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 8447,
+        "status_code": 52,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 8448,
+        "status_code": 65,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 14335,
+        "status_code": 65,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 14336,
+        "status_code": 65,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 14337,
+        "status_code": 65,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 14591,
+        "status_code": 65,
+        "callback_offset": 8518
+      },
+      {
+        "raw_value": 14592,
+        "status_code": 78,
+        "callback_offset": 8882
+      },
+      {
+        "raw_value": 65535,
+        "status_code": 78,
+        "callback_offset": 8882
+      }
+    ]
+  },
+  "stage_table_bytes": {
+    "hunger": "00100000017e0030001a00000060000d000001000027014a",
+    "thirst": "0010000001960020003400000038004100000100004e016c"
+  },
+  "bloating_threshold": [
+    {
+      "digestion": 0,
+      "bloated": false,
+      "speed_penalty": 0
+    },
+    {
+      "digestion": 127,
+      "bloated": false,
+      "speed_penalty": 0
+    },
+    {
+      "digestion": 128,
+      "bloated": true,
+      "speed_penalty": 4
+    },
+    {
+      "digestion": 255,
+      "bloated": true,
+      "speed_penalty": 4
+    }
+  ],
+  "chunked_observations": [
+    {
+      "chunks": [
+        7200
+      ],
+      "final": {
+        "countdown": 25,
+        "hunger_raw": 256,
+        "thirst_raw": 256,
+        "digestion": 0
+      }
+    },
+    {
+      "chunks": [
+        25,
+        3575,
+        1,
+        3599
+      ],
+      "final": {
+        "countdown": 25,
+        "hunger_raw": 256,
+        "thirst_raw": 256,
+        "digestion": 0
+      }
+    }
+  ]
+}

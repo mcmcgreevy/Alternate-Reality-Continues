@@ -192,3 +192,7 @@ Production S07 uses a title/name/portal state in `main.gd`. While active, the co
 S07 research: `tools/probe_s07_st_creation.py` checks the pinned module-06 hash and executes 21 unchanged-code fragment scenarios for initial values, untouched-state sentinels and portal selection phases. It emits a focused disassembly and `tests/fixtures/s07_st_creation_results.json`; see `docs/S07_ST_CREATION_RESEARCH.md` for reproduction and limits. This is development evidence, not a production character factory or full-game emulator.
 
 S121 applies the same explicit shared-key migration to two existing street doors, preserving revision-3 openings. See [S121 delivery](S121_ACCEPTANCE.md) and its isolated player test. No map topology or close behavior changes.
+
+S126 adds only (8,27) E / (9,27) W at geometry revision 5, preserving either legacy face opening through the same normalization path. The inaccessible (26,12) candidate stays independent. [S126 acceptance](S126_ACCEPTANCE.md) includes actual access-route checks and an isolated launcher.
+
+S123's development-only `tools/probe_s123_metabolism.py` executes checksum-pinned candidate accumulation, status-gate and stage fragments against synthetic RAM, and compares `tests/fixtures/s123_metabolism_results.json`. It is not a production metabolism implementation. [Numerical evidence](S123_NUMERICAL_EVIDENCE.md) records separate clocks and boundary/overflow reconciliation for S124/S125.

@@ -1,5 +1,7 @@
 # S115 — Manage hunger and thirst with food and water
 
+December 11 dependency update: S114 is retired as superseded. All references below to the accepted S114 contract mean the combined S123 #166 / S124 #167 / S125 #168 handoff. S115 remains uncommitted until that contract and its full delivery sizing are accepted.
+
 GitHub: https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/156
 
 Parent feature: F09 #16. Split from S09 #42 on December 6, 2026. Delivery story; Backlog until readiness review. No gameplay authorization from this issue alone.
