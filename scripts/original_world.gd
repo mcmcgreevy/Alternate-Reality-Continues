@@ -329,6 +329,11 @@ func interact() -> void:
 		return
 	var boundary_code := edge(position, facing)
 	if examinable_boundary(position, facing):
+		# Ordinary faces read the same canonical state as movement/rendering.
+		# Secret and service interactions retain their existing dispatch below.
+		if boundary_code in [3, 4] and door_open(position, facing):
+			journal = "The door is already open."
+			return
 		# Only explicitly reviewed ordinary doors share state. Access still
 		# checks the approached boundary; other/one-way faces remain independent.
 		doors[CityGeometry.open_state_key(door_key(position, facing))] = true
