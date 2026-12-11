@@ -6,7 +6,7 @@ Parent F09 #16. Replaces S114 #155 penalty scope; [requirement mapping](../S114_
 
 Outcome: source-linked severe-need and bloating penalty/recovery contract, with deterministic fixtures and safe ownership of stat contributions.
 
-December 11 progress: [contract/evidence](../S124_PENALTY_CONTRACT.md) and original-code fixtures prepared; 565 contract checks pass. The user approved contribution caps at 255 and separate bloating ownership after reviewing alternatives. Full research acceptance and publication remain pending; no runtime code changed.
+December 11 acceptance: the user accepted the [contract/evidence](../S124_PENALTY_CONTRACT.md) and authorized merge of PR #171. Original-code fixtures reproduce and 565 contract checks pass. Contribution caps at 255 and separate bloating ownership are approved adaptations. No runtime code changed; S125 remains uncommitted and the sprint remains open.
 
 Acceptance: resolve update frequency versus the numerical/status clocks, random gate and target domain (including hidden Speed), draw ordering and deterministic RNG interface, accumulation/bounds, hunger/thirst-specific removal, bloating apply-once/removal and coexistence with unrelated effects. Reconcile source contradictions through explicit decisions. Demonstrate boundary/recovery and split-time draw-equivalence cases and hand off ownership/persistence requirements to S125. Review, fixes and publication are part of completion.
 
