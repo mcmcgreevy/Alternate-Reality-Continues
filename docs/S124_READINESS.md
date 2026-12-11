@@ -1,0 +1,13 @@
+# S124 readiness — December 11, 2026
+
+The user requested continued sprint work after accepting S123 and S126 and merging PR #170. The sprint remains open. Current date is Friday December 11; retain December 15–16 for decisions/review, fixes and publication. No further player build is implied by this research story.
+
+S124 outcome: a complete, source-linked severe hunger/thirst and bloating penalty contract, with reproducible original-code experiments, a named deterministic draw interface and independently owned recovery contributions. S123 supplies accepted numerical/phase evidence; accepted stats/effects/persistence supplies the integration boundary. No new archive, emulator or asset is needed.
+
+Readiness inspection locates the complete candidate random-byte helper (`$1c04..1c84`), inclusive bounded sampler (`$2ce0..2d10`), hunger/thirst penalties (`$2290..22b8`), scoped recovery (`$22c4..22e2`), bloating transitions (`$1f52..1f84`) and stage entry points (`$1fda`, `$1fec`). All execute with the existing pinned M68000 harness and synthetic RAM, stopping before unrelated display/OS dispatch. Technical Notes explicitly distinguishes generic, hunger, fatigue and thirst penalty slots for all seven primary stats.
+
+Material uncertainties are now bounded experiments: measure draw order/rejection, byte overflow, stage-to-penalty frequency, scoped clears and repeated bloating under shared-slot saturation. Candidate status cadence potentially conflicts with Kroah's explicit 15-game-minute penalty interval; do not silently override the canonical source. Any nonhistorical bound/ownership choice requires an explicit user decision before S124 is complete.
+
+Full-delivery estimate: one focused probe/fixture session, one contract/decision review session, plus a revision/publication session. Reuse S123 infrastructure; no runtime gameplay, save-schema change, full emulator startup or consumption/UI work. Given completed S123/S126 acceptance and publication, this fits the remaining normal capacity with at least 35% reserved for review and corrections. This is an effort forecast, not a measured token guarantee. A response to concrete policy questions by December 14 supports publication by December 16; unanswered required decisions remain pending, never Done.
+
+Gate passes for S124 research under the user's instruction to continue. Commit S124 #167 only. S125/S115 remain uncommitted. The earlier no-further-stretch limit is superseded only by this explicit continuation and readiness review; do not infer blanket permission to expand the sprint. If the bounded probes reveal inaccessible external behavior, replan rather than construct a new emulator inside this story.

@@ -1,5 +1,7 @@
 # Development backlog
 
+December 11 continuation: S123/S126 are accepted and published in PR #170, closed/Done; sprint remains open. The user's subsequent instruction to continue and [S124 readiness](S124_READINESS.md) commit S124 #167 penalty research. [Contract](S124_PENALTY_CONTRACT.md) records approved caps/separate bloating ownership and pending final review. S125/S115 remain uncommitted. This supersedes the earlier S124 Backlog status below.
+
 December 11: S122 is Done in PR #165; the December 10–16 sprint remains open. [Readiness review](READINESS_2026-12-11.md) commits S123 #166 numerical research and S126 #169 at (8,27) E. S114 #155 is retired as superseded by S123–S125, with [complete requirement ownership](S114_RETIREMENT.md); S124 #167 and S125 #168 remain Backlog. S115 requires their combined handoff. The proposed (26,12) door stays held under F05 after failing incoming-access readiness. [Current sprint](SPRINT_2026-12-10.md).
 
 **Standing requirement — December 6, 2026:** Commit only after refinement establishes reasonable confidence that the complete story fits a sprint, including testing, acceptance, fixes, integration and documentation. Split oversized stories and retire the original as superseded, not implemented; preserve history and link every requirement to its replacement. Replacement stories belong under the existing feature, which owns overall tracking. Apply the same gate to stretch work and replacements; unresolved scope stays uncommitted. See [project instructions](../AGENTS.md#sprint-story-sizing).

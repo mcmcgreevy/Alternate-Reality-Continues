@@ -1,5 +1,7 @@
 # Short source log
 
+December 11 S124: [penalty/recovery evidence and contract](S124_PENALTY_CONTRACT.md) uses unchanged cataloged Kroah Metabolism/Stats/Technical Notes and the existing ST candidate. Original RNG/gate/target/recovery/bloating fragments are reproducible; the faster candidate penalty cadence is recorded without overriding Kroah. The user explicitly approved contribution caps and separate bloating ownership. No new source downloads.
+
 December 11: [S123 numerical metabolism evidence](S123_NUMERICAL_EVIDENCE.md) uses unchanged, cataloged Kroah Metabolism/Items/Technical Notes and the existing S29 ST candidate archive. Executed fragments clarify fractional accumulation, independent cadence and exact stage comparisons; candidate/canonical discrepancies remain explicit S125 reconciliation items. No new source download or historical override.
 
 **Current source policy:** [Atari ST City v2.0 via Kroah is the canonical City rules baseline](SOURCE_BASELINE.md), accepted 2026-11-16. Shared-mechanics precedence across chapters was approved 2026-11-27: default to ST City unless a documented Dungeon-specific requirement justifies a recorded exception. Verified 8-bit Dungeon evidence remains authoritative for Dungeon-specific content. Earlier entries below preserve implementation provenance; they do not supersede this decision.

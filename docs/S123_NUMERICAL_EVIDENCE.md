@@ -1,6 +1,6 @@
 # S123 — Hunger, thirst and digestion numerical evidence
 
-December 11, 2026. Research package ready for review; not accepted or merged. No runtime metabolism changes. [S123 #166](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/166) is the bounded numerical replacement for S114; [requirement ownership](S114_RETIREMENT.md) keeps penalties and final integration with S124/S125.
+December 11, 2026. The user explicitly accepted S123 as a bounded research result and deferred gameplay decisions to S124/S125. Accepted and published in PR #170 (`92d57a3`); S123 #166 is closed/Done. No runtime metabolism changes. [Requirement ownership](S114_RETIREMENT.md) keeps penalties and final integration with S124/S125; the sprint remains open.
 
 ## Sources and reproducibility
 
@@ -59,6 +59,6 @@ Executed fixtures include each printed threshold minus 1/256, exact threshold, p
 
 ## Handoff and acceptance
 
-S123 has delivered the scoped numerical observations and reproducible fixtures locally. Review these conclusions and the experiment limits before acceptance. No player controls or saves changed; research acceptance is review of this evidence, not a gameplay claim.
+S123 delivered the scoped numerical observations and reproducible fixtures, accepted with the experiment limits above. No player controls or saves changed; research acceptance is acceptance of evidence, not a gameplay claim or automatic approval of candidate behavior.
 
 S124 owns severe penalty gate/frequency/target selection, random draws, recovery and bloating contribution ownership. S125 owns consumption timing, producer adapters, creation/load phase, exact maximum policy, shared-chapter/save contracts, combined split-time/RNG equivalence and all required reconciliation decisions. S115 remains uncommitted until the complete combined handoff is accepted and sized. The original S114 is superseded, not complete by virtue of these findings.

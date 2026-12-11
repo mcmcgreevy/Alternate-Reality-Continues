@@ -2,6 +2,8 @@
 
 GitHub: https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/166
 
+December 11: accepted as a bounded research result, with gameplay decisions deferred to S124/S125; merged/published in PR #170 (`92d57a3`) and closed/Done. The sprint remains open.
+
 Parent F09 #16. Replaces part of S114 #155; see [ownership mapping](../S114_RETIREMENT.md). Committed December 11 following [readiness](../READINESS_2026-12-11.md).
 
 Outcome: a reproducible, source-linked evidence package for hunger/thirst accumulation, digestion decay, cadence/phase and exact stage boundaries, usable independently by the remaining contract stories.
