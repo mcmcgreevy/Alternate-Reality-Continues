@@ -1,6 +1,6 @@
 # S122 — Accurate already-open door feedback
 
-December 11: player reported “Playtest passed.” Acceptance complete; repository integration/publication pending. See [acceptance evidence](../S122_ACCEPTANCE.md).
+December 11: player reported “Playtest passed.” Accepted, merged and published in PR #165 (`b262936`); closed/Done. The user explicitly kept the sprint open. See [acceptance evidence](../S122_ACCEPTANCE.md).
 
 Refined December 10, 2026. Parent F05 #12; [issue #164](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/164). Committed to December 10–16 following the user's instruction to start the sprint and confirmation of normal weekly capacity.
 

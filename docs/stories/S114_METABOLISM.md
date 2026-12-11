@@ -1,5 +1,7 @@
 # S114 — Resolve the food-and-water implementation contract
 
+December 11: **retired as superseded, not implemented**. Direct F09 replacements are [S123 #166](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/166), [S124 #167](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/167), [S125 #168](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/168). [Complete requirement mapping](../S114_RETIREMENT.md). Only S123 is committed; S124/S125 remain Backlog. S115 needs their combined accepted contract. The earlier status below is history.
+
 December 6 superseding decision: deferred from the transition sprint in favor of S121. Ready research work, uncommitted and not started; reassess for December 10–16. Earlier commitment wording below is historical.
 
 GitHub: https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/155

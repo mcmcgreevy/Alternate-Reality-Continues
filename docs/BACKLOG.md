@@ -1,5 +1,7 @@
 # Development backlog
 
+December 11: S122 is Done in PR #165; the December 10–16 sprint remains open. [Readiness review](READINESS_2026-12-11.md) commits S123 #166 numerical research and S126 #169 at (8,27) E. S114 #155 is retired as superseded by S123–S125, with [complete requirement ownership](S114_RETIREMENT.md); S124 #167 and S125 #168 remain Backlog. S115 requires their combined handoff. The proposed (26,12) door stays held under F05 after failing incoming-access readiness. [Current sprint](SPRINT_2026-12-10.md).
+
 **Standing requirement — December 6, 2026:** Commit only after refinement establishes reasonable confidence that the complete story fits a sprint, including testing, acceptance, fixes, integration and documentation. Split oversized stories and retire the original as superseded, not implemented; preserve history and link every requirement to its replacement. Replacement stories belong under the existing feature, which owns overall tracking. Apply the same gate to stretch work and replacements; unresolved scope stays uncommitted. See [project instructions](../AGENTS.md#sprint-story-sizing).
 
 2026-11-28: [S05 scope split](S05_SCOPE_SPLIT.md) adds S108–S111 under F05. S05 retains inventory/identity acceptance; corrections, face classification, visual reconciliation and held passage contracts now have independent owners. All remain open. The user subsequently committed S05, S108 and S06 to the [November 30 sprint](SPRINT_2026-11-30.md); readiness gates remain in force. The earlier coding pause is resolved by the accepted F02/F03 playtests.

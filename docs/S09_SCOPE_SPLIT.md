@@ -1,5 +1,7 @@
 # S09 scope split — December 6, 2026
 
+December 11 follow-up: S114 #155 was itself retired as superseded, not implemented. [S123–S125 requirement mapping](S114_RETIREMENT.md) preserves all its scope under F09; only S123 #166 is committed to the current sprint. S115 needs the combined accepted replacement handoff. The table below records the original December 6 split.
+
 User requires oversized stories to be split before sprint commitment. S09 #42 is closed as superseded (not planned in its original form), not delivered. F09 #16 is the sole feature-level tracker and owns the requirement mapping below. Hierarchy: E03 → F09 → S114–S120. Seven real replacement issues are direct children of F09 and are listed on the project; none is declared Ready merely by being created.
 
 | Story | Original scope preserved | Dependency / completion |
