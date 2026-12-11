@@ -48,6 +48,8 @@ City code 29 is an exterior tavern door in the imported data. It is examinable o
 
 Door state keys include chapter, cell coordinates **and facing**. Opening one face must not automatically open its opposite: the source contains asymmetric passages.
 
+`OriginalWorld.interact()` reports already-open ordinary faces (codes 3/4) through `door_open()`, which resolves the explicitly reviewed shared pairs. Repeated interaction returns without rewriting state or invalidating geometry. Secret and service feedback retain their existing behavior. See [S122](stories/S122_ALREADY_OPEN_FEEDBACK.md).
+
 `data/maps/dungeon_links.json` describes automatic arrival transitions. `find_route()` searches through their resulting positions but preserves each entry cell for guide arrows. `revision` changes when doors, automatic transitions, chapter crossings or loaded state invalidate geometry. The renderer also rebuilds when the player leaves its cached neighborhood.
 
 ## Three clocks
