@@ -1,6 +1,7 @@
-"""S125 source/menu inventory and approved-use examples; no production gameplay.
+"""S125 source/menu inventory and proposed-relief examples; no production gameplay.
 
-Uses interior values only: pending stage/max/phase choices are not assumed.
+Pending stage/max/phase choices are not assumed. Zero-floor arithmetic is a
+proposal comparison, not the candidate's fractional-underflow behavior.
 Default compares the captured source inventory; --write deliberately refreshes it.
 """
 import argparse
@@ -42,8 +43,9 @@ def inventory():
 
 
 def check_use_examples():
-    # Explicit use is approved. No pending maximum/phase/stage choice is needed
-    # to test conservation, fractional relief and satisfied-use interior cases.
+    # Comparison arithmetic for the proposed exact-subtraction zero floor.
+    # S125 original-code probes separately show candidate integer-byte underflow
+    # retains fractions. These examples neither approve nor reproduce that edge.
     checks = 0
     for relief, digestion_added in [(4096, 28), (3840, 14)]:
         for before in [0, 1, 255, relief - 1, relief, relief + 1, relief + 128]:
