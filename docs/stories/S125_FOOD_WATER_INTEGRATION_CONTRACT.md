@@ -2,7 +2,7 @@
 
 GitHub: https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/168
 
-Parent F09 #16. Replaces remaining S114 #155 scope; [requirement mapping](../S114_RETIREMENT.md). Backlog, uncommitted.
+Parent F09 #16. Replaces remaining S114 #155 scope; [requirement mapping](../S114_RETIREMENT.md). In Progress, committed December 11 after the user requested starting S125 and the [readiness gate](../S125_READINESS.md) passed. S115 remains uncommitted.
 
 Outcome: the complete implementable food/water contract assembled from S123 numerical evidence and S124 penalties, plus a defensible full-delivery estimate or split for S115.
 
