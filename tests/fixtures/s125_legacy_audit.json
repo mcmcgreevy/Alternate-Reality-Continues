@@ -1,0 +1,268 @@
+{
+  "checks": 104,
+  "failures": 0,
+  "observations": [
+    {
+      "accepted": true,
+      "case": "version_3",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 0,
+        "thirst": 0
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": true,
+      "case": "version_4",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": true,
+      "case": "version_5",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": true,
+      "case": "version_6",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": true,
+      "case": "version_7",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": true,
+      "case": "version_8",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": true,
+      "case": "version_9",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": true,
+      "case": "digestion_0",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": true,
+      "case": "digestion_127",
+      "digestion": 127,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": true,
+      "case": "digestion_255",
+      "digestion": 255,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": true,
+      "case": "digestion_255.5",
+      "digestion": 255.5,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": true,
+      "case": "digestion_256",
+      "digestion": 256,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": true,
+      "case": "digestion_1000000",
+      "digestion": 1000000,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": false,
+      "case": "digestion_-1"
+    },
+    {
+      "accepted": false,
+      "case": "digestion_1000001"
+    },
+    {
+      "accepted": true,
+      "case": "conflicting_secondary_shadows_and_extra_need",
+      "digestion": 0,
+      "hunger_rate": 3.5,
+      "needs": {
+        "extra": 42,
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": 999.5,
+      "unknown_metabolism_retained_in_candidate": false
+    },
+    {
+      "accepted": true,
+      "case": "unknown_metabolism_in_version_3",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 0,
+        "thirst": 0
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": true
+    },
+    {
+      "accepted": true,
+      "case": "unknown_metabolism_in_version_4",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": true
+    },
+    {
+      "accepted": true,
+      "case": "unknown_metabolism_in_version_5",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": true
+    },
+    {
+      "accepted": true,
+      "case": "unknown_metabolism_in_version_6",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": true
+    },
+    {
+      "accepted": true,
+      "case": "unknown_metabolism_in_version_7",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": true
+    },
+    {
+      "accepted": true,
+      "case": "unknown_metabolism_in_version_8",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": true
+    },
+    {
+      "accepted": true,
+      "case": "unknown_metabolism_in_version_9",
+      "digestion": 0,
+      "hunger_rate": "absent",
+      "needs": {
+        "hunger": 18,
+        "thirst": 16
+      },
+      "shadow_hunger": "absent",
+      "unknown_metabolism_retained_in_candidate": true
+    }
+  ],
+  "scope": "Current versions 3-9 only; no version-10 migration or user-save scan"
+}

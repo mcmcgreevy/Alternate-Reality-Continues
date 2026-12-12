@@ -1,0 +1,937 @@
+{
+  "archive_sha256": "1ee57ea2362345c6b6389f4ff5c813ea1c4ca311311d6d503ea7d507368a9000",
+  "module_05_sha256": "8dcd198113217567d412f50af3ce7b2dd33a8981d14a8cde5b8545b319e56190",
+  "limits": "Isolated original item routines; no keyboard/display/status scheduler or new/load lifecycle.",
+  "observations": [
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 0,
+        "digestion": 0,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 28,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 0,
+        "digestion": 100,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 128,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 0,
+        "digestion": 227,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 0,
+        "digestion": 228,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 128,
+        "digestion": 0,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 28,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 128,
+        "digestion": 100,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 128,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 128,
+        "digestion": 227,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 128,
+        "digestion": 228,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 3968,
+        "digestion": 0,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 28,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 3968,
+        "digestion": 100,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 128,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 3968,
+        "digestion": 227,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 3968,
+        "digestion": 228,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 3968,
+        "digestion": 255,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 4096,
+        "digestion": 0,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 28,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 4096,
+        "digestion": 100,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 128,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 4096,
+        "digestion": 227,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 4096,
+        "digestion": 228,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 4096,
+        "digestion": 255,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 4224,
+        "digestion": 0,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 28,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 4224,
+        "digestion": 100,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 128,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 4224,
+        "digestion": 227,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 4224,
+        "digestion": 228,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 4224,
+        "digestion": 255,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 65535,
+        "digestion": 0,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 61439,
+        "digestion": 28,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 65535,
+        "digestion": 100,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 61439,
+        "digestion": 128,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 65535,
+        "digestion": 227,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 61439,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 65535,
+        "digestion": 228,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 61439,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 65535,
+        "digestion": 255,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 61439,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "food",
+      "before": {
+        "need_raw": 128,
+        "digestion": 127,
+        "stock": 0
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 127,
+        "stock": 0
+      },
+      "exit": "before_empty_stock_display",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 0,
+        "digestion": 0,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 14,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 0,
+        "digestion": 114,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 128,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 0,
+        "digestion": 241,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 0,
+        "digestion": 242,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 128,
+        "digestion": 0,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 14,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 128,
+        "digestion": 114,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 128,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 128,
+        "digestion": 241,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 128,
+        "digestion": 242,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3712,
+        "digestion": 0,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 14,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3712,
+        "digestion": 114,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 128,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3712,
+        "digestion": 241,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3712,
+        "digestion": 242,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3712,
+        "digestion": 255,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3840,
+        "digestion": 0,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 14,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3840,
+        "digestion": 114,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 128,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3840,
+        "digestion": 241,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3840,
+        "digestion": 242,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3840,
+        "digestion": 255,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 0,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3968,
+        "digestion": 0,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 14,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3968,
+        "digestion": 114,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 128,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3968,
+        "digestion": 241,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3968,
+        "digestion": 242,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 3968,
+        "digestion": 255,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 65535,
+        "digestion": 0,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 61695,
+        "digestion": 14,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 65535,
+        "digestion": 114,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 61695,
+        "digestion": 128,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 65535,
+        "digestion": 241,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 61695,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 65535,
+        "digestion": 242,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 61695,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 65535,
+        "digestion": 255,
+        "stock": 2
+      },
+      "after": {
+        "need_raw": 61695,
+        "digestion": 255,
+        "stock": 1
+      },
+      "exit": "return",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    },
+    {
+      "kind": "water",
+      "before": {
+        "need_raw": 128,
+        "digestion": 127,
+        "stock": 0
+      },
+      "after": {
+        "need_raw": 128,
+        "digestion": 127,
+        "stock": 0
+      },
+      "exit": "before_empty_stock_display",
+      "phases_rng_and_penalty_sentinels_unchanged": true
+    }
+  ]
+}

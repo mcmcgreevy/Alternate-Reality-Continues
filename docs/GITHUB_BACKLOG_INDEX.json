@@ -1398,8 +1398,12 @@
       "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/167",
       "parent": "F09",
       "phase": "M2",
-      "status": "In Progress",
-      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhQmDZI"
+      "status": "Done",
+      "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhQmDZI",
+      "state": "closed",
+      "state_reason": "completed",
+      "merged_pr": 171,
+      "merge_commit": "b41ffaad4f5d45ce5fa0d810c0f84ac9ce57644d"
     },
     "S125": {
       "number": 168,
@@ -1407,7 +1411,7 @@
       "url": "https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/168",
       "parent": "F09",
       "phase": "M2",
-      "status": "Backlog",
+      "status": "In Progress",
       "project_item_id": "PVTI_lAHOAHccTs4BsCh6zhQmDdQ"
     },
     "S126": {

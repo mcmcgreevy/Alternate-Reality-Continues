@@ -1,0 +1,68 @@
+{
+  "canonical_source_hashes": {
+    "kroah-city-st-v2/characterItems.html": "94570e932ee6095feb69a7d10a6c38bbf4726adef989005f153e0832087e2fec",
+    "kroah-city-st-v2/characterMetabolism.html": "9079143a40b3c69c0e848514b136b9355346918363dc67bef5739ad91f2ecfce",
+    "kroah-city-st-v2/establishmentsTaverns.html": "b8ba93663fc8bdf08f680095d92caf79b62f7479740c610cc5544641db7b882d",
+    "kroah-city-st-v2/characterStats.html": "607c3c371e9b13aaac840a7a57165af316f6d4f7808686a8da3fd69f875ed6f5"
+  },
+  "tavern_adapters": {
+    "chili": {
+      "hunger_relief": 6,
+      "thirst_relief": 0,
+      "digestion_added": 12,
+      "food_grant": 0,
+      "water_grant": 0
+    },
+    "pemmican": {
+      "hunger_relief": 4,
+      "thirst_relief": 0,
+      "digestion_added": 8,
+      "food_grant": 1,
+      "water_grant": 0
+    },
+    "food_packet": {
+      "hunger_relief": 0,
+      "thirst_relief": 0,
+      "digestion_added": 0,
+      "food_grant": 1,
+      "water_grant": 0
+    },
+    "soup": {
+      "hunger_relief": 8,
+      "thirst_relief": 0,
+      "digestion_added": 16,
+      "food_grant": 0,
+      "water_grant": 0
+    },
+    "sandwich": {
+      "hunger_relief": 8,
+      "thirst_relief": 0,
+      "digestion_added": 16,
+      "food_grant": 0,
+      "water_grant": 0
+    },
+    "water_flask": {
+      "hunger_relief": 0,
+      "thirst_relief": 0,
+      "digestion_added": 0,
+      "food_grant": 0,
+      "water_grant": 1
+    },
+    "water": {
+      "hunger_relief": 0,
+      "thirst_relief": 8,
+      "digestion_added": 0,
+      "food_grant": 0,
+      "water_grant": 0
+    }
+  },
+  "packet": {
+    "hunger_relief_raw": 4096,
+    "digestion_added": 28
+  },
+  "flask": {
+    "thirst_relief_raw": 3840,
+    "digestion_added": 14
+  },
+  "limits": "Source-linked transcription; not original-code consumption execution or runtime certification."
+}
