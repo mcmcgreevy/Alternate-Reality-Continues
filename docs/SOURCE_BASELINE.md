@@ -1,5 +1,9 @@
 # Canonical source baseline
 
+## December 12, 2026: S115 metabolism implementation
+
+The accepted S123–S125 findings and approved adaptations are implemented for playtest in S115. See [the integration contract](S125_INTEGRATION_CONTRACT.md) and [acceptance evidence](S115_ACCEPTANCE.md). This applies the shared-mechanics policy to both chapters; player acceptance and publication remain outstanding.
+
 ## December 5, 2026: Speed always hidden
 
 After reporting all creation playtests passed, the user specified that SPD must always stay hidden from the player. This supersedes the November 30 reveal-dependent UI choice. All player stat views hide Speed even when `speed_revealed` is true, including after F7 and save/load in either chapter. Keep Speed calculations, effects and persisted values/legacy reveal state intact. This is an approved remake presentation adaptation; Kroah's historical reveal mechanic remains documented evidence, not the current UI policy.

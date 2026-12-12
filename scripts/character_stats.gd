@@ -18,7 +18,7 @@ static func real_value(value: Variant, maximum: float = MAX_VALUE) -> bool:
 static func integer_value(value: Variant, maximum: int = MAX_VALUE) -> bool:
 	return real_value(value, maximum) and value == int(value)
 
-static func primary_snapshot(character: Dictionary, stat: String) -> Dictionary:
+static func primary_snapshot(character: Dictionary, stat: String, owned_penalty: int = 0) -> Dictionary:
 	if stat not in PRIMARY:
 		return {"ok": false, "error": "unknown_primary_stat"}
 	# Only Speed has a documented default here. S07 owns the other creation rolls.
@@ -31,21 +31,21 @@ static func primary_snapshot(character: Dictionary, stat: String) -> Dictionary:
 		return {"ok": false, "error": "invalid_primary_state"}
 	if not character.get("speed_revealed", false) is bool:
 		return {"ok": false, "error": "invalid_visibility"}
-	var effective := int(base) + int(bonus) - int(penalty)
+	var effective := int(base) + int(bonus) - int(penalty) - owned_penalty
 	if not character.get("stat_display", {}) is Dictionary:
 		return {"ok": false, "error": "invalid_display_state"}
 	var presentation: Dictionary = character.get("stat_display", {})
 	if presentation.has(stat) and not presentation[stat] is int:
 		return {"ok": false, "error": "invalid_display_state"}
 	var displayed: int = presentation.get(stat, effective)
-	return {"ok": true, "base": base, "bonus": int(bonus), "penalty": int(penalty),
+	return {"ok": true, "base": base, "bonus": int(bonus), "penalty": int(penalty) + owned_penalty,
 		"effective": effective, "displayed": displayed,
 		# Approved remake UI policy: Speed stays hidden even for historical reveal
 		# state. Retain that saved field for compatibility, not player visibility.
 		"visible": stat != "speed"}
 
-static func walking_speed(character: Dictionary) -> int:
-	var speed := primary_snapshot(character, "speed")
+static func walking_speed(character: Dictionary, owned_penalty: int = 0) -> int:
+	var speed := primary_snapshot(character, "speed", owned_penalty)
 	if not speed.ok:
 		return 0
 	# Zero floor is a safe movement boundary, not a clamp of the effective stat.

@@ -24,7 +24,11 @@ const WEATHER_CONDITIONS := ["Hot", "Warm", "Cool", "Cold", "Rainy"]
 # Keep this out of journey saves so a test condition cannot become permanent.
 var weather_override_index := -1
 var tavern: Dictionary
-var needs := {"hunger": 18, "thirst": 16}
+const Metabolism = preload("res://scripts/journey_metabolism.gd")
+var metabolism = Metabolism.new()
+## Detached compatibility view. Mutations go through set_secondary_stat().
+var needs: Dictionary:
+	get: return metabolism.needs_view()
 var provisions := {"food": 0, "water": 0}
 var dungeon_links: Dictionary
 signal game_time_advanced(start_game_microseconds: int, end_game_microseconds: int)
@@ -67,7 +71,7 @@ func test_physical_speed() -> void:
 
 
 func stat_snapshot(stat: String) -> Dictionary:
-	return CharacterStats.primary_snapshot(character, stat)
+	return CharacterStats.primary_snapshot(character, stat, metabolism.penalty(stat))
 
 func apply_stat_actions(actions: Array) -> Dictionary:
 	return CharacterStats.apply_actions(character, actions)
@@ -82,17 +86,13 @@ func set_stat_display(overrides: Dictionary) -> Dictionary:
 	return CharacterStats.set_display(character, overrides)
 
 func secondary_stat_snapshot(stat: String) -> Dictionary:
-	# Needs already have an authoritative owner. Never create shadow hunger/thirst.
-	if stat in ["hunger", "thirst"]:
-		return {"ok": true, "value": needs[stat]}
+	if stat in Metabolism.SHADOWS: return metabolism.secondary(stat)
+	if stat == "walking_speed": return {"ok": true, "value": walking_speed()}
 	return CharacterStats.secondary_snapshot(character, stat)
 
 func set_secondary_stat(stat: String, value: Variant) -> Dictionary:
-	if stat in ["hunger", "thirst"]:
-		if not CharacterStats.integer_value(value, 100):
-			return {"ok": false, "error": "invalid_need"}
-		needs[stat] = int(value)
-		return {"ok": true}
+	if _advancing_clock or journey_effects.runtime._busy: return {"ok": false, "error": "clock_busy"}
+	if stat in Metabolism.SHADOWS: return metabolism.set_value(stat, value)
 	return CharacterStats.set_secondary(character, stat, value)
 
 func displayed_hit_points() -> int:
@@ -108,6 +108,9 @@ func primary_stats_text() -> String:
 
 func _init() -> void:
 	minutes = 360  # Kroah ST City: Sowings 29, Year 0, 06:00.
+	# Existing test/scaffold traveler; NewJourney supplies approved neutral state.
+	metabolism.set_value("hunger", 18)
+	metabolism.set_value("thirst", 16)
 	journey_effects = JourneyEffects.new(character, game_time_boundary())
 	for chapter_id in ["city", "dungeon"]:
 		maps[chapter_id] = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/" + chapter_id + ".json"))
@@ -225,7 +228,7 @@ func effective_speed() -> int:
 	return speed.effective if speed.ok else 0
 
 func walking_speed() -> int:
-	return CharacterStats.walking_speed(character)
+	return CharacterStats.walking_speed(character, metabolism.penalty("speed"))
 
 func tile_travel_seconds() -> float:
 	return WALKING_UNITS_PER_TILE / maxf(1.0, walking_speed())
@@ -350,17 +353,11 @@ func meal() -> void:
 	if in_tavern():
 		journal = "Choose an item from the food and drink menu."
 
-## Single time-consumer boundary: S30 consumes the timestamp pair before the
-## provisional needs update, matching the source effect-before-metabolism order.
-## Observers cannot reenter and charge time twice.
+## Notify only after the complete effects/metabolism/RNG transaction commits.
+## Observers cannot reenter and charge time twice or consume provisions mid-commit.
 func _finish_clock_advance(result: Dictionary) -> Dictionary:
 	if result.ok and result.elapsed_game_microseconds > 0:
-		var before: int = result.start_game_microseconds / GameClock.GAME_MICROSECONDS_PER_MINUTE
-		var after: int = result.end_game_microseconds / GameClock.GAME_MICROSECONDS_PER_MINUTE
 		game_time_advanced.emit(result.start_game_microseconds, result.end_game_microseconds)
-		# Provisional needs rates remain S09's responsibility.
-		needs.hunger = mini(100, int(needs.hunger) + after / 60 - before / 60)
-		needs.thirst = mini(100, int(needs.thirst) + after / 30 - before / 30)
 	_advancing_clock = false
 	return result
 
@@ -376,10 +373,11 @@ func advance_real_seconds(real_seconds: float, mode: String = "ordinary") -> Dic
 
 ## Charge one ordinary frame and integrate walking distance across timed Speed
 ## actions. Applying the final rate to the entire frame loses pre-expiry motion.
-## The supported timer actions affect speed_bonus; their ordered trace carries
-## the value after each action. Future non-Speed actions need their own contract.
+## Trace entries carry the bonus and separate survival contributions after each
+## transition. Equal-time changes consume zero distance between their entries.
 func advance_movement_clock(real_seconds: float) -> Dictionary:
 	var walking_character := character.duplicate(true)
+	var owned_speed_penalty: int = metabolism.penalty("speed")
 	var start_game_microseconds := game_time_boundary()
 	var start_remainder: float = game_clock.conversion_remainder
 	var result := advance_real_seconds(real_seconds)
@@ -389,13 +387,14 @@ func advance_movement_clock(real_seconds: float) -> Dictionary:
 	var walking_units := 0.0
 	var game_microseconds_per_real_second := float(GameClock.ORDINARY_RATE * GameClock.GAME_MICROSECONDS_PER_SECOND)
 	for entry in result.trace:
-		if entry.kind != "action":
+		if entry.kind not in ["action", "metabolism"]:
 			continue
 		var action_real_seconds := clampf((float(entry.at - start_game_microseconds) - start_remainder) / game_microseconds_per_real_second, 0.0, real_seconds)
-		walking_units += (action_real_seconds - previous_real_seconds) * CharacterStats.walking_speed(walking_character)
+		walking_units += (action_real_seconds - previous_real_seconds) * CharacterStats.walking_speed(walking_character, owned_speed_penalty)
 		walking_character.speed_bonus = entry.bonus
+		owned_speed_penalty = entry.owned_speed_penalty
 		previous_real_seconds = action_real_seconds
-	walking_units += (real_seconds - previous_real_seconds) * CharacterStats.walking_speed(walking_character)
+	walking_units += (real_seconds - previous_real_seconds) * CharacterStats.walking_speed(walking_character, owned_speed_penalty)
 	result["walking_units"] = walking_units
 	return result
 
@@ -443,28 +442,22 @@ func tavern_menu() -> Array:
 
 ## Recheck the quoted menu hour before spending coins; stale confirmations cannot buy items.
 func order_tavern(item_id: String, quoted_hour: int) -> bool:
-	if not in_tavern():
+	if not in_tavern() or _advancing_clock or journey_effects.runtime._busy:
 		return false
 	if quoted_hour != menu_hour() or item_id not in tavern_menu():
 		journal = "The menu has changed. Please choose again."
 		return false
 	var menu_item: Dictionary = tavern.items[item_id]
+	for field in ["copper", "hunger", "thirst", "food", "water", "minutes"]:
+		if not CharacterStats.integer_value(menu_item.get(field), 1000000): return false
 	var cost_copper := int(menu_item.copper)
 	var balance_copper := wallet_copper()
 	if balance_copper < cost_copper:
 		journal = "You need %d copper for %s; you have %d." % [cost_copper, menu_item.name, balance_copper]
 		return false
-	if not advance_time(int(menu_item.minutes)):
+	if not _bind_effect_clock(): return false
+	if not EffectClock.new(self, journey_effects.runtime).advance_purchase(menu_item).ok:
 		return false
-	if cost_copper > 0:
-		balance_copper -= cost_copper
-		character.gold = int(balance_copper / 100)
-		character.silver = int((balance_copper % 100) / 10)
-		character.copper = balance_copper % 10
-	needs.hunger = maxi(0, int(needs.hunger) - int(menu_item.hunger))
-	needs.thirst = maxi(0, int(needs.thirst) - int(menu_item.thirst))
-	provisions.food += int(menu_item.food)
-	provisions.water += int(menu_item.water)
 	journal = "%s served. %s" % [menu_item.name, "No charge." if cost_copper == 0 else "%d copper paid." % cost_copper]
 	if int(menu_item.food) > 0:
 		journal += " One Food Packet packed."
@@ -476,18 +469,24 @@ func wait_minutes(elapsed_minutes: int = 5) -> void:
 	if not advance_time(elapsed_minutes):
 		return
 	journal = "You wait %d minutes." % elapsed_minutes
-	if in_tavern():
-		if needs.hunger >= 8 and provisions.food > 0:
-			provisions.food -= 1
-			needs.hunger = maxi(0, int(needs.hunger) - 8)
-			journal += " You eat a Food Packet."
-		if needs.thirst >= 8 and provisions.water > 0:
-			provisions.water -= 1
-			needs.thirst = maxi(0, int(needs.thirst) - 8)
-			journal += " You drink a Water Flask."
+
+## S125 approved explicit use: no time charge, no automatic use while waiting.
+func consume_provision(kind: String) -> bool:
+	if kind not in ["food", "water"] or _advancing_clock or journey_effects.runtime._busy or is_travelling(): return false
+	if not CharacterStats.integer_value(provisions.get(kind), GameClock.MAX_GAME_MICROSECONDS): return false
+	if provisions[kind] == 0:
+		journal = "You have no Food Packets." if kind == "food" else "You have no Water Flasks."
+		return false
+	var candidate = metabolism.fork()
+	if candidate == null: return false
+	candidate.relieve(16 if kind == "food" else 0, 15 if kind == "water" else 0, 28 if kind == "food" else 14)
+	provisions[kind] = int(provisions[kind]) - 1
+	metabolism = candidate
+	journal = ("You eat a Food Packet. " if kind == "food" else "You drink a Water Flask. ") + needs_text()
+	return true
 
 func needs_text() -> String:
-	return "%s / %s" % ["Hungry" if needs.hunger >= 8 else "Fed", "Thirsty" if needs.thirst >= 8 else "Refreshed"]
+	return metabolism.status_text()
 
 func leave_tavern() -> void:
 	if not in_tavern():
@@ -574,12 +573,13 @@ func save_game(path: String = SAVE_PATH) -> Error:
 	return save_store.write(path, serialized)
 
 func save_snapshot() -> Dictionary:
-	return {"version": 9, "map_set": "original-route-1", "city_geometry_revision": CityGeometry.REVISION, "chapter": chapter,
+	return {"version": 10, "map_set": "original-route-1", "city_geometry_revision": CityGeometry.REVISION, "chapter": chapter,
 		"position": [position.x, position.y], "facing": facing, "character": character.duplicate(true),
 		"inventory": inventory.duplicate(true), "minutes": minutes, "flags": flags.duplicate(true), "doors": CityGeometry.normalized_doors(doors, false),
 		"needs": needs.duplicate(true), "provisions": provisions.duplicate(true), "weather_seed": weather_seed,
 		"minute_fraction": minute_fraction, "clock": game_clock.snapshot(),
-		"effects": journey_effects.save_payload(), "gameplay_random": gameplay_random.snapshot()}
+		"effects": journey_effects.save_payload(), "gameplay_random": gameplay_random.snapshot(),
+		"metabolism": metabolism.snapshot(), "metabolism_legacy": metabolism.legacy.duplicate(true)}
 
 ## Validate and migrate a temporary dictionary before changing the live journey.
 ## Version 3 gains neutral needs/provisions; older version 4 saves gain a weather seed.
@@ -611,9 +611,8 @@ func load_game(path: String = SAVE_PATH) -> bool:
 	minutes = int(save_data.minutes)
 	flags = save_data.flags
 	doors = save_data.doors
-	needs = save_data.needs
+	metabolism = candidate.metabolism
 	provisions = save_data.provisions
-	for key in needs: needs[key] = int(needs[key])
 	for key in provisions: provisions[key] = int(provisions[key])
 	revision += 1
 	journal = "Journey restored. " + hint()
@@ -625,13 +624,15 @@ func _validated_save(input: Variant) -> Dictionary:
 
 	if not save_data is Dictionary or save_data.get("map_set") != "original-route-1":
 		return {}
-	if not CharacterStats.integer_value(save_data.get("version"), 9) or save_data.version < 3:
+	if not CharacterStats.integer_value(save_data.get("version"), 10) or save_data.version < 3:
 		return {}
-	if save_data.version == 9:
+	if save_data.version >= 9:
 		if not CharacterStats.integer_value(save_data.get("city_geometry_revision"), CityGeometry.REVISION) or save_data.city_geometry_revision < 1:
 			return {}
 	elif save_data.has("city_geometry_revision"):
 		return {} # Do not reinterpret a downgraded revision-aware save as legacy.
+	if save_data.version < 10 and (save_data.has("metabolism") or save_data.has("metabolism_legacy")):
+		return {} # Never silently discard a downgraded continuation payload.
 	if not save_data.get("chapter") is String or not maps.has(save_data.chapter):
 		return {}
 	if not save_data.get("position") is Array or save_data.position.size() != 2:
@@ -655,6 +656,9 @@ func _validated_save(input: Variant) -> Dictionary:
 			return {}
 		for key in save_data[group]:
 			var value = save_data[group].get(key)
+			if group == "needs" and save_data.version == 10:
+				if not CharacterStats.real_value(value, 255): return {}
+				continue
 			if not CharacterStats.integer_value(value, 9000000000000000):
 				return {}
 			if group == "needs" and value > 100:
@@ -669,6 +673,15 @@ func _validated_save(input: Variant) -> Dictionary:
 	if not stats_candidate.ok:
 		return {}
 	save_data.character = stats_candidate.character
+	var saved_metabolism = Metabolism.new()
+	if save_data.version == 10:
+		if not saved_metabolism.restore(save_data.get("metabolism"), save_data.get("metabolism_legacy")): return {}
+		if not Metabolism.exact_keys(save_data.needs, ["hunger", "thirst"]): return {}
+		if save_data.needs != saved_metabolism.needs_view(): return {}
+		for field in Metabolism.SHADOWS:
+			if save_data.character.has(field): return {}
+	else:
+		saved_metabolism.migrate(save_data)
 	for key in ["visited_dungeon", "returned"]:
 		if not save_data.flags.get(key) is bool:
 			return {}
@@ -717,4 +730,4 @@ func _validated_save(input: Variant) -> Dictionary:
 			return {}
 	elif save_data.has("gameplay_random"):
 		return {} # Do not silently discard continuation state on a downgraded save.
-	return {"data": save_data, "clock": saved_clock, "effects": saved_effects, "random": saved_random}
+	return {"data": save_data, "clock": saved_clock, "effects": saved_effects, "random": saved_random, "metabolism": saved_metabolism}

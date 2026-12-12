@@ -68,6 +68,8 @@ func _initialize() -> void:
 		for version in range(3, 9):
 			var old: Dictionary = world.save_snapshot()
 			old.version = version
+			old.erase("metabolism")
+			old.erase("metabolism_legacy")
 			old.erase("city_geometry_revision")
 			if version < 8: old.erase("gameplay_random")
 			if version < 7: old.erase("effects")

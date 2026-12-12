@@ -1,6 +1,5 @@
 extends SceneTree
-## Research check of the proposed byte adapter against the existing Godot stream.
-## This file is not imported by gameplay and does not add production methods.
+## S125 evidence promoted to S115 regression for the production byte adapter.
 const JourneyRandom = preload("res://scripts/journey_random.gd")
 var checks := 0
 
@@ -12,7 +11,7 @@ func check(condition: bool, description: String) -> void:
 		assert(false, description)
 
 func draw_byte(stream: RefCounted) -> int:
-	return stream.generator.randi() & 255
+	return stream.next_metabolism_byte()
 
 func _initialize() -> void:
 	for seed_value in [1, 1701, 2147483646]:
@@ -30,5 +29,5 @@ func _initialize() -> void:
 			check(draw_byte(combined) == draw_byte(restored), "Byte continuation after restore")
 			check(combined.next_facing() == restored.next_facing(), "Facing continuation after restore")
 		check(combined.snapshot() == restored.snapshot(), "Same final stream state")
-	print("S125 RNG contract: %d checks passed; no production adapter installed" % checks)
+	print("S115 RNG adapter: %d checks passed" % checks)
 	quit(0)

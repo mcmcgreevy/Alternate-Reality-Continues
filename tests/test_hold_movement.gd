@@ -111,6 +111,8 @@ func run():
     var saved = JSON.parse_string(FileAccess.get_file_as_string('user://test_speed.json'))
     saved.erase('city_geometry_revision')  # Legacy fixtures predate v9.
     saved.version = 4  # Exercise a legacy save, not a malformed version 5 clock.
+    saved.erase("metabolism")
+    saved.erase("metabolism_legacy")
     saved.erase('effects')  # Legacy fixtures predate v7.
     saved.erase('gameplay_random')  # Legacy fixtures predate v8.
     saved.erase('clock')

@@ -1,5 +1,15 @@
 # Code guide
 
+## S115 survival integration
+
+`journey_metabolism.gd` owns fixed-point hunger/thirst, digestion, per-primary hunger/thirst penalties, separate bloating, remaining quarter-hour phase, explicit rate context and inactive legacy data. `OriginalWorld.needs` is a detached compatibility view; writes use `set_secondary_stat` or the consumption service. Derived rates are read-only and never copied into character storage. `CharacterStats` accepts an additional owned penalty when composing views; generic modifiers remain independently persisted. SPD stays hidden.
+
+`effect_clock_adapter.gd` previews the clock, clones the effect runtime/metabolism/gameplay RNG, advances effect events and timers through each metabolism boundary, then applies the tick. All pieces commit before the single world notification; observers cannot advance time or consume during the commit. Tavern settlement joins the same candidate so late overflow or preparation errors discard every draw, elapsed interval and inventory/payment change. `advance_movement_clock` integrates both bonus and owned-penalty trace changes; frame-based arrival order is unchanged. `journey_random.gd` adds `metabolism-byte-v1` as one raw PCG draw masked to eight bits.
+
+Original-route save version 10 includes `metabolism` and `metabolism_legacy`. Existing 3–9 envelope/stat migration runs first on a detached candidate. Obsolete character fields and numeric extra needs are retained in the inactive record; authoritative old needs and unrelated modifiers/effects/doors/RNG survive. Active digestion is floored/clamped while its original is preserved. New saves require consistent need views, phase, owned contributions, bloating and exact payload keys. Version downgrade carrying metabolism is rejected. The separate prototype's versions 1/2 remain separate.
+
+`test_metabolism.gd` and `test_metabolism_scene.gd` exercise production integration and UI. [Acceptance checkpoints](S115_ACCEPTANCE.md) use isolated APPDATA through `start_s115_playtest.ps1`; the gameplay story remains pending user acceptance/publication.
+
 Rule/effect work starts with [RULE_MODEL.md](RULE_MODEL.md), the development-only
 [six-rule catalog](../data/reference/rules.json), and
 [source-derived examples](../tests/fixtures/rule_examples.json).

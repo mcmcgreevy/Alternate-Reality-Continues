@@ -255,6 +255,9 @@ func _handle_key(event: InputEvent) -> void:
 				return
 	match event.keycode:
 		# Frame-driven keyboard travel must not add a second action-time charge.
+		KEY_F, KEY_J:
+			if application_focused and not show_map and not show_order and not show_brief:
+				world.consume_provision("food" if event.keycode == KEY_F else "water")
 		KEY_W, KEY_UP: world.move(world.DIRECTIONS[world.facing], false)
 		KEY_S, KEY_DOWN: world.move(-world.DIRECTIONS[world.facing], false)
 		KEY_A, KEY_LEFT: world.turn(-1)
@@ -471,7 +474,7 @@ func _draw() -> void:
 			draw_set_transform(Vector2(0, -8), 0, Vector2(0.85, 0.95))
 			draw_tavern()
 			draw_set_transform(Vector2.ZERO)
-	panel(Rect2(896, 114, 232, 218))
+	panel(Rect2(896, 114, 232, 230))
 	label_at("THE TRAVELLER", 910, 145, 15, AMBER)
 	if font.get_string_size(world.character.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x <= 204:
 		label_at(world.character.name, 910, 178, 18)
@@ -483,13 +486,15 @@ func _draw() -> void:
 	if world.stat_snapshot("charisma").ok:
 		label_at("CHR %d   INT %d   WIS %d   SKL %d" % [world.stat_snapshot("charisma").displayed, world.stat_snapshot("intelligence").displayed, world.stat_snapshot("wisdom").displayed, world.stat_snapshot("skill").displayed], 910, 265, 11, DIM)
 	label_at(world.wallet_text(), 910, 287, 13, AMBER)
-	label_at(world.needs_text(), 910, 313, 16, TEAL)
+	label_at(world.needs_text().replace(" / Bloated", ""), 910, 311, 14, TEAL)
+	if world.metabolism.state.bloating_speed_penalty:
+		label_at("Bloated", 910, 332, 13, AMBER)
 	panel(Rect2(896, 347, 232, 251))
 	label_at("SATCHEL", 910, 379, 15, AMBER)
 	for i in range(world.inventory.size()):
 		label_at("+  " + str(world.inventory[i]), 910, 416 + i * 31, 19, TEAL if world.inventory[i] == "Brass token" else INK)
-	label_at("Food Packets: %d" % world.provisions.food, 910, 481, 16, DIM)
-	label_at("Water Flasks: %d" % world.provisions.water, 910, 505, 16, DIM)
+	label_at("[F] Eat: %d Food Packets" % world.provisions.food, 910, 481, 16, DIM)
+	label_at("[J] Drink: %d Water Flasks" % world.provisions.water, 910, 505, 16, DIM)
 	label_at("OBJECTIVE", 910, 535, 14, AMBER)
 	label_at("Explore. Return home.", 910, 563, 16)
 	label_at("COMPLETE — welcome home." if world.flags.returned else "Return to Tail of the Dog.", 910, 588, 13, TEAL if world.flags.returned else DIM)

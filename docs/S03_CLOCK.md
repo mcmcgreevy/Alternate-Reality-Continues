@@ -1,5 +1,7 @@
 # S03 — Calendar and shared elapsed time
 
+S115 update, December 12: effects, metabolism and gameplay RNG now preview/commit together before `game_time_advanced` observers run. The earlier end-of-interval prototype needs update and pre-metabolism observer description below are historical. Calendar conversion and pause semantics are unchanged. See [current integration](CODE_GUIDE.md) and [S115 acceptance](S115_ACCEPTANCE.md).
+
 Implemented and reviewed 2026-11-20. Canonical evidence is the unchanged archived
 Kroah ST City v2.0 `world.html`, Calendar and Time Span; source SHA-256
 `3c49f286cbceb272615fa7f8cbc3bec501da6bd7eedde17c2e14fe0b5a8e3214`.

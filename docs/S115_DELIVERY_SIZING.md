@@ -1,5 +1,7 @@
 # S115 delivery sizing after S125 refinement
 
+Subsequent decision, December 12: S125 is accepted/merged and the user authorized S115 after reporting 87% usage remaining. [Fresh readiness](S115_READINESS.md) supersedes the historical non-commitment below; [implementation and acceptance](S115_ACCEPTANCE.md) tracks delivery.
+
 December 12, 2026. This is S125's sizing deliverable, not a commitment to implement S115. The user approved the six remaining integration policies; [the contract](S125_INTEGRATION_CONTRACT.md) now specifies the complete outcome, adapters, state schema, migration and ordering. S123/S124 are accepted; S125 review and publication remain outstanding.
 
 ## Whole delivery estimate
