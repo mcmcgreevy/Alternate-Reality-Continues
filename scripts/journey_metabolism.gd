@@ -100,6 +100,8 @@ func penalty(stat: String) -> int:
 	return int(state.hunger_penalties.get(stat, 0)) + int(state.thirst_penalties.get(stat, 0)) + (int(state.bloating_speed_penalty) if stat == "speed" else 0)
 
 func rate_raw(source: String) -> int:
+	# Sample before digestion decays. The recovery interval was spent bloated.
+	if source == "hunger" and state.bloating_speed_penalty != 0: return 0
 	return (64 if state.rate_context.asleep else 128) + (20 if source == "thirst" and state.rate_context.hot else 0)
 
 func secondary(stat: String) -> Dictionary:
@@ -122,9 +124,13 @@ func set_value(stat: String, value: Variant) -> Dictionary:
 	return {"ok": true}
 
 func resolve_status() -> void:
+	state.bloating_speed_penalty = 4 if state.digestion >= 128 else 0
+	# Remake rule for both existing saves and new crossings into bloating.
+	# Preserve Fed fractions but bring conflicting stages back to 16 points.
+	if state.bloating_speed_penalty and stage_index("hunger", state.hunger_raw) > 0:
+		state.hunger_raw = 16 * 256
 	for source in ["hunger", "thirst"]:
 		if stage_index(source, state[source + "_raw"]) == 0: state[source + "_penalties"] = empty_penalties()
-	state.bloating_speed_penalty = 4 if state.digestion >= 128 else 0
 
 func relieve(hunger_points: int, thirst_points: int, digestion_added: int) -> void:
 	state.hunger_raw = maxi(0, state.hunger_raw - hunger_points * 256)

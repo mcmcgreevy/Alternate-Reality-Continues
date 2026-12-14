@@ -1,5 +1,11 @@
 # Code guide
 
+## December 14 S115 playtest adaptation
+
+The user approved pausing hunger while Bloated in both chapters. This supersedes independent hunger accumulation during bloating in the historical contract. See [Kroah metabolism](../assets/documentation/kroah-city-st-v2/characterMetabolism.html) and [acceptance checks](S115_ACCEPTANCE.md).
+
+Implementation choice for conflicting states on entry or validated load (versions 3 through 10) brings hunger of 17 or more to 16 and clears only hunger penalties. Fed fractions survive. This also applies when a flask triggers bloating. Thirst and digestion continue. A tick starting Bloated adds no hunger, including the recovery tick. Normal rates resume next tick without catch-up. Saving persists the correction in version 10.
+
 ## S115 survival integration
 
 `journey_metabolism.gd` owns fixed-point hunger/thirst, digestion, per-primary hunger/thirst penalties, separate bloating, remaining quarter-hour phase, explicit rate context and inactive legacy data. `OriginalWorld.needs` is a detached compatibility view; writes use `set_secondary_stat` or the consumption service. Derived rates are read-only and never copied into character storage. `CharacterStats` accepts an additional owned penalty when composing views; generic modifiers remain independently persisted. SPD stays hidden.

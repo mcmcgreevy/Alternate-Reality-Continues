@@ -1,5 +1,11 @@
 # Canonical source baseline
 
+## December 14 S115 playtest adaptation
+
+The user approved pausing hunger while Bloated in both chapters. This supersedes independent hunger accumulation during bloating in the historical contract. See [Kroah metabolism](../assets/documentation/kroah-city-st-v2/characterMetabolism.html) and [acceptance checks](S115_ACCEPTANCE.md).
+
+Implementation choice for conflicting states on entry or validated load (versions 3 through 10) brings hunger of 17 or more to 16 and clears only hunger penalties. Fed fractions survive. This also applies when a flask triggers bloating. Thirst and digestion continue. A tick starting Bloated adds no hunger, including the recovery tick. Normal rates resume next tick without catch-up. Saving persists the correction in version 10.
+
 ## December 12, 2026: S115 metabolism implementation
 
 The accepted S123–S125 findings and approved adaptations are implemented for playtest in S115. See [the integration contract](S125_INTEGRATION_CONTRACT.md) and [acceptance evidence](S115_ACCEPTANCE.md). This applies the shared-mechanics policy to both chapters; player acceptance and publication remain outstanding.

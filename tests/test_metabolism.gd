@@ -184,17 +184,38 @@ func _initialize() -> void:
 		write_save(data)
 		check(loaded.load_game(SAVE), "Legacy save version " + str(version))
 		check(loaded.metabolism.state.digestion == 255 and loaded.metabolism.legacy.character_fields.digestion == 255.5, "Original digestion preserved separately")
-		check(loaded.needs.hunger == (0 if version == 3 else 18) and not loaded.character.has("hunger"), "Authoritative needs replace shadows")
+		check(loaded.needs.hunger == (0 if version == 3 else 16) and not loaded.character.has("hunger"), "Authoritative needs replace shadows")
 		check(loaded.character.speed_penalty == 254 and loaded.character.custom_note == "keep", "Unrelated fields preserved")
 		check(Effects.same_saved_value({} if version == 3 else {"extension": 42}, loaded.metabolism.legacy.extra_needs), "Extra needs preserved after existing version-3 migration")
 		check(loaded.save_game(SAVE) == OK and loaded.load_game(SAVE), "Migrated state resaves/reloads")
-	# Checkpoint 3 starts at maximum digestion. Hunger advances independently.
+	# Checkpoint 3 starts at maximum digestion. Thirst continues during the pause.
 	for step in range(128):
 		loaded.wait_minutes()
-	check(loaded.metabolism.state.digestion == 129 and loaded.needs_text().contains("Famished") and loaded.needs_text().contains("Bloated"), "Migrated bloating persists through 10h40")
+	check(loaded.metabolism.state.digestion == 129 and loaded.needs.hunger == 16 and loaded.needs.thirst == 37 and loaded.needs_text().contains("Bloated"), "Migrated bloating persists through 10h40")
 	loaded.wait_minutes()
-	check(loaded.metabolism.state.digestion == 126 and loaded.needs_text().contains("Famished") and not loaded.needs_text().contains("Bloated") and loaded.metabolism.penalty("speed") == 0, "Migrated bloating clears at 10h45 while still Famished")
+	check(loaded.metabolism.state.digestion == 126 and loaded.needs.hunger == 16 and loaded.needs.thirst == 37.5 and not loaded.needs_text().contains("Bloated") and loaded.metabolism.penalty("speed") == 0, "Migrated bloating clears at 10h45 without hunger catch-up")
 	check(loaded.load_game(SAVE), "Restore migrated fixture after extended wait")
+	loaded.wait_minutes(5)
+	var conflict: Dictionary = loaded.save_snapshot()
+	conflict.needs.hunger = 99
+	conflict.metabolism.hunger_raw = 99 * 256
+	conflict.needs.thirst = 60
+	conflict.metabolism.thirst_raw = 60 * 256
+	conflict.metabolism.hunger_penalties.strength = 3
+	conflict.metabolism.thirst_penalties.stamina = 2
+	write_save(conflict)
+	check(loaded.load_game(SAVE) and loaded.needs.hunger == 16 and loaded.metabolism.penalty("strength") == 0, "Pre-change v10 hunger and owned penalties reconcile")
+	check(loaded.metabolism.penalty("stamina") == 2 and loaded.metabolism.state.tick_remaining_game_microseconds == 10*M, "Thirst penalty and tick phase survive")
+	var repaired: Dictionary = loaded.save_snapshot()
+	check(loaded.save_game(SAVE) == OK and loaded.load_game(SAVE) and Effects.same_saved_value(repaired, loaded.save_snapshot()), "Repaired v10 is stable")
+	var fed = World.new()
+	fed.set_secondary_stat("hunger", 16.75)
+	fed.set_secondary_stat("digestion", 128)
+	check(fed.metabolism.rate_raw("hunger") == 0, "Bloated hunger rate is zero")
+	fed.wait_minutes(15)
+	check(fed.needs.hunger == 16.75 and fed.metabolism.rate_raw("hunger") == 128, "Fed fraction survives recovery")
+	fed.wait_minutes(15)
+	check(fed.needs.hunger == 17.25, "Next interval resumes ordinary hunger")
 	# Malformed input rejects atomically, including each scalar/state field.
 	var good: Dictionary = loaded.save_snapshot()
 	before = loaded.save_snapshot()

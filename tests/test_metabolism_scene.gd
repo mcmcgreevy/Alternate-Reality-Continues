@@ -63,6 +63,7 @@ func run() -> void:
 	scene.world.provisions.water = 0
 	key(KEY_J)
 	check(scene.world.journal.contains("no Water Flasks"), "Empty inventory feedback")
+	scene.world.set_secondary_stat("digestion", 0)
 	for hunger in [0, 17, 49, 97]:
 		for thirst in [0, 17, 33, 57]:
 			scene.world.set_secondary_stat("hunger", hunger)
@@ -79,7 +80,7 @@ func run() -> void:
 			scene.world.set_secondary_stat("hunger", 17)
 			scene.world.set_secondary_stat("thirst", 33)
 			scene.world.set_secondary_stat("digestion", 130)
-			scene.world.journal = "You eat a Food Packet. Famished / Very Thirsty / Bloated"
+			scene.world.journal = "You eat a Food Packet. " + scene.world.needs_text()
 			scene.first_person.sync(scene.world)
 			scene.queue_redraw()
 			await process_frame
