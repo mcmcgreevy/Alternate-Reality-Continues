@@ -17,10 +17,10 @@ Warmth and sleep inputs are implemented/tested but have no new production produc
 Run from the repository in PowerShell:
 
 ```powershell
-.\tools\start_s115_playtest.ps1 -Checkpoint 1
+.\tools\start_s115_playtest.cmd 1
 ```
 
-The launcher uses `tools/appdata-s115-playtest`, not normal player APPDATA. Choose **Load Journey** at the title screen. Each numbered checkpoint replaces only the isolated test save; checkpoint 0 keeps the existing isolated save for restart testing. Close the game before preparing another checkpoint. Ordinary F5/F9 operate only on that isolated journey.
+The Windows launcher works without enabling PowerShell scripts. Replace the final number with 2 or 3 for the other checkpoints. Choose **Load Journey** at the title screen. Each numbered checkpoint replaces only the isolated test save in `tools/appdata-s115-playtest`. Checkpoint 0 keeps the existing isolated save for restart testing. Close the game before preparing another checkpoint. Ordinary F5/F9 operate only on that isolated journey.
 
 1. **Eat/drink and recovery — checkpoint 1.** In the tavern, note STR/STA and three of each provision. Press F once and J once. Counts should each fall to two, the corresponding need should become normal, and STR/STA should each recover its two owned penalty points. Holding a key must not consume further items. Sit/wait: no automatic consumption. Buy a packet/flask when offered: it should enter inventory without being consumed. Check an empty-stock message after using the remaining supplies.
 2. **Bloating and movement — checkpoint 2.** At the Floating Gate, you start satisfied but **Bloated**. Try a few steps; movement is slower, with no SPD number shown. Press Space three times to wait fifteen game minutes: digestion clears bloating and normal pace returns. Press F while still satisfied to see bloating return. Save with F5 and reload with F9; inventory/status must return to the saved state. Ordinary time continues while you inspect the game, so natural recovery can occur before the third wait.
