@@ -26,13 +26,15 @@ The Windows launcher works without enabling PowerShell scripts. Replace the fina
 2. **Bloating and movement — checkpoint 2.** At the Floating Gate, you start satisfied but **Bloated**. Try a few steps; movement is slower, with no SPD number shown. Press Space three times to wait fifteen game minutes: digestion clears bloating and normal pace returns. Press F while still satisfied to see bloating return. Save with F5 and reload with F9; inventory/status must return to the saved state. Ordinary time continues while you inspect the game, so natural recovery can occur before the third wait.
 3. **Legacy load, effect and round trip — checkpoint 3.** Load the generated version-9 journey at the Dungeon entrance. It starts Bloated from migrated digestion and has Physical Speed active. Press E into the Dungeon and E back to the City; possessions/status persist while each crossing charges its existing five minutes. Use F/J in the Dungeon too. Save F5, close, launch checkpoint 0 and Load Journey. The saved position, supplies and status must resume. SPD remains hidden throughout.
 
+Checkpoint 3 deliberately loads maximum digestion (255) and starts Famished (18 hunger). These conditions can coexist. Without further intake, digestion drops by three every 15 game minutes. Bloated clears at 10 hours 45 minutes of elapsed game time, when digestion reaches 126. Eating or drinking can extend the wait. Use checkpoint 2 for quick recovery testing. You do not need to wait out checkpoint 3 for acceptance.
+
 Expected: no crash, double consumption, reset on chapter travel, missing saved inventory/status, incorrect recovery of unrelated penalties, or visible Speed value. Report the checkpoint and action if anything differs. Acceptance is not presumed from automated results.
 
 ## Verification completed
 
 | Suite | Result |
 | --- | --- |
-| New production metabolism | 192 checks pass: boundaries, caps, draw rejection/order, recovery, partitioned time, actual RNG arrival ordering, movement transitions, failed-purchase rollback, seven menu adapters, versions 3–10 and corrupt-load atomicity. |
+| New production metabolism | 195 checks pass, including maximum digestion recovery after 129 five-minute waits, boundaries, caps, draw rejection/order, partitioned time, actual RNG arrival ordering, movement transitions, failed-purchase rollback, seven menu adapters, versions 3–10 and corrupt-load atomicity. |
 | New keyboard/UI | 28 checks pass headless and rendered: both chapters, pause/modal/travel guards, no repeats, empty/satisfied use, save/load and label fit. |
 | Actual byte RNG adapter | 486 checks pass: one raw draw per byte, facing interleaving and JSON continuation. |
 | Stats, effect scheduler, clock, persistence, active effects | 111 / 157 / 44 / 131 / 70 checks pass. |

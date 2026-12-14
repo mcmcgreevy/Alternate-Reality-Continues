@@ -188,6 +188,13 @@ func _initialize() -> void:
 		check(loaded.character.speed_penalty == 254 and loaded.character.custom_note == "keep", "Unrelated fields preserved")
 		check(Effects.same_saved_value({} if version == 3 else {"extension": 42}, loaded.metabolism.legacy.extra_needs), "Extra needs preserved after existing version-3 migration")
 		check(loaded.save_game(SAVE) == OK and loaded.load_game(SAVE), "Migrated state resaves/reloads")
+	# Checkpoint 3 starts at maximum digestion. Hunger advances independently.
+	for step in range(128):
+		loaded.wait_minutes()
+	check(loaded.metabolism.state.digestion == 129 and loaded.needs_text().contains("Famished") and loaded.needs_text().contains("Bloated"), "Migrated bloating persists through 10h40")
+	loaded.wait_minutes()
+	check(loaded.metabolism.state.digestion == 126 and loaded.needs_text().contains("Famished") and not loaded.needs_text().contains("Bloated") and loaded.metabolism.penalty("speed") == 0, "Migrated bloating clears at 10h45 while still Famished")
+	check(loaded.load_game(SAVE), "Restore migrated fixture after extended wait")
 	# Malformed input rejects atomically, including each scalar/state field.
 	var good: Dictionary = loaded.save_snapshot()
 	before = loaded.save_snapshot()
