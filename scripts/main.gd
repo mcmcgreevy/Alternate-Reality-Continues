@@ -486,9 +486,7 @@ func _draw() -> void:
 	if world.stat_snapshot("charisma").ok:
 		label_at("CHR %d   INT %d   WIS %d   SKL %d" % [world.stat_snapshot("charisma").displayed, world.stat_snapshot("intelligence").displayed, world.stat_snapshot("wisdom").displayed, world.stat_snapshot("skill").displayed], 910, 265, 11, DIM)
 	label_at(world.wallet_text(), 910, 287, 13, AMBER)
-	label_at(world.needs_text().replace(" / Bloated", ""), 910, 311, 14, TEAL)
-	if world.metabolism.state.bloating_speed_penalty:
-		label_at("Bloated", 910, 332, 13, AMBER)
+	label_at(world.needs_text(), 910, 311, 14, TEAL)
 	panel(Rect2(896, 347, 232, 251))
 	label_at("SATCHEL", 910, 379, 15, AMBER)
 	for i in range(world.inventory.size()):

@@ -4,7 +4,7 @@
 
 The user approved pausing hunger while Bloated in both chapters. This supersedes independent hunger accumulation during bloating in the historical contract. See [Kroah metabolism](../assets/documentation/kroah-city-st-v2/characterMetabolism.html) and [acceptance checks](S115_ACCEPTANCE.md).
 
-Implementation choice for conflicting states on entry or validated load (versions 3 through 10) brings hunger of 17 or more to 16 and clears only hunger penalties. Fed fractions survive. This also applies when a flask triggers bloating. Thirst and digestion continue. A tick starting Bloated adds no hunger, including the recovery tick. Normal rates resume next tick without catch-up. Saving persists the correction in version 10.
+Bloated replaces the hunger label while thirst stays visible. Food supplies its usual relief and water supplies none to hunger. Existing hunger penalties remain active until actual relief returns hunger to Fed. Hunger growth and new hunger penalty draws pause through the recovery tick. Thirst and digestion continue. Versions 3–10 retain the authoritative hunger available under their migration rules. A save already rewritten with hunger reduced to 16 cannot recover discarded values without an earlier copy.
 
 ## December 12, 2026: S115 metabolism implementation
 

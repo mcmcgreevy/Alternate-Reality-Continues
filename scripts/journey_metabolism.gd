@@ -125,10 +125,6 @@ func set_value(stat: String, value: Variant) -> Dictionary:
 
 func resolve_status() -> void:
 	state.bloating_speed_penalty = 4 if state.digestion >= 128 else 0
-	# Remake rule for both existing saves and new crossings into bloating.
-	# Preserve Fed fractions but bring conflicting stages back to 16 points.
-	if state.bloating_speed_penalty and stage_index("hunger", state.hunger_raw) > 0:
-		state.hunger_raw = 16 * 256
 	for source in ["hunger", "thirst"]:
 		if stage_index(source, state[source + "_raw"]) == 0: state[source + "_penalties"] = empty_penalties()
 
@@ -139,12 +135,15 @@ func relieve(hunger_points: int, thirst_points: int, digestion_added: int) -> vo
 	resolve_status()
 
 func tick(random_stream: RefCounted) -> void:
+	# Existing penalties still apply. Skip hunger draws through the recovery tick.
+	var hunger_paused: bool = state.bloating_speed_penalty != 0
 	for source in ["hunger", "thirst"]:
 		state[source + "_raw"] = mini(MAX_RAW, state[source + "_raw"] + rate_raw(source))
 	state.digestion = maxi(0, state.digestion - 3)
 	resolve_status()
 	# Always consume gate/target draws, even when a selected contribution is capped.
 	for source in ["hunger", "thirst"]:
+		if source == "hunger" and hunger_paused: continue
 		if stage_index(source, state[source + "_raw"]) != 3: continue
 		if random_stream.next_metabolism_byte() < 128: continue
 		var target: int = random_stream.next_metabolism_byte() & 7
@@ -156,5 +155,5 @@ func tick(random_stream: RefCounted) -> void:
 func status_text() -> String:
 	var hunger_labels := ["Fed", "Famished", "Hungry", "Starving"]
 	var thirst_labels := ["Refreshed", "Thirsty", "Very Thirsty", "Parched"]
-	return "%s / %s%s" % [hunger_labels[stage_index("hunger", state.hunger_raw)],
-		thirst_labels[stage_index("thirst", state.thirst_raw)], " / Bloated" if state.bloating_speed_penalty else ""]
+	var hunger_label: String = "Bloated" if state.bloating_speed_penalty else hunger_labels[stage_index("hunger", state.hunger_raw)]
+	return "%s / %s" % [hunger_label, thirst_labels[stage_index("thirst", state.thirst_raw)]]

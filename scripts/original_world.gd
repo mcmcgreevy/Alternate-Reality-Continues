@@ -678,8 +678,6 @@ func _validated_save(input: Variant) -> Dictionary:
 		if not saved_metabolism.restore(save_data.get("metabolism"), save_data.get("metabolism_legacy")): return {}
 		if not Metabolism.exact_keys(save_data.needs, ["hunger", "thirst"]): return {}
 		if save_data.needs != saved_metabolism.needs_view(): return {}
-		# Check the original v10 mirror before reconciling pre-adaptation saves.
-		saved_metabolism.resolve_status()
 		for field in Metabolism.SHADOWS:
 			if save_data.character.has(field): return {}
 	else:

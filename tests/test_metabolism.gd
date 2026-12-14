@@ -184,16 +184,16 @@ func _initialize() -> void:
 		write_save(data)
 		check(loaded.load_game(SAVE), "Legacy save version " + str(version))
 		check(loaded.metabolism.state.digestion == 255 and loaded.metabolism.legacy.character_fields.digestion == 255.5, "Original digestion preserved separately")
-		check(loaded.needs.hunger == (0 if version == 3 else 16) and not loaded.character.has("hunger"), "Authoritative needs replace shadows")
+		check(loaded.needs.hunger == (0 if version == 3 else 18) and not loaded.character.has("hunger"), "Authoritative needs replace shadows")
 		check(loaded.character.speed_penalty == 254 and loaded.character.custom_note == "keep", "Unrelated fields preserved")
 		check(Effects.same_saved_value({} if version == 3 else {"extension": 42}, loaded.metabolism.legacy.extra_needs), "Extra needs preserved after existing version-3 migration")
 		check(loaded.save_game(SAVE) == OK and loaded.load_game(SAVE), "Migrated state resaves/reloads")
 	# Checkpoint 3 starts at maximum digestion. Thirst continues during the pause.
 	for step in range(128):
 		loaded.wait_minutes()
-	check(loaded.metabolism.state.digestion == 129 and loaded.needs.hunger == 16 and loaded.needs.thirst == 37 and loaded.needs_text().contains("Bloated"), "Migrated bloating persists through 10h40")
+	check(loaded.metabolism.state.digestion == 129 and loaded.needs.hunger == 18 and loaded.needs.thirst == 37 and loaded.needs_text().contains("Bloated"), "Migrated bloating persists through 10h40")
 	loaded.wait_minutes()
-	check(loaded.metabolism.state.digestion == 126 and loaded.needs.hunger == 16 and loaded.needs.thirst == 37.5 and not loaded.needs_text().contains("Bloated") and loaded.metabolism.penalty("speed") == 0, "Migrated bloating clears at 10h45 without hunger catch-up")
+	check(loaded.metabolism.state.digestion == 126 and loaded.needs.hunger == 18 and loaded.needs.thirst == 37.5 and loaded.needs_text().begins_with("Famished / ") and loaded.metabolism.penalty("speed") == 0, "Migrated bloating clears at 10h45 without hunger catch-up")
 	check(loaded.load_game(SAVE), "Restore migrated fixture after extended wait")
 	loaded.wait_minutes(5)
 	var conflict: Dictionary = loaded.save_snapshot()
@@ -204,10 +204,21 @@ func _initialize() -> void:
 	conflict.metabolism.hunger_penalties.strength = 3
 	conflict.metabolism.thirst_penalties.stamina = 2
 	write_save(conflict)
-	check(loaded.load_game(SAVE) and loaded.needs.hunger == 16 and loaded.metabolism.penalty("strength") == 0, "Pre-change v10 hunger and owned penalties reconcile")
+	check(loaded.load_game(SAVE) and loaded.needs.hunger == 99 and loaded.metabolism.penalty("strength") == 3 and loaded.needs_text() == "Bloated / Parched", "Existing v10 preserves hunger and penalties")
 	check(loaded.metabolism.penalty("stamina") == 2 and loaded.metabolism.state.tick_remaining_game_microseconds == 10*M, "Thirst penalty and tick phase survive")
 	var repaired: Dictionary = loaded.save_snapshot()
-	check(loaded.save_game(SAVE) == OK and loaded.load_game(SAVE) and Effects.same_saved_value(repaired, loaded.save_snapshot()), "Repaired v10 is stable")
+	check(loaded.save_game(SAVE) == OK and loaded.load_game(SAVE) and Effects.same_saved_value(repaired, loaded.save_snapshot()), "Suspended v10 is stable")
+	for supply in ["food", "water"]:
+		var traveler = World.new()
+		traveler.set_secondary_stat("hunger", 120.25)
+		traveler.set_secondary_stat("digestion", 100 if supply == "food" else 114)
+		traveler.metabolism.state.hunger_penalties.strength = 2
+		traveler.provisions[supply] = 1
+		var expected := 104.25 if supply == "food" else 120.25
+		check(traveler.consume_provision(supply) and traveler.needs.hunger == expected and traveler.needs_text() == "Bloated / Refreshed", supply + " gives only its own relief")
+		var stream_before: Dictionary = traveler.gameplay_random.snapshot()
+		traveler.wait_minutes(15)
+		check(traveler.needs.hunger == expected and traveler.needs_text().begins_with("Starving / ") and traveler.metabolism.penalty("strength") == 2 and traveler.gameplay_random.snapshot() == stream_before, supply + " recovery preserves hunger without new penalty draws")
 	var fed = World.new()
 	fed.set_secondary_stat("hunger", 16.75)
 	fed.set_secondary_stat("digestion", 128)

@@ -1,6 +1,6 @@
 # S125 — Food/water integration contract (in progress)
 
-December 14 update. The [S115 adaptation](SOURCE_BASELINE.md) supersedes hunger accumulation and conflicting save values while Bloated.
+December 14 update. The [S115 adaptation](SOURCE_BASELINE.md) pauses hunger accumulation and replaces the hunger label while Bloated, preserving saved hunger.
 
 Acceptance update, December 12: the user accepted S125 and authorized merging PR #172 provided testing was complete. The 217 combined research checks passed again; this research-only change requires no additional gameplay playtest. Publication is tracked by PR #172. This acceptance supersedes the pending-acceptance wording retained below. S115 remains uncommitted and the sprint stays open.
 

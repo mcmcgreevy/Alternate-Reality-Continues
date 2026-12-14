@@ -48,7 +48,7 @@ func run() -> void:
 	scene.world.position = Vector2i(49, 3)
 	scene.world.set_secondary_stat("digestion", 100)
 	key(KEY_F)
-	check(scene.world.metabolism.state.digestion == 128 and scene.world.needs_text().ends_with("Bloated"), "Satisfied use in Dungeon can bloat")
+	check(scene.world.metabolism.state.digestion == 128 and scene.world.needs_text().begins_with("Bloated / "), "Satisfied use in Dungeon can bloat")
 	check(scene.world.walking_speed() == 4 and not scene.world.primary_stats_text().contains("SPD"), "Movement penalty without revealing Speed")
 	key(KEY_F5)
 	scene.world.metabolism.state.tick_remaining_game_microseconds = 1
@@ -68,7 +68,7 @@ func run() -> void:
 		for thirst in [0, 17, 33, 57]:
 			scene.world.set_secondary_stat("hunger", hunger)
 			scene.world.set_secondary_stat("thirst", thirst)
-			var label: String = scene.world.needs_text().replace(" / Bloated", "")
+			var label: String = scene.world.needs_text()
 			check(scene.font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x <= 204, "Every need-stage label fits")
 	for label in ["[F] Eat: 99 Food Packets", "[J] Drink: 99 Water Flasks"]:
 		check(scene.font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x <= 204, "Provision label fits")
