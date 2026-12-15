@@ -1,5 +1,15 @@
 # Canonical source baseline
 
+## December 14 S115 playtest adaptation
+
+The user approved pausing hunger while Bloated in both chapters. This supersedes independent hunger accumulation during bloating in the historical contract. See [Kroah metabolism](../assets/documentation/kroah-city-st-v2/characterMetabolism.html) and [acceptance checks](S115_ACCEPTANCE.md).
+
+Bloated replaces the hunger label while thirst stays visible. Food supplies its usual relief and water supplies none to hunger. Existing hunger penalties remain active until actual relief returns hunger to Fed. Hunger growth and new hunger penalty draws pause through the recovery tick. Thirst and digestion continue. Versions 3–10 retain the authoritative hunger available under their migration rules. A save already rewritten with hunger reduced to 16 cannot recover discarded values without an earlier copy.
+
+## December 12, 2026: S115 metabolism implementation
+
+The accepted S123–S125 findings and approved adaptations are implemented for playtest in S115. See [the integration contract](S125_INTEGRATION_CONTRACT.md) and [acceptance evidence](S115_ACCEPTANCE.md). This applies the shared-mechanics policy to both chapters; player acceptance and publication remain outstanding.
+
 ## December 5, 2026: Speed always hidden
 
 After reporting all creation playtests passed, the user specified that SPD must always stay hidden from the player. This supersedes the November 30 reveal-dependent UI choice. All player stat views hide Speed even when `speed_revealed` is true, including after F7 and save/load in either chapter. Keep Speed calculations, effects and persisted values/legacy reveal state intact. This is an approved remake presentation adaptation; Kroah's historical reveal mechanic remains documented evidence, not the current UI policy.

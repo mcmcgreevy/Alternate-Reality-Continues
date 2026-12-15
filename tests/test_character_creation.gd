@@ -62,7 +62,7 @@ func run() -> void:
 		check(candidate.position == Vector2i(35, 36) and candidate.facing == 0 and not candidate.in_tavern(), "New journey begins at Floating Gate")
 		check(candidate.inventory.is_empty() and candidate.provisions == {"food": 3, "water": 3}, "No inherited prototype equipment or duplicate supplies")
 		check(candidate.character.required_experience == 200 and candidate.character.stealth == 22 and candidate.character.level == 0, "Candidate source defaults")
-		check(candidate.minutes == 360 and candidate.needs == {"hunger": 0, "thirst": 0}, "Fresh clock and approved neutral needs")
+		check(candidate.minutes == 360 and candidate.needs == {"hunger": 0.0, "thirst": 0.0}, "Fresh clock and approved neutral needs")
 		check(candidate.stat_snapshot("speed").base == 13 and not candidate.primary_stats_text().contains("SPD"), "Speed fixed and hidden")
 		check(candidate.save_game("user://s07-roundtrip.json") == OK, "New candidate can save")
 		var restored = World.new()

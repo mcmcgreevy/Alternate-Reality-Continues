@@ -67,8 +67,8 @@ func _initialize() -> void:
 	var hunger: int = world.needs.hunger
 	var thirst: int = world.needs.thirst
 	world.advance_service_seconds(1)
-	check(world.minutes == 420 and world.needs.hunger == hunger + 1 and world.needs.thirst == thirst + 2, "Service updates clock and crossed needs once")
-	check(intervals == [[start, start + 3600000000, hunger]], "Consumer receives interval once before metabolism")
+	check(world.minutes == 420 and world.needs.hunger == hunger + 2 and world.needs.thirst == thirst + 2, "Service updates clock and crossed needs once")
+	check(intervals == [[start, start + 3600000000, float(hunger + 2)]], "Consumer receives interval once after the complete transaction")
 	world.advance_service_seconds(10, true)
 	check(intervals.size() == 1, "Paused service emits no elapsed interval")
 	world.game_time_advanced.connect(func(_start: int, _end: int): reentrant_result = world.advance_game_microseconds(1))
@@ -89,12 +89,16 @@ func _initialize() -> void:
 	data.erase("gameplay_random")  # Legacy fixtures predate v8.
 	data.erase("city_geometry_revision")  # Legacy fixtures predate v9.
 	data.version = 4
+	data.erase("metabolism")
+	data.erase("metabolism_legacy")
 	data.erase("clock")
 	data.minutes = 1080
 	data.minute_fraction = 0.5
 	write_save(data)
 	check(restored.load_game("user://s03-invalid.json") and restored.minutes == 1080 and restored.minute_fraction == 0.5, "Legacy elapsed minutes/fraction preserved, not reset to start")
 	data.version = 3
+	data.erase("metabolism")
+	data.erase("metabolism_legacy")
 	data.erase("minute_fraction")
 	write_save(data)
 	check(restored.load_game("user://s03-invalid.json") and restored.minute_fraction == 0, "Version 3 gains zero fractional clock")

@@ -9,6 +9,10 @@ func _init(initial_seed: int = 1701) -> void:
 func next_facing() -> int:
 	return generator.randi_range(0, 3)
 
+## metabolism-byte-v1: exactly one PCG draw, preserving the existing stream.
+func next_metabolism_byte() -> int:
+	return generator.randi() & 255
+
 func snapshot() -> Dictionary:
 	return {"format": FORMAT, "seed": str(generator.seed), "state": str(generator.state)}
 

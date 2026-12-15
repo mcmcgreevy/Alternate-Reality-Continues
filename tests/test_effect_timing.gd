@@ -254,7 +254,7 @@ func clock_checks() -> void:
 	check(world.needs.hunger == hunger and world.needs.thirst == thirst, "No premature metabolism tick")
 	check(adapter.advance_real_seconds(1.0 / 60.0, "accelerated").elapsed_game_microseconds == M, "Accelerated conversion uses S03 once")
 	adapter.advance_game_microseconds(58 * M)
-	check(world.needs.hunger == hunger + 1 and world.needs.thirst == thirst + 2, "Metabolism advances once over one hour")
+	check(world.needs.hunger == hunger + 2 and world.needs.thirst == thirst + 2, "Metabolism advances once over one hour")
 	before = runtime.snapshot()
 	var clock_before: Dictionary = world.game_clock.snapshot()
 	for invalid in [-1, 0.5]:

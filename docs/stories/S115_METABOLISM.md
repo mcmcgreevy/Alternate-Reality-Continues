@@ -1,5 +1,9 @@
 # S115 — Manage hunger and thirst with food and water
 
+December 15, 2026. The player accepted the revised bloating and hunger behavior and the S115 playtest passed at a84f9f3. [PR #173](https://github.com/mcmcgreevy/Alternate-Reality-Continues/pull/173) publishes S115 to main. The December 10–16 sprint remains open. This supersedes earlier pending acceptance notes.
+
+December 12: user authorized the complete story after reporting 87% usage remaining; [readiness](../S115_READINESS.md) passed with S123–S125 accepted/merged. Runtime implementation and automated/rendered checks are complete on `codex/s115-metabolism`; [isolated player acceptance](../S115_ACCEPTANCE.md), fixes and publication remain. This supersedes the earlier uncommitted status below. The sprint remains open.
+
 December 11 dependency update: S114 is retired as superseded. All references below to the accepted S114 contract mean the combined S123 #166 / S124 #167 / S125 #168 handoff. S115 remains uncommitted until that contract and its full delivery sizing are accepted.
 
 GitHub: https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/156

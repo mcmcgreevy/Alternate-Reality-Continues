@@ -11,8 +11,7 @@ static func create(character_name: String, rolls: Dictionary) -> Dictionary:
 	var character := {"name": character_name, "hp": rolls.hp, "max_hp": rolls.hp,
 		"speed": 13, "speed_revealed": false, "stat_display": {}, "alignment": 128,
 		"unnoticeability": 32, "treasure_finding": 0, "level": 0, "experience": 0,
-		"required_experience": 200, "stealth": 22, "fatigue": 0, "digestion": 0,
-		"hunger_rate": 0.5, "thirst_rate": 0.5, "fatigue_rate": 0.5}
+		"required_experience": 200, "stealth": 22, "fatigue": 0, "fatigue_rate": 0.5}
 	for stat in candidate.CharacterStats.PRIMARY:
 		if stat != "speed":
 			character[stat] = rolls[stat]
@@ -27,7 +26,7 @@ static func create(character_name: String, rolls: Dictionary) -> Dictionary:
 	candidate.inventory = []
 	candidate.provisions = {"food": 3, "water": 3}
 	# Approved clean-start adaptation; S09 retains ownership of metabolism rules.
-	candidate.needs = {"hunger": 0, "thirst": 0}
+	candidate.metabolism = candidate.Metabolism.new()
 	candidate.position = FLOATING_GATE
 	# ST heading zero corresponds to north; centered tiles omit original sub-tile
 	# positioning. Full cold-start heading provenance remains qualified in S07 notes.

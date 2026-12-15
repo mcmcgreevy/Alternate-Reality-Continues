@@ -58,6 +58,8 @@ func _initialize() -> void:
 					var source = World.new()
 					var fixture: Dictionary = source.save_snapshot()
 					fixture.version = version
+					fixture.erase("metabolism")
+					fixture.erase("metabolism_legacy")
 					if version == 9: fixture.city_geometry_revision = revision
 					else: fixture.erase("city_geometry_revision")
 					if version < 8: fixture.erase("gameplay_random")

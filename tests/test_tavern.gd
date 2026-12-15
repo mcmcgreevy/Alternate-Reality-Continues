@@ -16,14 +16,14 @@ func _initialize() -> void:
 	w.character.hp = 10
 	check(w.order_tavern("chili", w.menu_hour()), "Chili available on opening menu")
 	check(w.wallet_copper() == 792 and w.character.gold == 7 and w.character.silver == 9 and w.character.copper == 2, "Change is exact across gold/silver/copper")
-	check(w.character.hp == 10 and w.needs.hunger == 12, "Food relieves hunger without magical healing")
+	check(w.character.hp == 10 and w.needs.hunger == 12.5, "Food relieves hunger without magical healing")
 	check(w.order_tavern("pemmican", w.menu_hour()), "Pemmican order succeeds")
-	check(w.provisions.food == 1 and w.needs.hunger == 8, "Pemmican both feeds and packs provisions")
+	check(w.provisions.food == 1 and w.needs.hunger == 9, "Pemmican both feeds and packs provisions")
 	var balance: int = w.wallet_copper()
 	w.order_tavern("water", w.menu_hour())
 	check(w.wallet_copper() == balance and w.needs.thirst == 9, "Free water relieves thirst with no coin mutation")
 	w.wait_minutes()
-	check(w.provisions.food == 0 and w.needs.hunger == 0, "Sitting consumes a needed food packet")
+	check(w.provisions.food == 1 and w.needs.hunger == 9, "Waiting does not consume a packet")
 	w.provisions.food = 1
 	w.wait_minutes()
 	check(w.provisions.food == 1, "Fed traveller keeps reserves")
@@ -36,20 +36,20 @@ func _initialize() -> void:
 	check(not w.order_tavern("food_packet", w.menu_hour()), "Unavailable stock cannot be purchased")
 	check(w.order_tavern("water_flask", w.menu_hour()), "Odd-hour menu offers flask")
 	check(w.provisions.water == 1, "Flask is stored instead of drunk on purchase")
-	w.needs.thirst = 16
+	w.set_secondary_stat("thirst", 16)
 	w.wait_minutes()
-	check(w.provisions.water == 0 and w.needs.thirst == 8, "Sitting consumes needed flask")
+	check(w.provisions.water == 1 and w.needs.thirst == 16.5, "Waiting advances the preserved phase without consuming a flask")
 	w.character.gold = 0
 	w.character.silver = 0
 	w.character.copper = 3
 	before = w.minutes
-	var hunger: int = w.needs.hunger
+	var hunger: float = w.needs.hunger
 	check(not w.order_tavern("soup", w.menu_hour()), "Insufficient funds rejected")
 	check(w.wallet_copper() == 3 and w.minutes == before and w.needs.hunger == hunger, "Rejected purchase leaves funds, needs and clock alone")
 	w.character.copper = 4
 	check(w.order_tavern("soup", w.menu_hour()) and w.wallet_copper() == 0, "Exact payment succeeds")
 	check(w.order_tavern("water", w.menu_hour()), "Broke traveller can still drink free water")
-	w.needs.thirst = 0
+	w.set_secondary_stat("thirst", 0)
 	w.order_tavern("water", w.menu_hour())
 	check(w.needs.thirst == 0, "Repeated drinks never make thirst negative")
 	w.provisions = {"food": 2, "water": 3}
@@ -69,6 +69,8 @@ func _initialize() -> void:
 	data.erase("gameplay_random")  # Legacy fixtures predate v8.
 	data.erase("city_geometry_revision")  # Legacy fixtures predate v9.
 	data.version = 3
+	data.erase("metabolism")
+	data.erase("metabolism_legacy")
 	data.character.erase("silver")
 	data.character.erase("copper")
 	data.character.gold = 6
@@ -78,6 +80,8 @@ func _initialize() -> void:
 	check(loaded.load_game("user://test_tavern_validation.json"), "Version 3 migration supported")
 	check(loaded.wallet_copper() == 600 and loaded.needs.hunger == 0 and loaded.provisions.food == 0, "Migration preserves old gold and initializes neutral needs")
 	data.version = 4
+	data.erase("metabolism")
+	data.erase("metabolism_legacy")
 	write_save(data)
 	check(not loaded.load_game("user://test_tavern_validation.json"), "New saves cannot omit service state")
 	check(loaded.wallet_copper() == 600, "Invalid load leaves current state intact")

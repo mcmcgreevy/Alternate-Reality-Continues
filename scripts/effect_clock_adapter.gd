@@ -2,6 +2,7 @@ extends RefCounted
 ## Explicit S30 integration boundary. Callers route elapsed time through this
 ## adapter once; it does not also subscribe to the world's clock signal.
 const Clock = preload("res://scripts/game_clock.gd")
+const RandomStream = preload("res://scripts/journey_random.gd")
 var _world: RefCounted
 var _runtime: RefCounted
 var _busy := false
@@ -40,21 +41,69 @@ func advance_real_seconds(seconds: float, mode: String = "ordinary") -> Dictiona
 		return interval
 	return _advance(preview, interval)
 
-func _advance(preview: RefCounted, interval: Dictionary) -> Dictionary:
+## Tavern settlement joins the detached time transaction before observers run.
+func advance_purchase(item: Dictionary) -> Dictionary:
+	var binding := _validate_binding()
+	if not binding.ok: return binding
+	var preview = Clock.new()
+	preview.restore(_world.game_clock.snapshot())
+	return _advance(preview, preview.advance_game_microseconds(int(item.minutes) * Clock.GAME_MICROSECONDS_PER_MINUTE), item)
+
+func _advance(preview: RefCounted, interval: Dictionary, purchase: Dictionary = {}) -> Dictionary:
 	if not interval.ok:
 		return interval
-	var prepared: Dictionary = _runtime._prepare(interval.elapsed_game_microseconds)
+	var metabolism = _world.metabolism.fork()
+	if metabolism == null: return {"ok": false, "error": "invalid_metabolism"}
+	var random_stream = RandomStream.new(1701)
+	if not random_stream.restore(_world.gameplay_random.snapshot()): return {"ok": false, "error": "invalid_gameplay_random"}
+	# Start from a validated detached effect runtime, including current-time owners.
+	var prepared: Dictionary = _runtime._prepare(0)
 	if not prepared.ok:
 		return prepared
-	# No callbacks occur during preview. Commit effects before the world's signal
-	# and single metabolism update, with both entry points locked during callbacks.
+	var effects: RefCounted = prepared.candidate
+	var trace: Array = prepared.trace
+	for entry in trace:
+		if entry.kind == "action": entry["owned_speed_penalty"] = metabolism.penalty("speed")
+	var remaining_game_microseconds: int = interval.elapsed_game_microseconds
+	while remaining_game_microseconds > 0:
+		var segment_game_microseconds: int = mini(remaining_game_microseconds, metabolism.state.tick_remaining_game_microseconds)
+		var result: Dictionary = effects._run(effects._now_game_microseconds + segment_game_microseconds)
+		if not result.ok: return result
+		for entry in result.trace:
+			if entry.kind == "action": entry["owned_speed_penalty"] = metabolism.penalty("speed")
+		trace.append_array(result.trace)
+		remaining_game_microseconds -= segment_game_microseconds
+		metabolism.state.tick_remaining_game_microseconds -= segment_game_microseconds
+		if metabolism.state.tick_remaining_game_microseconds == 0:
+			metabolism.tick(random_stream)
+			trace.append({"kind": "metabolism", "at": effects._now_game_microseconds,
+				"bonus": effects._character.get("speed_bonus", 0), "owned_speed_penalty": metabolism.penalty("speed")})
+	var provisions: Dictionary = _world.provisions.duplicate(true)
+	var balance: int = _world.wallet_copper()
+	if not purchase.is_empty():
+		if balance < purchase.copper: return {"ok": false, "error": "insufficient_funds"}
+		balance -= int(purchase.copper)
+		for key in ["food", "water"]:
+			if not _world.CharacterStats.integer_value(provisions.get(key), Clock.MAX_GAME_MICROSECONDS - int(purchase[key])):
+				return {"ok": false, "error": "provision_overflow"}
+			provisions[key] = int(provisions[key]) + int(purchase[key])
+		metabolism.relieve(int(purchase.hunger), int(purchase.thirst), int(purchase.hunger) * 2)
+	# The entire interval, including every draw and optional purchase, succeeded.
+	# Only now commit, with reentrancy blocked through the observer notification.
 	_busy = true
 	_runtime._busy = true
-	_runtime._commit(prepared.candidate)
+	_runtime._commit(effects)
+	_world.metabolism = metabolism
+	_world.gameplay_random = random_stream
+	if not purchase.is_empty():
+		_world.provisions = provisions
+		_world.character.gold = int(balance / 100)
+		_world.character.silver = int((balance % 100) / 10)
+		_world.character.copper = balance % 10
 	_world.game_clock.conversion_remainder = preview.conversion_remainder
 	var result: Dictionary = _world._advance_clock_only(interval.elapsed_game_microseconds)
 	assert(result.ok, "Prevalidated synchronous clock commit must succeed")
 	_runtime._busy = false
 	_busy = false
-	result["trace"] = prepared.trace
+	result["trace"] = trace
 	return result

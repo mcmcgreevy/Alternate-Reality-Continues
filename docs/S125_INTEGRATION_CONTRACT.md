@@ -1,5 +1,7 @@
 # S125 — Food/water integration contract (in progress)
 
+December 14 update. The [S115 adaptation](SOURCE_BASELINE.md) pauses hunger accumulation and replaces the hunger label while Bloated, preserving saved hunger.
+
 Acceptance update, December 12: the user accepted S125 and authorized merging PR #172 provided testing was complete. The 217 combined research checks passed again; this research-only change requires no additional gameplay playtest. Publication is tracked by PR #172. This acceptance supersedes the pending-acceptance wording retained below. S115 remains uncommitted and the sprint stays open.
 
 Updated December 12, 2026. Research under [S125 #168](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/168), following accepted [S123 evidence](S123_NUMERICAL_EVIDENCE.md) and [S124 penalty contract](S124_PENALTY_CONTRACT.md). The user approved all six remaining policy recommendations. The contract and executable research examples are ready for review; S125 acceptance/merge is still outstanding. No runtime implementation is included. S115 remains uncommitted. The sprint remains open through December 16.
