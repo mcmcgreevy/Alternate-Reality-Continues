@@ -1,6 +1,8 @@
 # S115 — Food/water loop acceptance
 
-December 12, 2026. Implemented on `codex/s115-metabolism`; player acceptance and publication remain outstanding. Sprint stays open through December 16. [Readiness and capacity](S115_READINESS.md), [accepted contract](S125_INTEGRATION_CONTRACT.md).
+December 15, 2026. The player accepted the revised bloating and hunger behavior and the S115 playtest passed at a84f9f3. [PR #173](https://github.com/mcmcgreevy/Alternate-Reality-Continues/pull/173) publishes S115 to main. The December 10–16 sprint remains open. This supersedes earlier pending acceptance notes.
+
+December 12, 2026. Implemented on `codex/s115-metabolism`; see December 15 acceptance above. Sprint stays open through December 16. [Readiness and capacity](S115_READINESS.md), [accepted contract](S125_INTEGRATION_CONTRACT.md).
 
 ## Delivered for playtest
 
@@ -45,7 +47,3 @@ Expected: no crash, double consumption, reset on chapter travel, missing saved i
 The City and Dungeon rendered captures were visually inspected; controls and status fit their panels without exposing Speed. Generated captures/logs live under ignored `tools/reference/s115-*`. All three checkpoint generators pass validation. Tests use isolated APPDATA per suite.
 
 The old `test_s125_legacy_audit.gd` is historical evidence against the version-9 loader at S125 merge `4c33e92`, not a current version-10 regression. Its captured fixture remains unchanged. S115's production migration assertions supersede it for current behavior; replay the historical audit at its original revision when reproducing those observations.
-
-## Remaining closeout
-
-User playtest acceptance, any resulting fixes/retest, PR review, merge/publication, issue closure and sprint review. S115 is not Done and the sprint is not closed.
