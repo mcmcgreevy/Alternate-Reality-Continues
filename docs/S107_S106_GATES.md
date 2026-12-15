@@ -1,6 +1,6 @@
 # S107 and S106 gate research
 
-December 15, 2026. Both stories meet the research readiness gate under F05. S05 supplied the inventory and S108 supplied an executable crossing check. Each location now has a directly tested name, access in each direction, a category binding and a disposition for interaction and persistence. The shared probe passed before commitment. With 64% weekly usage reported, allow one evidence and documentation session today and reserve December 16 for review, corrections, publication and sprint review. No player-facing change requires playtesting. Acceptance and merge remain pending.
+December 15, 2026. Both stories meet the research readiness gate under F05. S05 supplied the inventory and S108 supplied an executable crossing check. Each location now has a directly tested name, access in each direction, a category binding and a disposition for interaction and persistence. The shared probe passed before commitment. With 64% weekly usage reported, allow one evidence and documentation session today and reserve December 16 for review, corrections, publication and sprint review. No player-facing change requires playtesting. The user accepted both research findings on December 15 and authorized publication through PR #174.
 
 ## S107 Floating Gate
 
