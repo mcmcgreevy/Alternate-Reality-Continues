@@ -1,0 +1,27 @@
+Sprint,Story,Issue,Points,Basis,Closed_ET,Subject
+Effects,S01,34,3,Retrospective,2026-11-18,Establish rule provenance and effect contracts
+Effects,S03,36,5,Retrospective,2026-11-20,Calendar and Time Span
+Effects,S08,41,5,Retrospective,2026-11-20,Stats: Primary and Secondary
+Effects,S28,62,3,Retrospective,2026-11-19,Resolve the bounded effect-runtime contract
+Effects,S29,63,5,Retrospective,2026-11-20,Instantiate effects and handle entity events
+Effects,S30,64,5,Retrospective,2026-11-20,Execute timed effects through the game clock
+Effects,S31,65,5,Retrospective,2026-11-20,Preserve a timed stat effect across save and load
+Effects,S32,66,5,Retrospective,2026-11-20,Resolve original effect timing and scheduler order
+Saves,S02,35,8,Retrospective,2026-11-28,Persistence and deterministic tests
+City,S05,38,5,Retrospective,2026-11-28,City establishment inventory and identity audit
+City,S108,144,5,Retrospective,2026-11-30,Correct three City doorways and one wall
+City,S06,39,5,Retrospective,2026-11-30,Speed and incremental travel
+Creation,S07,40,8,Retrospective,2026-12-05,Creation
+Doors,S121,162,3,Retrospective,2026-12-07,Keep two reviewed street doors open from either side
+Survival,S122,164,1,Retrospective,2026-12-11,Report already-open doors accurately on repeated interaction
+Survival,S126,169,2,Retrospective,2026-12-11,"Keep the reviewed (8,27) street door open from either side"
+Survival,S123,166,3,Retrospective,2026-12-11,Establish numerical metabolism and timing evidence
+Survival,S124,167,3,Retrospective,2026-12-11,"Resolve hunger, thirst and bloating penalty contracts"
+Survival,S125,168,5,Retrospective,2026-12-12,"Resolve consumption, migration and survival integration"
+Survival,S115,156,8,Retrospective,2026-12-15,Manage hunger and thirst with food and water
+Survival,S107,141,2,Retrospective,2026-12-15,Resolve unnumbered Floating Gate location
+Survival,S106,140,2,Retrospective,2026-12-15,Resolve unnumbered Acrinimiril's Gate location
+Survival,S93,127,2,Retrospective,2026-12-17,"Resolve Green Wizards' Academy - inaccessible duplicate 23,20"
+Survival,S101,135,2,Retrospective,2026-12-17,"Resolve Physicians' Guild - inaccessible duplicate 32,7"
+Inns and map,S140,189,5,After kickoff,,Lodging rules
+Inns and map,S137,186,8,After kickoff,,City rows 40-47
