@@ -6,6 +6,8 @@ User decision, 2026-12-06: **Regular sprints run Thursday through Wednesday**, a
 
 ## Sprint story sizing
 
+User decision, 2026-12-17. Every story must have a relative size in the GitHub project's **Story Points** field and a matching estimate in the sprint record before commitment. Apply this to research, replacements, additions and stretch work promoted to committed scope. Follow [the sizing and reporting guide](docs/SCRUM_METRICS.md). Retain the original estimate, log scope changes and record remaining points daily. Points supplement the full delivery and capacity check below.
+
 User decision, 2026-12-06: **Do not commit to a story until refinement provides reasonable confidence that the complete story fits within one sprint.** Establish its outcome, acceptance criteria, dependencies, material uncertainties and effort against available capacity before commitment. Include necessary research, implementation, regression checks, player acceptance, fixes, merge/publication and documentation. Unknown scope is not a commitment: resolve it through a separately bounded research story or further refinement first. Apply this gate to stretch goals as well.
 
 **Stories too large to fit must be split, and the original story must be retired.** Create visible, independently testable replacement stories under the owning feature; preserve every original requirement and record its new owner. Link the original to its replacements, close it as superseded (not implemented), and remove/archive it from active sprint views while retaining history. Do not keep a split story open as an umbrella or create a duplicate feature; feature-level tracking belongs to the existing parent feature. Retiring the original does not complete that feature.
