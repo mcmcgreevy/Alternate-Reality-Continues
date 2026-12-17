@@ -1,0 +1,71 @@
+inn,room,base,factor,exact_coppers,rest_out_of_256
+Green Boar Inn,the common area floor,10,100 %,10.00,30
+Green Boar Inn,a bed with no bath,20,100 %,20.00,45
+Green Boar Inn,a bed with common bath,30,100 %,30.00,60
+Green Boar Inn,a room with common bath,40,100 %,40.00,85
+Green Boar Inn,a room with bath,50,100 %,50.00,100
+Green Boar Inn,a Premium Room,100,100 %,100.00,140
+Green Boar Inn,a Deluxe Room,200,100 %,200.00,170
+Green Boar Inn,a Small Suite,400,100 %,400.00,200
+Green Boar Inn,a Suite,800,100 %,800.00,240
+Green Boar Inn,Our BEST Suite,1600,100 %,1600.00,255
+Lazy Griffin Inn,the common area floor,10,200 %,20.00,30
+Lazy Griffin Inn,a bed with no bath,20,200 %,40.00,45
+Lazy Griffin Inn,a bed with common bath,30,200 %,60.00,60
+Lazy Griffin Inn,a room with common bath,40,200 %,80.00,85
+Lazy Griffin Inn,a room with bath,50,200 %,100.00,100
+Lazy Griffin Inn,a Premium Room,100,200 %,200.00,140
+Lazy Griffin Inn,a Deluxe Room,200,200 %,400.00,170
+Lazy Griffin Inn,a Small Suite,400,200 %,800.00,200
+Lazy Griffin Inn,a Suite,800,200 %,1600.00,240
+Lazy Griffin Inn,Our BEST Suite,1600,200 %,3200.00,255
+Sleeping Dragon Inn,the common area floor,10,50 %,5.00,30
+Sleeping Dragon Inn,a bed with no bath,20,50 %,10.00,45
+Sleeping Dragon Inn,a bed with common bath,30,50 %,15.00,60
+Sleeping Dragon Inn,a room with common bath,40,50 %,20.00,85
+Sleeping Dragon Inn,a room with bath,50,50 %,25.00,100
+Sleeping Dragon Inn,a Premium Room,100,50 %,50.00,140
+Sleeping Dragon Inn,a Deluxe Room,200,50 %,100.00,170
+Sleeping Dragon Inn,a Small Suite,400,50 %,200.00,200
+Sleeping Dragon Inn,a Suite,800,50 %,400.00,240
+Sleeping Dragon Inn,Our BEST Suite,1600,50 %,800.00,255
+Traveller's Inn,the common area floor,10,600 %,60.00,30
+Traveller's Inn,a bed with no bath,20,600 %,120.00,45
+Traveller's Inn,a bed with common bath,30,600 %,180.00,60
+Traveller's Inn,a room with common bath,40,600 %,240.00,85
+Traveller's Inn,a room with bath,50,600 %,300.00,100
+Traveller's Inn,a Premium Room,100,600 %,600.00,140
+Traveller's Inn,a Deluxe Room,200,600 %,1200.00,170
+Traveller's Inn,a Small Suite,400,600 %,2400.00,200
+Traveller's Inn,a Suite,800,600 %,4800.00,240
+Traveller's Inn,Our BEST Suite,1600,600 %,9600.00,255
+Midnight Inn,the common area floor,10,300 %,30.00,30
+Midnight Inn,a bed with no bath,20,300 %,60.00,45
+Midnight Inn,a bed with common bath,30,300 %,90.00,60
+Midnight Inn,a room with common bath,40,300 %,120.00,85
+Midnight Inn,a room with bath,50,300 %,150.00,100
+Midnight Inn,a Premium Room,100,300 %,300.00,140
+Midnight Inn,a Deluxe Room,200,300 %,600.00,170
+Midnight Inn,a Small Suite,400,300 %,1200.00,200
+Midnight Inn,a Suite,800,300 %,2400.00,240
+Midnight Inn,Our BEST Suite,1600,300 %,4800.00,255
+Warrior's Retreat,the common area floor,10,75 %,7.50,30
+Warrior's Retreat,a bed with no bath,20,75 %,15.00,45
+Warrior's Retreat,a bed with common bath,30,75 %,22.50,60
+Warrior's Retreat,a room with common bath,40,75 %,30.00,85
+Warrior's Retreat,a room with bath,50,75 %,37.50,100
+Warrior's Retreat,a Premium Room,100,75 %,75.00,140
+Warrior's Retreat,a Deluxe Room,200,75 %,150.00,170
+Warrior's Retreat,a Small Suite,400,75 %,300.00,200
+Warrior's Retreat,a Suite,800,75 %,600.00,240
+Warrior's Retreat,Our BEST Suite,1600,75 %,1200.00,255
+Royal Resort Inn,the common area floor,10,800 %,80.00,30
+Royal Resort Inn,a bed with no bath,20,800 %,160.00,45
+Royal Resort Inn,a bed with common bath,30,800 %,240.00,60
+Royal Resort Inn,a room with common bath,40,800 %,320.00,85
+Royal Resort Inn,a room with bath,50,800 %,400.00,100
+Royal Resort Inn,a Premium Room,100,800 %,800.00,140
+Royal Resort Inn,a Deluxe Room,200,800 %,1600.00,170
+Royal Resort Inn,a Small Suite,400,800 %,3200.00,200
+Royal Resort Inn,a Suite,800,800 %,6400.00,240
+Royal Resort Inn,Our BEST Suite,1600,800 %,12800.00,255

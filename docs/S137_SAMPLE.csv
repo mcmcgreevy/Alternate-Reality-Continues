@@ -1,0 +1,65 @@
+x,y,direction,current,candidate,reverse_current,reverse_candidate,strip_hash,Map.png_boundary,strip_evidence,claim,impact,next,owner
+0,40,N,13,13,0,0,8a08f82264,"0,640",north side differs from reverse code,image unresolved,direction or concealment,trace interaction from each side,#12
+0,40,E,13,13,13,13,f8e9813932,"16,640",wall pattern also at held mismatch,codes agree only,appearance unverified,compare first-person view,#146
+0,40,S,0,0,13,13,dde5ec97a0,"0,656",south side differs from reverse code,image unresolved,direction or concealment,trace interaction from each side,#12
+0,40,W,13,13,,,4502b3af48,"0,640",clipped at map edge,outside,no neighbor,check map bounds,#12
+8,40,N,13,13,13,13,f8e9813932,"128,640",wall pattern also at held mismatch,codes agree only,appearance unverified,compare first-person view,#146
+8,40,E,0,0,0,0,c75f9b6057,"144,640",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+8,40,S,13,13,13,13,f8e9813932,"128,656",wall pattern also at held mismatch,codes agree only,appearance unverified,compare first-person view,#146
+8,40,W,0,0,0,0,c75f9b6057,"128,640",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+22,41,N,5,5,13,13,2b971a79cc,"352,656",unique concealed sample,image unresolved,direction or concealment,trace interaction from each side,#12
+22,41,E,5,5,13,13,184123a5f7,"368,656",shared by wall and concealed codes,image unresolved,direction or concealment,trace interaction from each side,#12
+22,41,S,5,5,5,5,fabdd72ac0,"352,672",shared by door and concealed codes,image unresolved,direction or concealment,trace interaction from each side,#12
+22,41,W,0,0,0,0,c75f9b6057,"352,656",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+36,41,N,0,0,0,0,c75f9b6057,"576,656",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+36,41,E,13,13,13,13,f8e9813932,"592,656",wall pattern also at held mismatch,codes agree only,appearance unverified,compare first-person view,#146
+36,41,S,0,0,0,0,c75f9b6057,"576,672",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+36,41,W,0,0,0,0,c75f9b6057,"576,656",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+49,42,N,0,0,0,0,c75f9b6057,"784,672",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+49,42,E,0,0,0,0,c75f9b6057,"800,672",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+49,42,S,0,0,0,0,c75f9b6057,"784,688",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+49,42,W,0,0,0,0,c75f9b6057,"784,672",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+9,43,N,13,13,13,13,f8e9813932,"144,688",wall pattern also at held mismatch,codes agree only,appearance unverified,compare first-person view,#146
+9,43,E,0,0,0,0,c75f9b6057,"160,688",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+9,43,S,28,3,3,3,fabdd72ac0,"144,704",shared by door and concealed codes,image unresolved,inn access,walk and trace service entry,#67
+9,43,W,0,0,0,0,c75f9b6057,"144,688",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+9,44,N,3,3,28,3,fabdd72ac0,"144,704",shared by door and concealed codes,image unresolved,inn access,walk and trace service entry,#67
+9,44,E,0,0,0,0,a72eca7430,"160,704",zero-face variation,codes agree only,appearance unverified,compare first-person view,#146
+9,44,S,13,13,13,13,f8e9813932,"144,720",wall pattern also at held mismatch,codes agree only,appearance unverified,compare first-person view,#146
+9,44,W,0,0,0,0,a72eca7430,"144,704",zero-face variation,codes agree only,appearance unverified,compare first-person view,#146
+8,45,N,0,0,0,0,a72eca7430,"128,720",zero-face variation,codes agree only,appearance unverified,compare first-person view,#146
+8,45,E,13,13,13,13,f8e9813932,"144,720",wall pattern also at held mismatch,codes agree only,appearance unverified,compare first-person view,#146
+8,45,S,13,13,13,13,f8e9813932,"128,736",wall pattern also at held mismatch,codes agree only,appearance unverified,compare first-person view,#146
+8,45,W,13,13,13,13,d0d863afb9,"128,720",distinct 8 45 wall pattern,codes agree only,appearance unverified,compare first-person view,#146
+17,45,N,13,13,5,5,184123a5f7,"272,720",shared by wall and concealed codes,image unresolved,direction or concealment,trace interaction from each side,#12
+17,45,E,5,5,5,5,fabdd72ac0,"288,720",shared by door and concealed codes,image unresolved,direction or concealment,trace interaction from each side,#12
+17,45,S,5,5,13,13,184123a5f7,"272,736",shared by wall and concealed codes,image unresolved,direction or concealment,trace interaction from each side,#12
+17,45,W,13,13,13,13,f8e9813932,"272,720",wall pattern also at held mismatch,codes agree only,appearance unverified,compare first-person view,#146
+30,45,N,0,0,0,0,c75f9b6057,"480,720",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+30,45,E,0,0,0,0,c75f9b6057,"496,720",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+30,45,S,0,0,0,0,c75f9b6057,"480,736",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+30,45,W,0,0,0,0,c75f9b6057,"480,720",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+33,46,N,0,0,0,0,c75f9b6057,"528,736",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+33,46,E,13,13,5,13,f8e9813932,"544,736",wall pattern also at held mismatch,held mismatch across pair,one-way risk,trace both approaches,#180
+33,46,S,5,5,13,13,184123a5f7,"528,752",shared by wall and concealed codes,image unresolved,direction or concealment,trace interaction from each side,#12
+33,46,W,0,0,0,0,c75f9b6057,"528,736",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+34,46,N,0,0,0,0,c75f9b6057,"544,736",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+34,46,E,0,0,0,0,c75f9b6057,"560,736",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+34,46,S,0,0,0,0,c75f9b6057,"544,752",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+34,46,W,5,13,13,13,f8e9813932,"544,736",wall pattern also at held mismatch,held mismatch across pair,one-way risk,trace both approaches,#180
+44,46,N,0,0,0,0,c75f9b6057,"704,736",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+44,46,E,0,0,0,0,c75f9b6057,"720,736",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+44,46,S,0,0,0,0,c75f9b6057,"704,752",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+44,46,W,0,0,0,0,c75f9b6057,"704,736",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+52,47,N,0,0,0,0,c75f9b6057,"832,752",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+52,47,E,0,0,0,0,c75f9b6057,"848,752",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+52,47,S,0,0,0,0,c75f9b6057,"832,768",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+52,47,W,0,0,0,0,c75f9b6057,"832,752",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+60,47,N,13,13,13,13,f8e9813932,"960,752",wall pattern also at held mismatch,codes agree only,appearance unverified,compare first-person view,#146
+60,47,E,13,13,13,13,f8e9813932,"976,752",wall pattern also at held mismatch,codes agree only,appearance unverified,compare first-person view,#146
+60,47,S,13,13,13,13,f8e9813932,"960,768",wall pattern also at held mismatch,codes agree only,appearance unverified,compare first-person view,#146
+60,47,W,0,0,0,0,c75f9b6057,"960,752",common zero-face pattern,codes agree only,appearance unverified,compare first-person view,#146
+63,47,N,0,0,0,0,3fe851c9b4,"1008,752",zero-face near east edge,codes agree only,appearance unverified,compare first-person view,#146
+63,47,E,13,13,,,6835167a2f,"1024,752",clipped at map edge,outside,no neighbor,check map bounds,#12
+63,47,S,0,0,0,0,3fe851c9b4,"1008,768",zero-face near east edge,codes agree only,appearance unverified,compare first-person view,#146
+63,47,W,13,13,13,13,a403bb05d0,"1008,752",distinct 63 47 wall pattern,codes agree only,appearance unverified,compare first-person view,#146
