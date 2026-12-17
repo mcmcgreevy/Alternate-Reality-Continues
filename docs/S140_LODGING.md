@@ -1,6 +1,6 @@
-# S140 lodging rules for review
+# S140 lodging rules
 
-December 17. Research only. The player approved all four decisions on December 17, 2026. S141 owns implementation. S116 owns persistent fatigue, thresholds, penalties and recovery from those penalties.
+The player accepted S140 research at 15d2a43 on December 17, 2026. The player approved all four decisions on December 17, 2026. S141 owns implementation. S116 owns persistent fatigue, thresholds, penalties and recovery from those penalties.
 
 ## Evidence
 
