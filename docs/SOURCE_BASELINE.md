@@ -1,5 +1,7 @@
 # Canonical source baseline
 
+December 17, 2026. [S140 lodging contract](S140_LODGING.md) records the four approved decisions on pricing, atomic booking, bounded hourly recovery and elapsed sleep timing. Retain Kroah's Lazy Griffin factor despite the executable discrepancy. S116 owns fatigue stages and penalties. S141 remains uncommitted.
+
 ## December 14 S115 playtest adaptation
 
 The user approved pausing hunger while Bloated in both chapters. This supersedes independent hunger accumulation during bloating in the historical contract. See [Kroah metabolism](../assets/documentation/kroah-city-st-v2/characterMetabolism.html) and [acceptance checks](S115_ACCEPTANCE.md).
