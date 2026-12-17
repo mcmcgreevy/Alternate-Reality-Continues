@@ -1,5 +1,7 @@
 # F05 Arena duplicates, December 15
 
+Closed December 17, 2026. The player accepted S93 and S101 in PR #175. The [final sprint review](SPRINT_REVIEW_2026-12-10.md) supersedes earlier status notes.
+
 The player authorized investigation of all five and commitment where complete delivery fits by December 16. S05 supplied the [occurrences](s05/identity-inventory.csv). [Kroah's map remarks](../assets/documentation/kroah-city-st-v2/world.html) explicitly describe all five as inaccessible. Compare [ARX labels](S05_LOCATION_COMPARISON.md), [candidate cells](s05/candidate-st-cells.csv), [category dispatch](S05_CATEGORY_DISPATCH.md) and [service indices](S05_SERVICE_IDENTITIES.md). Coordinates start in the northwest. Keep every accessible namesake separate.
 
 ## Investigated first and held
@@ -20,7 +22,7 @@ S101 #135 covers (32,7–8), raw 86. Kroah identifies the inaccessible Physician
 
 For each story the supported outcome is no service. Every reachable adjacent approach has wall 13 in both maps. No guild event, transaction, reward or effect occurs. Preserve valid positions including existing interior coordinates on reload, with no geometry or schema migration. The generic feedback below is current remake behavior. Exact historical text and original interior serialization remain unknown. No guild economy or new scenario behavior is needed.
 
-Both stories fit because existing behavior passed before commitment. Allow 5–10 minutes per story for player checks, one shared correction and retest session, and reserve December 16 for acceptance, publication and sprint review. Reassess if a route or persistence defect emerges. Neither story is accepted yet.
+Both stories fit because existing behavior passed before commitment. Allow 5–10 minutes per story for player checks, one shared correction and retest session, and reserve December 16 for acceptance, publication and sprint review. Reassess if a route or persistence defect emerges. Both stories passed player acceptance on December 17.
 
 ## Player checks
 
