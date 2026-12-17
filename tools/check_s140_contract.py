@@ -1,4 +1,4 @@
-"""Executable S140 proposal, independent of game code and historical emulation."""
+"""Executable S140 contract, independent of game code and historical emulation."""
 import csv
 from pathlib import Path
 from copy import deepcopy
@@ -46,6 +46,12 @@ def check():
                  digestion=0, asleep=False)
     bed = rooms[1]
     original = deepcopy(start)
+    # Exercise the approved tariffs independently of candidate price differences.
+    for index, charge in [(11, 40), (50, 7), (52, 22)]:
+        guest = dict(start, money=charge)
+        assert stay(guest, rooms[index], 1, [255])['money'] == 0
+        short = dict(guest, money=charge - 1)
+        assert stay(short, rooms[index], 1, []) is short
     assert len(rooms) == 70 and bed['inn'] == 'Green Boar Inn'
     for hours in (1,12):
         result = stay(start, bed, hours, [255]*hours)
@@ -65,7 +71,7 @@ def check():
     assert (capped['hunger'], capped['thirst']) == (192,336)
     assert stay(dict(start,hp=31),bed,1,[0])['hp'] == 31
     assert start == original
-    print('S140 proposed transaction fixtures passed')
+    print('S140 transaction fixtures passed')
 
 
 if __name__ == '__main__':
