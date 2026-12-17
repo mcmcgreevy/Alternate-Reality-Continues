@@ -1,6 +1,6 @@
 # S137 City map review, rows 40–47
 
-December 17, 2026 · [#186](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/186) · Research ready for player acceptance
+December 17, 2026 · [#186](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/186) · Research accepted by the player December 17 at de74144
 
 All 512 source cells and 2,048 directed faces are in the [review ledger](S137_FACES.csv). The map supports the ordinary visible geometry on 1,870 faces. **One raw discrepancy remains held** at (34,46) west. No change to geometry, doors, saves or location behavior is proposed.
 
@@ -16,7 +16,7 @@ Verified match covers only the presence or absence of a visible divider. Side-sp
 
 ## What to review
 
-- **Green Boar.** (9,43) south has current 28 and candidate 3. (9,44) north has 3 in both. Both sample the same centered mark at pixel (144,704), hash `fabdd72ac0`. It also occurs at (22,41) south with 5 on both sides. The drawing cannot distinguish entry, return and concealment. A 33-step [map screen](../tools/check_s137.py) starting at (35,36) uses only source edges 0/3 and ends at (9,43) before the southward entrance. [S33 #67](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/67) must walk the route, examine the entrance and verify dispatch and return. No gameplay test was performed.
+- **Green Boar.** (9,43) south has current 28 and candidate 3. (9,44) north has 3 in both. Both sample the same centered mark at pixel (144,704), hash `fabdd72ac0`. It also occurs at (22,41) south with 5 on both sides. The drawing cannot distinguish entry, return and concealment. A 33-step [map screen](../tools/check_s137.py) starting at (35,36) uses only source edges 0/3 and ends at (9,43) before the southward entrance. [S33 #67](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/67) must walk the route, examine the entrance and verify dispatch and return. The subsequent [S141 preflight](SPRINT_2026-12-17.md) walked this route in the headless model. Player testing remains outstanding.
 - **Held wall.** (34,46) west and (33,46) east share the continuous line at (544,736), hash `f8e9813932`. The east face is 13 in both maps. The west face alone differs. [S131 #180](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/180) owns the west trace with east as a control. Keep both independent. The [earlier hold](S05_PRIORITY_PASSAGES.md) still applies.
 - **Other directional cases.** At (0,40) south the 0 side shares a partial line with (0,41) north 13. At (18,40) east the 5 side shares an offset mark with (19,40) west 13. Trace each approach before assigning changes to F05 #12. S127–130 have no held keys here. S110 #146 owns appearance. At (4,46) south a 3 faces reverse 13 on the Alpha Omega perimeter. S86 should trace that possible exit separately from the marked service entrance.
 - **Map limits.** At x=0 west, ten pixels are outside. At x=63 east, twenty are outside. The [movement check](../scripts/original_world.gd) requires a destination. Do not infer wraparound or invent an exterior strip.
