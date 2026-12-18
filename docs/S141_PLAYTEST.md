@@ -1,6 +1,6 @@
 # S141 Green Boar playtest
 
-December 18, 2026. Player acceptance pending. [Story #190](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/190) implements the [accepted lodging contract](S140_LODGING.md) at the [S137 approach](S137_REVIEW.md).
+December 18, 2026. Player playtest passed and S141 was accepted at ec255dc on December 18. [Story #190](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/190) implements the [accepted lodging contract](S140_LODGING.md) at the [S137 approach](S137_REVIEW.md).
 
 ## Player check
 

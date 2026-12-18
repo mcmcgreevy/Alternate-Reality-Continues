@@ -1,6 +1,6 @@
 # Canonical source baseline
 
-December 17, 2026. [S140 lodging contract](S140_LODGING.md) records the four approved decisions on pricing, atomic booking, bounded hourly recovery and elapsed sleep timing. Retain Kroah's Lazy Griffin factor despite the executable discrepancy. S116 owns fatigue stages and penalties. December 18 update. [S141](S141_PLAYTEST.md) uses an exterior counter at the Green Boar approach as a remake interface pending player acceptance. This does not establish historical entry or exit behavior.
+December 17, 2026. [S140 lodging contract](S140_LODGING.md) records the four approved decisions on pricing, atomic booking, bounded hourly recovery and elapsed sleep timing. Retain Kroah's Lazy Griffin factor despite the executable discrepancy. S116 owns fatigue stages and penalties. December 18 update. [S141](S141_PLAYTEST.md) uses an exterior counter at the Green Boar approach as a remake interface accepted December 18 after playtest. This does not establish historical entry or exit behavior.
 
 ## December 14 S115 playtest adaptation
 
