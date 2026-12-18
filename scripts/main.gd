@@ -2,6 +2,12 @@ extends Node2D
 ## Current-game input controller and immediate-mode HUD. World owns simulation state;
 ## OriginalView renders it, and TavernMusic owns the independent audio clock.
 const World = preload("res://scripts/original_world.gd")
+const Inn = preload("res://scripts/inn_lodging.gd")
+var inn_open := false
+var room_tier := 1
+var stay_hours := 2
+var pending_stay: Dictionary = {}
+var inn_message := ""
 const Music = preload("res://scripts/tavern_music.gd")
 const WeatherEffects = preload("res://scripts/weather_effects.gd")
 const FirstPerson = preload("res://scripts/original_view.gd")
@@ -84,7 +90,7 @@ func _process(delta: float) -> void:
 		queue_redraw()
 		return
 	rain_time = fmod(rain_time + delta, 60.0)
-	if application_focused and not show_chapters:
+	if application_focused and not show_chapters and not inn_open:
 		var elapsed: Dictionary = world.advance_movement_clock(delta)
 		if elapsed.ok:
 			advance_held_movement(delta, elapsed.walking_units)
@@ -111,7 +117,7 @@ func _input(event: InputEvent) -> void:
 
 ## The map is a live navigation aid, not a blocking menu. Tavern and modal screens block travel.
 func movement_allowed() -> bool:
-	return creation_stage.is_empty() and not (world.in_tavern() or show_chapters or show_brief or show_order or not order_id.is_empty())
+	return creation_stage.is_empty() and not inn_open and not (world.in_tavern() or show_chapters or show_brief or show_order or not order_id.is_empty())
 
 ## Translation begins a Speed-driven stride; turns remain discrete quarter turns.
 func perform_movement(key_code: int) -> bool:
@@ -163,6 +169,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	cancel_held_movement()
 	if not creation_stage.is_empty():
 		handle_creation_key(event)
+		queue_redraw()
+		return
+	if inn_open:
+		handle_inn_key(event.keycode)
 		queue_redraw()
 		return
 	if event.keycode == KEY_F2:
@@ -276,7 +286,16 @@ func _handle_key(event: InputEvent) -> void:
 			show_map = false
 			show_brief = false
 			show_order = false
-		KEY_E, KEY_ENTER: world.interact()
+		KEY_E, KEY_ENTER:
+			if Inn.at_counter(world):
+				inn_open = true
+				show_map = false
+				room_tier = 1
+				stay_hours = 2
+				inn_message = ""
+				pending_stay = {}
+			else:
+				world.interact()
 		KEY_SPACE:
 			world.wait_minutes()
 		KEY_C: show_chapters = not show_chapters
@@ -496,6 +515,10 @@ func _draw() -> void:
 	label_at("OBJECTIVE", 910, 535, 14, AMBER)
 	label_at("Explore. Return home.", 910, 563, 16)
 	label_at("COMPLETE — welcome home." if world.flags.returned else "Return to Tail of the Dog.", 910, 588, 13, TEAL if world.flags.returned else DIM)
+	if inn_open:
+		draw_inn()
+		label_at("Time pauses while you choose.   [F5] Save before booking    [F9] Load", 32, 642, 16, DIM)
+		return
 	label_at(world.journal, 32, 642, 16, TEAL)
 	if world.in_tavern():
 		var song_time_seconds: float = music.song_time()
@@ -554,7 +577,85 @@ func draw_tavern() -> void:
 		label_at("Welcome back. Your round trip is complete." if world.flags.returned else "First excursion: visit the Dungeon and return here.", 89, 493, 18, TEAL)
 		label_at("Food and drink are served here. Provisions go in your satchel.", 89, 522, 15, DIM)
 
+func handle_inn_key(code: int) -> void:
+	inn_message = ""
+	if code == KEY_F5:
+		inn_message = "Journey saved before booking." if world.save_game(journey_path) == OK else "Save failed."
+		return
+	if code == KEY_F9:
+		if world.load_game(journey_path):
+			inn_open = false
+			pending_stay = {}
+			music.set_tavern(world.in_tavern())
+		else:
+			inn_message = "No valid journey found."
+		return
+	if code == KEY_ESCAPE:
+		inn_open = false
+		pending_stay = {}
+		return
+	if pending_stay.is_empty():
+		match code:
+			KEY_UP, KEY_W: room_tier = posmod(room_tier - 1, Inn.ROOMS.size())
+			KEY_DOWN, KEY_S: room_tier = (room_tier + 1) % Inn.ROOMS.size()
+			KEY_LEFT, KEY_A: stay_hours = maxi(1, stay_hours - 1)
+			KEY_RIGHT, KEY_D: stay_hours = mini(12, stay_hours + 1)
+			KEY_ENTER, KEY_KP_ENTER: pending_stay = Inn.quote(0, room_tier, stay_hours)
+		return
+	if code == KEY_N:
+		pending_stay = {}
+		inn_message = "Booking declined. No charge."
+	elif code == KEY_Y:
+		var result: Dictionary = world.book_stay(pending_stay)
+		var cost: int = pending_stay.copper
+		pending_stay = {}
+		if not result.ok:
+			inn_message = "Insufficient funds. No charge." if result.error == "insufficient_funds" else "Stay unavailable. No charge."
+			return
+		inn_open = false
+		var healed := 0
+		var restful := 0
+		for entry in result.trace:
+			if entry.kind == "sleep":
+				healed += entry.healed
+				if entry.restful: restful += 1
+		world.journal = "Green Boar Inn  /  Slept %d h  /  %d restful  /  +%d HP  /  Paid %d copper" % [stay_hours, restful, healed, cost]
+
+func draw_inn() -> void:
+	draw_style_box(box(Color("101b1c"), Color("ae905e")), Rect2(24, 116, 854, 480))
+	label_at("GREEN BOAR INN", 54, 161, 27, AMBER)
+	label_at("LODGING    /    %d copper available" % world.wallet_copper(), 514, 158, 16, TEAL)
+	draw_line(Vector2(54, 180), Vector2(848, 180), Color("45605a"))
+	label_at("ROOM", 66, 209, 14, DIM)
+	label_at("COPPER", 330, 209, 14, DIM)
+	label_at("REST", 420, 209, 14, DIM)
+	for tier in range(Inn.ROOMS.size()):
+		var y := 237 + 30 * tier
+		var offer := Inn.quote(0, tier, stay_hours)
+		var tint := AMBER if room_tier == tier else INK
+		if tier == room_tier:
+			draw_rect(Rect2(54, y - 21, 445, 28), Color("294740"))
+		label_at(Inn.ROOMS[tier], 66, y, 16, tint)
+		label_at(str(offer.copper), 330, y, 16, tint)
+		label_at("%d/256" % offer.threshold, 420, y, 14, tint)
+	draw_line(Vector2(515, 205), Vector2(515, 509), Color("45605a"))
+	label_at("LENGTH OF STAY", 544, 239, 14, DIM)
+	label_at("%d hour%s" % [stay_hours, "" if stay_hours == 1 else "s"], 544, 278, 28, TEAL)
+	label_at("One charge for up to 12 hours", 544, 310, 16, INK)
+	label_at("Each restful hour restores", 544, 352, 16, DIM)
+	label_at("up to 6 missing HP.", 544, 376, 16, DIM)
+	var price: int = Inn.quote(0, room_tier, stay_hours).copper
+	label_at("Total   %d copper" % price, 544, 435, 21, AMBER)
+	if not pending_stay.is_empty():
+		label_at("Pay and sleep?", 544, 480, 20, INK)
+	label_at(inn_message, 54, 542, 16, AMBER)
+	var prompt := "Up/down  Room      Left/right  Hours      Enter  Review      Esc  Leave"
+	if not pending_stay.is_empty():
+		prompt = "[Y] Pay and sleep       [N] Decline       [Esc] Leave"
+	label_at(prompt, 54, 577, 17, TEAL)
+
 func context_action() -> String:
+	if Inn.at_counter(world): return "GREEN BOAR INN"
 	return world.action_text()
 
 ## Cache pathfinding until position, chapter, return objective or tour destination changes.

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Explicit S30 integration boundary. Callers route elapsed time through this
 ## adapter once; it does not also subscribe to the world's clock signal.
+const Inn = preload("res://scripts/inn_lodging.gd")
 const Clock = preload("res://scripts/game_clock.gd")
 const RandomStream = preload("res://scripts/journey_random.gd")
 var _world: RefCounted
@@ -49,7 +50,23 @@ func advance_purchase(item: Dictionary) -> Dictionary:
 	preview.restore(_world.game_clock.snapshot())
 	return _advance(preview, preview.advance_game_microseconds(int(item.minutes) * Clock.GAME_MICROSECONDS_PER_MINUTE), item)
 
-func _advance(preview: RefCounted, interval: Dictionary, purchase: Dictionary = {}) -> Dictionary:
+## A booking is synchronous. A smaller segment bound allows partition replay
+## without exposing a partially paid or partially slept journey.
+func advance_stay(offer: Dictionary, segment_limit_us: int = Inn.HOUR_US) -> Dictionary:
+	var binding := _validate_binding()
+	if not binding.ok: return binding
+	if segment_limit_us <= 0 or not Inn.at_counter(_world) or _world.metabolism.state.rate_context.asleep:
+		return {"ok": false, "error": "unavailable"}
+	if offer.is_empty() or offer != Inn.quote(0, offer.get("tier"), offer.get("hours")):
+		return {"ok": false, "error": "invalid_quote"}
+	if _world.wallet_copper() < offer.copper:
+		return {"ok": false, "error": "insufficient_funds"}
+	var preview = Clock.new()
+	preview.restore(_world.game_clock.snapshot())
+	return _advance(preview, preview.advance_game_microseconds(offer.hours * Inn.HOUR_US), {}, offer, segment_limit_us)
+
+func _advance(preview: RefCounted, interval: Dictionary, purchase: Dictionary = {},
+		stay: Dictionary = {}, segment_limit_us: int = Clock.MAX_GAME_MICROSECONDS) -> Dictionary:
 	if not interval.ok:
 		return interval
 	var metabolism = _world.metabolism.fork()
@@ -65,8 +82,16 @@ func _advance(preview: RefCounted, interval: Dictionary, purchase: Dictionary = 
 	for entry in trace:
 		if entry.kind == "action": entry["owned_speed_penalty"] = metabolism.penalty("speed")
 	var remaining_game_microseconds: int = interval.elapsed_game_microseconds
+	var sleeping := not stay.is_empty()
+	var until_recovery_us := Inn.HOUR_US
+	var elapsed_hours := 0
+	if sleeping:
+		metabolism.state.rate_context.asleep = true
 	while remaining_game_microseconds > 0:
 		var segment_game_microseconds: int = mini(remaining_game_microseconds, metabolism.state.tick_remaining_game_microseconds)
+		if sleeping:
+			segment_game_microseconds = mini(segment_game_microseconds, mini(until_recovery_us, segment_limit_us))
+			until_recovery_us -= segment_game_microseconds
 		var result: Dictionary = effects._run(effects._now_game_microseconds + segment_game_microseconds)
 		if not result.ok: return result
 		for entry in result.trace:
@@ -78,9 +103,21 @@ func _advance(preview: RefCounted, interval: Dictionary, purchase: Dictionary = 
 			metabolism.tick(random_stream)
 			trace.append({"kind": "metabolism", "at": effects._now_game_microseconds,
 				"bonus": effects._character.get("speed_bonus", 0), "owned_speed_penalty": metabolism.penalty("speed")})
+		# At ties, effects and the complete needs tick consume their draws first.
+		if sleeping and until_recovery_us == 0:
+			elapsed_hours += 1
+			trace.append(Inn.recover(effects._character, random_stream, stay, elapsed_hours, effects._now_game_microseconds))
+			until_recovery_us = Inn.HOUR_US
+	if sleeping:
+		metabolism.state.rate_context.asleep = false
 	var provisions: Dictionary = _world.provisions.duplicate(true)
 	var balance: int = _world.wallet_copper()
-	if not purchase.is_empty():
+	if sleeping:
+		balance -= stay.copper
+		# An unusual legacy wallet can exceed the gold field after conversion.
+		if balance / 100 > Clock.MAX_GAME_MICROSECONDS:
+			return {"ok": false, "error": "wallet_overflow"}
+	elif not purchase.is_empty():
 		if balance < purchase.copper: return {"ok": false, "error": "insufficient_funds"}
 		balance -= int(purchase.copper)
 		for key in ["food", "water"]:
@@ -95,7 +132,9 @@ func _advance(preview: RefCounted, interval: Dictionary, purchase: Dictionary = 
 	_runtime._commit(effects)
 	_world.metabolism = metabolism
 	_world.gameplay_random = random_stream
-	if not purchase.is_empty():
+	if sleeping:
+		_world.character.hp = effects._character.hp
+	if sleeping or not purchase.is_empty():
 		_world.provisions = provisions
 		_world.character.gold = int(balance / 100)
 		_world.character.silver = int((balance % 100) / 10)
