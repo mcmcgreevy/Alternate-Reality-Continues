@@ -428,6 +428,11 @@ func advance_time(elapsed_minutes: int) -> bool:
 		return false
 	return advance_game_microseconds(elapsed_minutes * GameClock.GAME_MICROSECONDS_PER_MINUTE).ok
 
+func book_stay(offer: Dictionary) -> Dictionary:
+	if not _bind_effect_clock():
+		return {"ok": false, "error": "clock_busy"}
+	return EffectClock.new(self, journey_effects.runtime).advance_stay(offer)
+
 func wallet_copper() -> int:
 	return int(character.gold) * 100 + int(character.silver) * 10 + int(character.copper)
 

@@ -1,5 +1,9 @@
 # Code guide
 
+## S141 inn lodging
+
+[InnLodging](../scripts/inn_lodging.gd) owns the pilot approach, integer tariffs and hourly recovery. Main pauses the world while choosing and retains an unsaved quote. OriginalWorld.book_stay hands the selection to [EffectClockAdapter](../scripts/effect_clock_adapter.gd), which rechecks access, terms and funds. Its detached simulation stops at both existing metabolism deadlines and elapsed sleep hours. Effects run first, then needs and their draws, then healing and the S116 recovery record. Commit the wallet and HP with the awake journey before notifying observers. No UI state or pending stay crosses a save boundary. See [S141 checks](S141_PLAYTEST.md).
+
 ## December 14 S115 playtest adaptation
 
 The user approved pausing hunger while Bloated in both chapters. This supersedes independent hunger accumulation during bloating in the historical contract. See [Kroah metabolism](../assets/documentation/kroah-city-st-v2/characterMetabolism.html) and [acceptance checks](S115_ACCEPTANCE.md).
