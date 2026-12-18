@@ -103,7 +103,7 @@ func run():
 	legacy_file.store_string(JSON.stringify(legacy, "", true, true))
 	legacy_file.close()
 	check(w.load_game(SAVE) and w.book_stay(bed).ok and w.save_game(SAVE) == OK, "Legacy booking")
-	check(w.load_game(SAVE) and w.save_snapshot().version == 10 and w.wallet_copper() == 0 and w.character.hp == 16, "Migrated wake")
+	check(w.load_game(SAVE) and w.save_snapshot().version == 11 and w.wallet_copper() == 0 and w.character.hp == 16, "Migrated wake")
 	w = guest()
 	w.character.gold = Clock.MAX_GAME_MICROSECONDS
 	w.character.silver = 20

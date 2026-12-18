@@ -106,7 +106,9 @@ func _advance(preview: RefCounted, interval: Dictionary, purchase: Dictionary = 
 		# At ties, effects and the complete needs tick consume their draws first.
 		if sleeping and until_recovery_us == 0:
 			elapsed_hours += 1
-			trace.append(Inn.recover(effects._character, random_stream, stay, elapsed_hours, effects._now_game_microseconds))
+			var recovery := Inn.recover(effects._character, random_stream, stay, elapsed_hours, effects._now_game_microseconds)
+			metabolism.recover_sleep(recovery.requested_fatigue_reduction)
+			trace.append(recovery)
 			until_recovery_us = Inn.HOUR_US
 	if sleeping:
 		metabolism.state.rate_context.asleep = false

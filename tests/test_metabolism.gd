@@ -67,7 +67,7 @@ func _initialize() -> void:
 	for asleep in [false, true]:
 		for hot in [false, true]:
 			var model = Metabolism.new()
-			model.state.rate_context = {"asleep": asleep, "hot": hot}
+			model.state.rate_context = {"asleep": asleep, "hot": hot, "burdened": false}
 			model.tick(Bytes.new([]))
 			check(model.state.hunger_raw == (64 if asleep else 128), "Sleep hunger rate")
 			check(model.state.thirst_raw == (64 if asleep else 128) + (20 if hot else 0), "Additive hot/sleep thirst rate")
@@ -173,7 +173,7 @@ func _initialize() -> void:
 	var loaded = World.new()
 	whole = configured_world()
 	whole.advance_game_microseconds(17*M+31)
-	check(whole.save_game(SAVE) == OK and loaded.load_game(SAVE), "Version-10 save/load")
+	check(whole.save_game(SAVE) == OK and loaded.load_game(SAVE), "Current save/load")
 	check(Effects.same_saved_value(whole.save_snapshot(), loaded.save_snapshot()), "Every current field round trips")
 	whole.advance_game_microseconds(31*M); loaded.advance_game_microseconds(31*M)
 	check(Effects.same_saved_value(whole.save_snapshot(), loaded.save_snapshot()), "Restored phase, penalties and stream continue identically")

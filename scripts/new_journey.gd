@@ -11,7 +11,7 @@ static func create(character_name: String, rolls: Dictionary) -> Dictionary:
 	var character := {"name": character_name, "hp": rolls.hp, "max_hp": rolls.hp,
 		"speed": 13, "speed_revealed": false, "stat_display": {}, "alignment": 128,
 		"unnoticeability": 32, "treasure_finding": 0, "level": 0, "experience": 0,
-		"required_experience": 200, "stealth": 22, "fatigue": 0, "fatigue_rate": 0.5}
+		"required_experience": 200, "stealth": 22}
 	for stat in candidate.CharacterStats.PRIMARY:
 		if stat != "speed":
 			character[stat] = rolls[stat]
