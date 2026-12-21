@@ -22,6 +22,8 @@ Velocity counts only accepted, verified and published stories by the sprint cuto
 
 The in-progress sprint was sized after kickoff on December 17. S140 is 5 points for evidence reconciliation and integration contracts comparable to S125. S137 is 8 for 2,048 directional reviews plus cross-band verification. Opening total 13. S141 remains outside the baseline. December 17 snapshot at sizing had no scope changes or completions and 13 remaining. Log subsequent changes in the active sprint record.
 
+December 21 update. [Sprint 7 review draft](SPRINT_REVIEW_2026-12-17.md) records S141 and S116 at 8 each before promotion. Opening 13 + added 16 - removed 0 = 29. All 29 were published by Monday. Confirm the final cutoff on December 23. The [Sprint 8 shortlist](SPRINT_2026-12-24.md) remains outside delivered velocity.
+
 ## Retrospective series
 
 [Story ledger](SCRUM_STORY_POINTS.csv) uses GitHub close dates in Eastern time and the six sprint reviews through December 17. Estimates reflect documented scope, implementation, testing and rework, without timesheets. S05 belongs to City foundations despite early completion. S112 delivered a five-door subset but was retired, so the subset is acknowledged without awarding the parent points. Feature-level acceptance work such as F08 earns no second credit.
