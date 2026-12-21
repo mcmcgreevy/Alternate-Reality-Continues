@@ -578,7 +578,7 @@ func save_game(path: String = SAVE_PATH) -> Error:
 	return save_store.write(path, serialized)
 
 func save_snapshot() -> Dictionary:
-	return {"version": 10, "map_set": "original-route-1", "city_geometry_revision": CityGeometry.REVISION, "chapter": chapter,
+	return {"version": 11, "map_set": "original-route-1", "city_geometry_revision": CityGeometry.REVISION, "chapter": chapter,
 		"position": [position.x, position.y], "facing": facing, "character": character.duplicate(true),
 		"inventory": inventory.duplicate(true), "minutes": minutes, "flags": flags.duplicate(true), "doors": CityGeometry.normalized_doors(doors, false),
 		"needs": needs.duplicate(true), "provisions": provisions.duplicate(true), "weather_seed": weather_seed,
@@ -629,7 +629,7 @@ func _validated_save(input: Variant) -> Dictionary:
 
 	if not save_data is Dictionary or save_data.get("map_set") != "original-route-1":
 		return {}
-	if not CharacterStats.integer_value(save_data.get("version"), 10) or save_data.version < 3:
+	if not CharacterStats.integer_value(save_data.get("version"), 11) or save_data.version < 3:
 		return {}
 	if save_data.version >= 9:
 		if not CharacterStats.integer_value(save_data.get("city_geometry_revision"), CityGeometry.REVISION) or save_data.city_geometry_revision < 1:
@@ -661,7 +661,7 @@ func _validated_save(input: Variant) -> Dictionary:
 			return {}
 		for key in save_data[group]:
 			var value = save_data[group].get(key)
-			if group == "needs" and save_data.version == 10:
+			if group == "needs" and save_data.version >= 10:
 				if not CharacterStats.real_value(value, 255): return {}
 				continue
 			if not CharacterStats.integer_value(value, 9000000000000000):
@@ -679,8 +679,10 @@ func _validated_save(input: Variant) -> Dictionary:
 		return {}
 	save_data.character = stats_candidate.character
 	var saved_metabolism = Metabolism.new()
-	if save_data.version == 10:
-		if not saved_metabolism.restore(save_data.get("metabolism"), save_data.get("metabolism_legacy")): return {}
+	if save_data.version >= 10:
+		if save_data.version == 10:
+			if not saved_metabolism.migrate_v10(save_data): return {}
+		elif not saved_metabolism.restore(save_data.get("metabolism"), save_data.get("metabolism_legacy")): return {}
 		if not Metabolism.exact_keys(save_data.needs, ["hunger", "thirst"]): return {}
 		if save_data.needs != saved_metabolism.needs_view(): return {}
 		for field in Metabolism.SHADOWS:

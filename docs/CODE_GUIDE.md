@@ -1,5 +1,11 @@
 # Code guide
 
+## S116 fatigue and version 11 journeys
+
+[JourneyMetabolism](../scripts/journey_metabolism.gd) owns fixed-point fatigue and penalties in both chapters. The same quarter-hour phase governs all three needs. SOURCES orders shared RNG draws. The Hot and Burdened inputs are explicit setters for S119 and S120. Weather and carrying items alone do not turn them on. Speed stays hidden and its effective value drives piecewise movement. [Main](../scripts/main.gd) reads the stage without polling for penalties.
+
+[EffectClockAdapter](../scripts/effect_clock_adapter.gd) applies each accepted inn recovery to detached metabolism exactly once, after any simultaneous tick. The commit exposes an awake world. The version 11 journey stores metabolism version 2. Versions 3–9 use legacy migration and version 10 upgrades its validated needs and phase with migrate_v10. Only active fatigue is quantized. Historical character fatigue and rate remain inactive in metabolism_legacy.character_fields. Existing v10 needs provenance survives. Use [the S116 playtest](S116_PLAYTEST.md) and [approved evidence](S116_REFINEMENT.md) for verification.
+
 ## S141 inn lodging
 
 [InnLodging](../scripts/inn_lodging.gd) owns the pilot approach, integer tariffs and hourly recovery. Main pauses the world while choosing and retains an unsaved quote. OriginalWorld.book_stay hands the selection to [EffectClockAdapter](../scripts/effect_clock_adapter.gd), which rechecks access, terms and funds. Its detached simulation stops at both existing metabolism deadlines and elapsed sleep hours. Effects run first, then needs and their draws, then healing and the S116 recovery record. Commit the wallet and HP with the awake journey before notifying observers. No UI state or pending stay crosses a save boundary. See [S141 checks](S141_PLAYTEST.md).

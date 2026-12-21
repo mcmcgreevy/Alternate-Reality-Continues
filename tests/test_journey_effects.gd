@@ -39,7 +39,7 @@ func _initialize() -> void:
 	check(not world.activate_physical_speed().activated and world.journey_effects.save_payload() == expected and world.character.speed_bonus == 5, "Repeat activation neither stacks nor refreshes")
 	check(world.save_game(SAVE) == OK, "Save active effect at minute ten")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
-	check(data.version == 10 and data.effects.version == 1, "Versioned effect save format")
+	check(data.version == 11 and data.effects.version == 1, "Versioned effect save format")
 	var loaded = World.new()
 	check(loaded.load_game(SAVE), "Load active effect")
 	check(loaded.physical_speed_remaining_game_microseconds() == 20 * M and loaded.character.speed_bonus == 5, "Reload retains twenty minutes and one grant")

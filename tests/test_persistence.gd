@@ -91,7 +91,7 @@ func _initialize() -> void:
 		bad[key] = null
 		write_data(bad)
 		check(not loaded.load_game(BAD) and state(loaded) == before, "Null field rejects atomically: " + key)
-	for mutation in [{"position": [4294967335,34]}, {"position": [1e100,34]}, {"version": true}, {"version": 11}, {"chapter": []}, {"provisions": {"food":1e100,"water":0}}, {"needs":{"hunger":0,"thirst":0,"extra":"bad"}}, {"flags":{"visited_dungeon":false,"returned":false,"extra":12}}, {"inventory":[123]}, {"doors":{"city:39,34:0":12}}, {"facing":1e100}]:
+	for mutation in [{"position": [4294967335,34]}, {"position": [1e100,34]}, {"version": true}, {"version": 12}, {"chapter": []}, {"provisions": {"food":1e100,"water":0}}, {"needs":{"hunger":0,"thirst":0,"extra":"bad"}}, {"flags":{"visited_dungeon":false,"returned":false,"extra":12}}, {"inventory":[123]}, {"doors":{"city:39,34:0":12}}, {"facing":1e100}]:
 		var bad: Dictionary = data.duplicate(true)
 		bad.merge(mutation, true)
 		write_data(bad)

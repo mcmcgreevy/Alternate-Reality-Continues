@@ -505,7 +505,9 @@ func _draw() -> void:
 	if world.stat_snapshot("charisma").ok:
 		label_at("CHR %d   INT %d   WIS %d   SKL %d" % [world.stat_snapshot("charisma").displayed, world.stat_snapshot("intelligence").displayed, world.stat_snapshot("wisdom").displayed, world.stat_snapshot("skill").displayed], 910, 265, 11, DIM)
 	label_at(world.wallet_text(), 910, 287, 13, AMBER)
-	label_at(world.needs_text(), 910, 311, 14, TEAL)
+	label_at(world.needs_text(), 910, 309, 14, TEAL)
+	var fatigue: String = world.metabolism.fatigue_text()
+	label_at("Fatigue   " + fatigue, 910, 331, 14, TEAL if fatigue == "Rested" else AMBER)
 	panel(Rect2(896, 347, 232, 251))
 	label_at("SATCHEL", 910, 379, 15, AMBER)
 	for i in range(world.inventory.size()):
