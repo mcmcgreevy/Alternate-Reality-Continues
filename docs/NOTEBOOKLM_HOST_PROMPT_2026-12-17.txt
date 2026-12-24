@@ -1,0 +1,7 @@
+Create a conversational six-to-eight-minute Audio Overview for people interested in Alternate Reality who may never have played it. Use only the Sprint 7 stakeholder readout. Open by asking whether you would spend your last two silver coins on two hours of sleep.
+
+Have one host follow the traveler through declining, accepting, waking and reloading. Let the other ask why a rested traveler still has only sixteen health out of thirty. Explain the difference between lifting a fatigue penalty and healing an injury.
+
+Rewind to the blocked entrance. Why couldn’t thousands of map checks settle which side of one door worked? Explain the street counter and the limits of the pilot. Use the Lazy Griffin discrepancy briefly to distinguish historical evidence from decisions made for this project. Keep the two inns and their prices distinct.
+
+Finish with the two planned research stories, two playable additions and zero carryover. Explain that publication meant integration into the main codebase. Return to the opening choice and let listeners decide. Avoid invented dialogue, claims of a public launch, future sprint promises, issue numbers and URLs.

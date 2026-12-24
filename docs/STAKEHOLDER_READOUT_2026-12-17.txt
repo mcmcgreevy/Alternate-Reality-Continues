@@ -1,0 +1,33 @@
+Alternate Reality — The Way Back
+Sprint 7 stakeholder review | December 17–23, 2026
+Closeout recorded December 24
+
+WHAT ARE TWO HOURS OF SLEEP WORTH?
+
+At the Green Boar Inn, a weary traveler has ten health points out of thirty and two silver coins. A bed for two hours costs exactly what’s left in the traveler’s pocket. Would you take it?
+
+The player tried both answers. Declining left the money untouched. Accepting spent the two coins once. Two game hours later, the traveler woke up in the same place, facing the same way. Health rose from ten to sixteen. Strength climbed from thirteen to fifteen as the fatigue penalty lifted. The display changed from Weary to Rested.
+
+Then came the most revealing part of the test. The player saved and reloaded. The coins were still gone, the recovery still counted, and the inn didn’t collect a second payment. The traveler was rested and still injured. That difference matters when deciding what to do next.
+
+WHICH SIDE OF THE DOOR?
+
+Before anyone could try that choice, the team had to figure out how to reach the inn. The map showed the same symbol looking south from the street and north from the other side. A route to the building looked promising until a walk through the game exposed a blocked entrance.
+
+The team examined 512 City squares from four directions each. In 1,870 views the visible divider matched the reference. That answers a question about appearance. Can you walk through it? That takes a different test. Another 161 views remained unresolved, 16 were clipped, and one was set aside for a separate investigation.
+
+The player approved a practical solution for this one inn. Approach the Green Boar from the street and use an exterior counter. The building stays closed. The project made no changes to the map’s walls or passages.
+
+HOW MUCH OF THE ORIGINAL GAME DO WE KNOW?
+
+The team checked seventy lodging prices against documentation for the Atari ST version of The City. One example shows why judgment was necessary. For a bed at the Lazy Griffin, a calculation from recovered code suggested 31 copper. The reference listed 40. The team kept 40 and documented the disagreement. The Lazy Griffin was a research example. Only the Green Boar offers the new playable stay.
+
+The player also approved how to handle an interrupted booking. The game treats payment, elapsed time and recovery as one transaction. If it fails, all three roll back together. Saves capture the traveler before or after the stay. Those safeguards are choices for this project.
+
+WHAT CHANGED DURING THE WEEK?
+
+The original two stories asked how lodging should work and what the surrounding map could tell us. Both were completed. Two more stories added the playable booking and connected sleep to lasting fatigue and recovery. Both player tests passed. All four stories reached the main codebase by Monday, December 21. That is the project’s publication milestone. There was no public release as part of this sprint.
+
+The team finished 13 points of opening work and 16 points added during the week, for 29 total and zero carried over. Points describe relative effort. One successful week gives little basis for promising the same volume next time.
+
+The most useful lesson came from the street outside the Green Boar. For the next location, walk up to the door before estimating what it will take to open it.
