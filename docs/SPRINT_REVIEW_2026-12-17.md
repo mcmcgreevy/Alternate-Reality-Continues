@@ -1,16 +1,10 @@
-# Sprint 7 review · Wednesday, December 23
+# Sprint 7 review · December 17–23, 2026
 
-**Draft as of Monday, December 21.** Sprint window December 17–23, 2026, Eastern time. The original goal was met. The team established the lodging rules and reviewed every directed face in the City band containing the Green Boar approach. Two additions turned the research into a playable stay with persistent fatigue recovery. All four stories were accepted and merged into main. The sprint remains open until review.
+**Closed December 24 against the December 23 Eastern cutoff. Goal met.** All four stories were accepted and merged into main by December 21. Both player walkthroughs passed. No carryover, late completions or outstanding sprint blockers.
 
-## Meeting plan · 25 minutes
+A weary traveler can now spend the last two silver coins on a bed at the Green Boar, wake stronger and reload without paying twice. The opening goal covered lodging rules and the surrounding map. The two additions connected that research to a playable stay.
 
-| Minutes | Topic | Outcome |
-| --- | --- | --- |
-| 0–3 | Confirm goal, cutoff and project status | Record any changes since Monday |
-| 3–10 | Demonstrate the Green Boar stay | Verify the player-visible outcome and reload |
-| 10–15 | Inspect the map evidence | Distinguish visible geometry from unresolved access |
-| 15–19 | Review scope changes and delivery | Confirm points, open risks and follow-ups |
-| 19–25 | Decide the next goal | Confirm holiday capacity, review slots and a smaller alternative |
+[NotebookLM source](STAKEHOLDER_READOUT_2026-12-17.txt) · [Audio Overview instructions](NOTEBOOKLM_HOST_PROMPT_2026-12-17.txt)
 
 ## Demonstrate the result
 
@@ -47,16 +41,14 @@ Opening scope delivered **13/13**. Added scope delivered **16/16**. Removed 0. T
 | Dec 19 | 0 | 0 | 0 | 8 |
 | Dec 20 | 0 | 0 | 0 | 8 |
 | Dec 21 | 0 | 0 | S116 (8) | 0 |
-| Dec 22 | | | | |
-| Dec 23 | | | | |
+| Dec 22 | 0 | 0 | 0 | 0 |
+| Dec 23 | 0 | 0 | 0 | 0 |
 
-The prior regular sprint delivered 26 by cutoff and 30 including late closeout. Compare 29 with 26 only if Wednesday confirms the Monday total. Two regular observations and a change in sizing practice provide limited forecasting evidence. Keep elapsed effort and review availability separate from points.
+The prior regular sprint delivered 26 by cutoff and 30 including late closeout. This sprint delivered three more points by cutoff. Two regular observations and a change in sizing practice provide limited forecasting evidence. Keep elapsed effort and review availability separate from points.
 
-## Discussion and closeout
+## Lessons and follow-up
 
 - Keep the practice of testing the approach before committing a location. The map route alone missed a blocked entrance. Include opposite-side differences when forecasting map review.
 - Track S33 final location acceptance, S142 jobs, S119 warmth and S120 burden separately. Some scene tests reported resource cleanup warnings at exit. No parent feature is being closed.
-- Decide whether to pursue the [Arena boundary and street evidence](SPRINT_2026-12-24.md) if 38 hours are available, or take the smaller option. Two one-hour evidence reviews are available by December 29. Confirm dates. Approval to review fallback choices leaves the actual rules open.
-- On Wednesday reconcile the final two days with GitHub, verify main and any reopened work, record blockers, goal outcome and final velocity in [metrics](SCRUM_METRICS.md), and capture feedback and owners. Record closeout only after the review.
-
-**Review date, feedback, decisions and owners** — pending the meeting.
+- Apply the same approach test when Arena research resumes. The December 23 planning decision deferred that work. No Arena behavior was approved or implemented here.
+- GitHub showed all four stories Done at closeout. [Metrics](SCRUM_METRICS.md) count the planning and sizing changes separately from story delivery. The December 22–23 rows were reconciled at closeout.
