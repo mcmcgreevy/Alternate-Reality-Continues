@@ -38,3 +38,13 @@ December 21 update. [Sprint 7 review draft](SPRINT_REVIEW_2026-12-17.md) records
 | December 10–16 | 26 | 30 |
 
 Prior planning windows overlapped and the transition was short. Historical burndowns subtract cumulative closed points from final scope. They cannot reconstruct daily changes in commitments or progress inside open stories. The December 10–16 sprint is the first regular Thursday–Wednesday observation.
+
+## December 24–30 · Sprint 8
+
+[Final review](SPRINT_REVIEW_2026-12-24.md) · [Daily record](SPRINT_2026-12-24.md)
+
+| Opening | Added | Removed | Done by cutoff | Including closeout | Remaining |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 25 | 0 | 0 | 25 | 25 | 0 |
+
+All ten music preparation stories were sized before kickoff. Credit the first two briefs once. No additional points for recording or exports. The daily series was reconstructed at closeout.
