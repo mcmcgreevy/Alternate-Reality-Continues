@@ -1,5 +1,7 @@
 # S128 · Four City approaches
 
+**Accepted December 31, 2026.** Michael reported that the playtest passed. Closeout checks reproduced the approved response on all four approaches and the original S127 approach. All 14 directed faces matched the evidence table, and the ten inner fixtures retained their existing door behavior. The three candidate discrepancies remain documented below.
+
 December 31, 2026. Michael approved the S127 message at the four exterior walls. Run [Play-S128.cmd](../Play-S128.cmd), choose 1–4 and press L. Press E and then W. Each should show “The Arena is not accessible yet.” The traveler stays on the same square with the same heading. Repeat for each checkpoint. The launcher replaces only the isolated S128 save.
 
 ## Directional evidence
