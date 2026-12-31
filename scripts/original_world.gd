@@ -7,6 +7,15 @@ const UNSUPPORTED_DOOR_CODES := [8, 9, 10, 11, 12]
 const TAVERN_POSITION := Vector2i(39, 34)
 const TAVERN_CELLS := [Vector2i(39, 33), TAVERN_POSITION]
 const LOST_OASIS_POSITION := Vector2i(20, 1)
+# Match the attempted direction, including backward travel. The four street
+# approaches share the scenario boundary's feedback only, never its dispatch.
+const ARENA_APPROACHES := {
+	Vector2i(25, 8): Vector2i.LEFT,
+	Vector2i(16, 1): Vector2i.DOWN,
+	Vector2i(5, 7): Vector2i.RIGHT,
+	Vector2i(5, 8): Vector2i.RIGHT,
+	Vector2i(16, 13): Vector2i.UP,
+}
 const SAVE_PATH := "user://original_route.json"
 var maps: Dictionary = {}
 var route: Dictionary
@@ -263,10 +272,8 @@ func advance_travel(real_seconds: float, walking_units: float = -1.0) -> bool:
 	_move_to_next_cell(completed_direction, false)
 	return true
 
-## Only this City face leads to the scenario boundary. Other Arena approaches
-## share the wall code but have separate access rules.
 func _arena_unavailable(direction_index: int) -> bool:
-	if chapter != "city" or position != Vector2i(25, 8) or DIRECTIONS[direction_index] != Vector2i.LEFT:
+	if chapter != "city" or ARENA_APPROACHES.get(position) != DIRECTIONS[direction_index]:
 		return false
 	journal = "The Arena is not accessible yet."
 	return true
