@@ -80,7 +80,7 @@ def assess(k, image):
             'examination and visibility', 'compare pre-examination views', '#146')
 
 
-def review_row(y, image_labels, classify):
+def review_row(y, image_labels, classify, *, movement_labels=runtime_labels):
     rows = []
     for k, special in screen(y):
         x, y, d = k
@@ -97,7 +97,7 @@ def review_row(y, image_labels, classify):
         rows.append(dict(x=x, y=y, direction=d, historical=ledger[k]['raw_edge'],
                          prior=ledger[k]['audit_status'], current=a, candidate=b,
                          reverse_current=c, reverse_candidate=e, boundary=boundary,
-                         strip_hash=signature, image=image, runtime=runtime_labels[a],
+                         strip_hash=signature, image=image, runtime=movement_labels[a],
                          exception=int(special), claim=claim, limitation=limit, impact=impact,
                          next=follow, owner=owner))
     return rows
