@@ -1,5 +1,9 @@
 # Code guide
 
+## S127 Arena feedback
+
+[OriginalWorld](../scripts/original_world.gd) shares the [City Arena message](S127_ARENA.md) between interaction and movement. Movement checks the attempted direction so backing toward the Arena gets the same response. No route, save or door changes.
+
 ## S116 fatigue and version 11 journeys
 
 [JourneyMetabolism](../scripts/journey_metabolism.gd) owns fixed-point fatigue and penalties in both chapters. The same quarter-hour phase governs all three needs. SOURCES orders shared RNG draws. The Hot and Burdened inputs are explicit setters for S119 and S120. Weather and carrying items alone do not turn them on. Speed stays hidden and its effective value drives piecewise movement. [Main](../scripts/main.gd) reads the stage without polling for penalties.
