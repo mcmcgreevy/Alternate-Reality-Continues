@@ -19,7 +19,8 @@ boot = b''.join(sectors[i] for i in range(43, 51))
 assert sha256(boot).hexdigest() == '64e86317334eea5f6b63afbddc89443fd6453c69c2a80891afe9328c4da906c6'
 
 
-def check(x, heading, command, speed, slot):
+def check(x, heading, command, speed, slot, *, y=8, destination=(24, 8)):
+    reverse_fixture = (x, y) == (24, 8)
     cpu = Uc(UC_ARCH_M68K, UC_MODE_BIG_ENDIAN)
     cpu.ctl_set_cpu_model(reg.UC_CPU_M68K_M68000)
     cpu.mem_map(0, 0x100000)
@@ -71,14 +72,19 @@ def check(x, heading, command, speed, slot):
         run(0x1d6, 0x1f6, LOADER)
         run(0x246, 0x25e)
         assert read(0x1830, 24) == saved
-        assert read(-0x253e) == (0x3300 if x == 25 else 0x2e06)
+        assert read(-0x253e) == (0x2e06 if reverse_fixture else 0x3300)
 
     write(0x1830, heading)
     write(0x1832, x)
-    write(0x1834, 8)
-    write(0x1838, 0 if x == 25 else 35)
-    write(0x183a, 17)
-    write(0x1846, 0 if x == 25 else 6, 1)
+    write(0x1834, y)
+    # Start at the last fractional unit before the attempted crossing.
+    dx, dy = destination[0] - x, destination[1] - y
+    if reverse_fixture:
+        dx, dy = 1, 0
+    assert abs(dx) + abs(dy) == 1
+    write(0x1838, 17 if not dx else (35 if dx > 0 else 0))
+    write(0x183a, 17 if not dy else (35 if dy > 0 else 0))
+    write(0x1846, 6 if reverse_fixture else 0, 1)
     write(0x184a, slot, 1)
     write(0x2c2, command, 1)
     write(0x18ab, speed, 1)
@@ -87,13 +93,13 @@ def check(x, heading, command, speed, slot):
     if slot < 8:
         record_roundtrip()
     before = read(0x1830, 12)
-    if x == 24:
+    if reverse_fixture:
         category(0xfc2, 0x8248)
         assert read(0x1832) == 24 and read(0x1830) == heading
         return
 
     run(0xfc2, 0x10c2)
-    assert read(0x1832) == 24 and read(0x1830) == heading
+    assert (read(0x1832), read(0x1834)) == destination and read(0x1830) == heading
     assert read(-0x253e) == 0x2e06
     assert read(0x183c, 10) == before & ((1 << 80) - 1)
     # Omit marker display and screen refresh. Execute City leave.

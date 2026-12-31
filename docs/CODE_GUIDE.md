@@ -1,6 +1,8 @@
 # Code guide
 
-## S127 Arena feedback
+## S127 and S128 Arena feedback
+
+The City-only `ARENA_APPROACHES` table pairs each exterior cell with its blocked direction. [S128](S128_ARENA.md) adds four street approaches without changing the ten interior-facing or return door checks.
 
 [OriginalWorld](../scripts/original_world.gd) shares the [City Arena message](S127_ARENA.md) between interaction and movement. Movement checks the attempted direction so backing toward the Arena gets the same response. No route, save or door changes.
 

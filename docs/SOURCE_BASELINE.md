@@ -1,5 +1,7 @@
 # Canonical source baseline
 
+December 31, 2026. Michael extended the S127 message to [four S128 exterior approaches](S128_ARENA.md). This is a City feedback choice. Candidate marker 51/type 0 remains distinct from scenario marker 46/type 6.
+
 December 31, 2026. [S127](S127_ARENA.md) records Michael's City-only adaptation. Replace the Arena disk request with “The Arena is not accessible yet.” No chapter transfer or save migration.
 
 December 18, 2026. The player approved [S116 fatigue](S116_REFINEMENT.md) in both chapters. Use 41/73/97 stage transitions, exact 0–255 saturation with fractional carry, awake-only severe checks after hunger and thirst, isolated capped penalties and version 11 migration. The candidate clarifies overlapping endpoints. Saturation and legacy preservation are remake choices.
