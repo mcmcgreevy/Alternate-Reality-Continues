@@ -263,9 +263,17 @@ func advance_travel(real_seconds: float, walking_units: float = -1.0) -> bool:
 	_move_to_next_cell(completed_direction, false)
 	return true
 
+## Only this City face leads to the scenario boundary. Other Arena approaches
+## share the wall code but have separate access rules.
+func _arena_unavailable(direction_index: int) -> bool:
+	if chapter != "city" or position != Vector2i(25, 8) or DIRECTIONS[direction_index] != Vector2i.LEFT:
+		return false
+	journal = "The Arena is not accessible yet."
+	return true
+
 func can_move(direction: Vector2i) -> bool:
 	var direction_index := DIRECTIONS.find(direction)
-	if direction_index == -1:
+	if direction_index == -1 or _arena_unavailable(direction_index):
 		return false
 	var boundary_code := edge(position, direction_index)
 	if not has_cell(position + direction):
@@ -322,6 +330,8 @@ func step_destination(entry: Vector2i) -> Vector2i:
 	return entry
 
 func interact() -> void:
+	if _arena_unavailable(facing):
+		return
 	if position == Vector2i(49, 3) and (chapter == "dungeon" or facing == 1):
 		chapter = "dungeon" if chapter == "city" else "city"
 		facing = 3 if chapter == "dungeon" else 2
