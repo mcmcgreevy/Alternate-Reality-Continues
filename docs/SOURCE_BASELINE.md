@@ -1,5 +1,7 @@
 # Canonical source baseline
 
+January 1, 2027. Michael approved [S129 Palace feedback](S129_PALACE.md) at the two City exterior approaches. The shared Palace message is a remake choice. Keep historical dispatch distinct and preserve access and saves.
+
 December 31, 2026. Michael extended the S127 message to [four S128 exterior approaches](S128_ARENA.md). This is a City feedback choice. Candidate marker 51/type 0 remains distinct from scenario marker 46/type 6.
 
 December 31, 2026. [S127](S127_ARENA.md) records Michael's City-only adaptation. Replace the Arena disk request with “The Arena is not accessible yet.” No chapter transfer or save migration.

@@ -2,7 +2,9 @@
 
 January 1, 2027 · [#178](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/178) · Evidence review
 
-**Recommendation for Michael.** Accept the directional findings and keep current access unchanged. The gate street and Palace entrance have different dispatch paths. No new Palace message, automatic relocation, interior, service or save migration is proposed. This is research only.
+**January 1 player decision.** Michael requested Arena-style feedback at the Palace. Both reachable exterior approaches show “The Palace is not accessible yet.” Access, interior doors and saves remain unchanged. This feedback is a remake adaptation. The historical gate street and Palace entrance have different dispatch paths.
+
+Run [Play-S129.cmd](../Play-S129.cmd) separately for checkpoints 1 and 2. Press L to load, E to examine and W to attempt entry. Both actions should show the Palace message without moving the traveler. The launcher replaces only the isolated S129 test save.
 
 ## Four source directions
 
@@ -32,7 +34,7 @@ For selectable slots the probe copies a 510-byte character payload through the r
 
 The [isolated Godot check](../tools/check_s129.gd) uses the current City map. These cases describe the existing remake and form the regression baseline for future decisions.
 
-1. Walk from the Floating Gate to (59,16) in 46 steps or (52,22) in 31. Face south or east respectively. Attempt, examine, attempt again. Movement reports “Stone blocks your way.” Examination reports “No mechanism here is ready to use.” No opening, movement, clock charge or transfer. Position, facing and saved state stay unchanged. The directly seeded reverse at (59,17) north is also blocked.
+1. Walk from the Floating Gate to (59,16) in 46 steps or (52,22) in 31. Face south or east respectively. Examine and attempt entry, including backing toward the barrier. Each reports “The Palace is not accessible yet.” No opening, movement, clock charge or transfer. Position, facing and saved state stay unchanged. The directly seeded reverse at (59,17) north retains its ordinary blocked response.
 2. Seed (53,22) facing east. A closed step fails. Examine opens the door in place. Save, reload and step east to (54,22). The remake stays in the City. Turn west, examine and return to (53,22). This is fixture behavior only.
 3. Repeat from (53,22) west. After opening and reloading, the step reaches (52,22) facing west. Turning east and examining does not permit re-entry. Preserve that directionality.
 4. No guide route from the Floating Gate reaches (53,22), (54,22), (59,17) or (61,21). Direct saves at each cell retain all four headings without forced movement in both current and synthetic geometry revision 4 fixtures. Compare position, heading, chapter, doors, flags, minutes, fraction and clock. First load normalizes numeric JSON types and character defaults. The remake has no separate persisted previous-position field.

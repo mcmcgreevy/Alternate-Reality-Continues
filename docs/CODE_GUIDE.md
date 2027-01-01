@@ -1,5 +1,7 @@
 # Code guide
 
+[S129 Palace feedback](S129_PALACE.md) uses the same City direction check as the Arena. The separate PALACE_APPROACHES table targets the exterior only. Both examination and attempted travel call _report_closed_approach.
+
 ## S127 and S128 Arena feedback
 
 The City-only `ARENA_APPROACHES` table pairs each exterior cell with its blocked direction. [S128](S128_ARENA.md) adds four street approaches without changing the ten interior-facing or return door checks.

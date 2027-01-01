@@ -3,6 +3,7 @@ extends SceneTree
 const World = preload("res://scripts/original_world.gd")
 const GATE = Vector2i(53,22)
 const START = Vector2i(35,36)
+const MESSAGE = "The Palace is not accessible yet."
 
 func reload_checkpoint(world, old_geometry := false):
 	var path := "user://s129.json"
@@ -52,8 +53,22 @@ func exercise(face: Vector3i, expected_code: int) -> bool:
 	if loaded.step() or before != JSON.stringify(loaded.save_snapshot()):
 		return false
 	print("closed attempt ", loaded.journal)
+	var exterior := expected_code in [37, 38]
+	if (loaded.journal == MESSAGE) != exterior:
+		return false
+	loaded.journal = ""
 	loaded.interact()
 	print("examine ", loaded.journal)
+	if (loaded.journal == MESSAGE) != exterior:
+		return false
+	if exterior:
+		if JSON.stringify(loaded.save_snapshot()) != before or reload_checkpoint(loaded) == null:
+			return false
+		loaded.facing = (face.z + 2) % 4
+		loaded.journal = ""
+		if loaded.begin_travel(World.DIRECTIONS[face.z]) or loaded.journal != MESSAGE:
+			return false
+		loaded.facing = face.z
 	if expected_code != 3:
 		return not loaded.step() and JSON.stringify(loaded.save_snapshot()) == before and reload_checkpoint(loaded) != null
 	if not loaded.door_open(target, face.z) or loaded.position != target or loaded.facing != face.z:
