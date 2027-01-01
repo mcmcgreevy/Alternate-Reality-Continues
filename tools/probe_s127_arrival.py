@@ -19,8 +19,14 @@ boot = b''.join(sectors[i] for i in range(43, 51))
 assert sha256(boot).hexdigest() == '64e86317334eea5f6b63afbddc89443fd6453c69c2a80891afe9328c4da906c6'
 
 
-def check(x, heading, command, speed, slot, *, y=8, destination=(24, 8)):
+def check(x, heading, command, speed, slot, *, y=8, destination=(24, 8),
+          source_cell=None, target_cell=0x2e06, blocked=False):
+    # Cell words combine the marker byte and the category byte. A street
+    # bearing a scenario marker must still take the ordinary City path.
     reverse_fixture = (x, y) == (24, 8)
+    if source_cell is None:
+        source_cell = 0x2e06 if reverse_fixture else 0x3300
+    blocked = blocked or reverse_fixture
     cpu = Uc(UC_ARCH_M68K, UC_MODE_BIG_ENDIAN)
     cpu.ctl_set_cpu_model(reg.UC_CPU_M68K_M68000)
     cpu.mem_map(0, 0x100000)
@@ -51,7 +57,7 @@ def check(x, heading, command, speed, slot, *, y=8, destination=(24, 8)):
         run(start, None)
         assert read(0xf30) == selector, hex(read(0xf30))
 
-    def record_roundtrip():
+    def record_roundtrip(expected_cell):
         # Exercise both record arguments and resident copy loops. Substitute
         # a clean payload buffer for physical media, without touching any save.
         saved = read(0x1830, 24)
@@ -72,7 +78,7 @@ def check(x, heading, command, speed, slot, *, y=8, destination=(24, 8)):
         run(0x1d6, 0x1f6, LOADER)
         run(0x246, 0x25e)
         assert read(0x1830, 24) == saved
-        assert read(-0x253e) == (0x2e06 if reverse_fixture else 0x3300)
+        assert read(-0x253e) == expected_cell
 
     write(0x1830, heading)
     write(0x1832, x)
@@ -84,39 +90,51 @@ def check(x, heading, command, speed, slot, *, y=8, destination=(24, 8)):
     assert abs(dx) + abs(dy) == 1
     write(0x1838, 17 if not dx else (35 if dx > 0 else 0))
     write(0x183a, 17 if not dy else (35 if dy > 0 else 0))
-    write(0x1846, 6 if reverse_fixture else 0, 1)
+    write(0x1846, source_cell & 31, 1)
     write(0x184a, slot, 1)
     write(0x2c2, command, 1)
     write(0x18ab, speed, 1)
     run(0x2098, 0x20b2)
     run(0x1150, 0x11a2)
+    assert read(-0x253e) == source_cell
     if slot < 8:
-        record_roundtrip()
+        record_roundtrip(source_cell)
     before = read(0x1830, 12)
-    if reverse_fixture:
+    if blocked:
         category(0xfc2, 0x8248)
-        assert read(0x1832) == 24 and read(0x1830) == heading
+        assert (read(0x1832), read(0x1834), read(0x1830)) == (x,y,heading)
         return
 
     run(0xfc2, 0x10c2)
     assert (read(0x1832), read(0x1834)) == destination and read(0x1830) == heading
-    assert read(-0x253e) == 0x2e06
+    assert read(-0x253e) == target_cell
     assert read(0x183c, 10) == before & ((1 << 80) - 1)
+    if target_cell & 31 == 0:
+        category(0x10c6, 0x81b8)
+        assert read(-0x400c) == 0
+        if slot < 8:
+            record_roundtrip(target_cell)
+        return
+    assert target_cell in (0x2e06, 0x2f06, 0x3006)
+    arena = target_cell == 0x2e06
+    handler = 0xf0 if arena else 0xf6
+    request = 0x301 if arena else 0x501
+    disk_label = b'Arena' if arena else b'Palace'
     # Omit marker display and screen refresh. Execute City leave.
     category(0x10c6, 0x81be)
     run(0x2d8, 0x2e0, STREET)
     category(0x2bc, 0x8242)
     service(0xa, 0x42)
     category(0x2ca, 0x8248)
-    service(0x48, 0xf0)
+    service(0x48, handler)
     if slot == 9:
-        service(0xf0, 0xc2)
+        service(handler, 0xc2)
         service(0xca, 0xe0)
     else:
-        service(0xf0, 0x120)
+        service(handler, 0x120)
         for key in (0x20, 0x1b):
             # Supply a failed sector read at the hardware boundary.
-            assert cpu.reg_read(reg.UC_M68K_REG_D0) & 0xffff == 0x301
+            assert cpu.reg_read(reg.UC_M68K_REG_D0) & 0xffff == request
             run(0x824, 0x84e, RESIDENT)
             cpu.reg_write(reg.UC_M68K_REG_D0, 1)
             run(0x852, 0x790, RESIDENT)
@@ -124,23 +142,23 @@ def check(x, heading, command, speed, slot, *, y=8, destination=(24, 8)):
             service(0x124, 0x13a)
             run(0xa8a, 0xad8, RESIDENT)
             assert read(-0x4004, 1) == 1
-            assert bytes(cpu.mem_read(RESIDENT + 0xd8c + read(-0x4002), 5)) == b'Arena'
+            assert bytes(cpu.mem_read(RESIDENT + 0xd8c + read(-0x4002), len(disk_label))) == disk_label
             cpu.reg_write(reg.UC_M68K_REG_D0, key)
             run(0xae0, 0xb02, RESIDENT)
             run(0xb06, 0xb0c, RESIDENT)
             service(0x13e, 0x120 if key == 0x20 else 0xe0)
-    assert read(-0x400c) == 0x301
+    assert read(-0x400c) == request
     # $8098 is the fourth entry at module05 base $86.
     assert MODULE[0xe2:0xe4].hex() == '8098'
     run(int.from_bytes(CITY[8:10], 'big'), 0x10c2)
-    assert read(-0x253e) == 0x3300
+    assert read(-0x253e) == source_cell
     category(0x10c6, 0x824e)
     service(0x70, 0x82)
     service(0x86, 0x8a)
     category(0x2bc, 0x81b2)
     assert read(0x1830, 12) == before
     if slot < 8:
-        record_roundtrip()
+        record_roundtrip(source_cell)
     assert bytes(cpu.mem_read(BASE, len(CITY))) == CITY
 
 
