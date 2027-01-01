@@ -105,8 +105,18 @@ func _initialize():
 				return
 			if heading == (GATES[gate] + 2) % 4:
 				# Even an examined outer edge cannot lead outside the City map.
+				var message := "The Wilderness is not accessible yet."
+				var snapshot := JSON.stringify(fixture.save_snapshot())
 				fixture.interact()
-				if fixture.step() or fixture.position != gate or fixture.chapter != "city":
+				if fixture.journal != message or JSON.stringify(fixture.save_snapshot()) != snapshot:
+					quit(1)
+					return
+				fixture.journal = ""
+				if fixture.step() or fixture.journal != message or JSON.stringify(fixture.save_snapshot()) != snapshot:
+					quit(1)
+					return
+				fixture.journal = ""
+				if fixture.begin_travel(World.DIRECTIONS[heading]) or fixture.journal != message or fixture.is_travelling():
 					quit(1)
 					return
 	print("S130 routes, directional openings and reloads passed")

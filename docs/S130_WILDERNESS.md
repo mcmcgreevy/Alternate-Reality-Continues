@@ -1,8 +1,10 @@
 # S130 · Wilderness gates
 
-January 1, 2027 · [#179](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/179) · Evidence review
+January 1, 2027 · [#179](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/179) · Player review
 
-**Recommendation.** Preserve the current map and access rules pending a player decision on the gate experience. The candidate requests Wilderness disk 1 on arrival from either side or the City street. Refusal returns to the source of that exact movement. A local exit test alone cannot show that the traveler ever gains control inside the gate.
+**Remake decision.** Michael requested the same inaccessible-area feedback as the Arena and Palace. Examining or attempting to cross any of the three outward Wilderness barriers displays “The Wilderness is not accessible yet.” The traveler remains on the gate cell. Existing City routes and saves are preserved.
+
+**Historical evidence.** The candidate requests Wilderness disk 1 on arrival from either side or the City street. Refusal returns to the source of that exact movement. A local exit test alone cannot show that the traveler ever gains control inside the gate.
 
 ## Seven held directions
 
@@ -46,7 +48,9 @@ The [isolated Godot check](../tools/check_s130.gd) walks every approach from the
 3. **Exit.** Face the City direction listed above. A step fails until E opens the gate-side door. Reload and cross. The reverse street door retains its own state. At the Southern Gate this differs from candidate local code 0. Facing away from the City and attempting to leave the map cannot activate a chapter.
 4. **Persistence.** Save before entry, after examination, at arrival and on return. Check position, heading, chapter, flags, doors and clock. Load all four headings at each gate with current and synthetic geometry revision 4 saves. Existing saves on a gate must retain a usable route back to the City. There is no independent persisted previous-position field in the remake.
 
-**Decision boundary.** Retain present access for this research story. Each gate owner must resolve any future refusal wording, elapsed time, approach versus gate-cell placement and legacy exit policy. A message that prevents stepping onto the gate would remove existing movement. Do not infer permission for this from the Arena or Palace decisions. Recheck all nine approaches, older saves and the [one-way integration risks](S05_ONE_WAY_INTEGRATION.md) before any geometry change. No game code, map or save schema was changed.
+**Playtest.** Run `Play-S130.cmd` for each checkpoint. Press L to load, then E to examine and W to attempt travel. Expect the Wilderness notice for both actions. Turn around, examine and walk back into the City. The launcher isolates its saves.
+
+The gate stories retain geometry and legacy exit decisions. Recheck all nine approaches, older saves and the [one-way integration risks](S05_ONE_WAY_INTEGRATION.md) before any geometry change.
 
 ## Reproduce
 

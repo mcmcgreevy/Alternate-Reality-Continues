@@ -1,5 +1,7 @@
 # Code guide
 
+[S130 Wilderness feedback](S130_WILDERNESS.md) uses WILDERNESS_BARRIERS in _report_closed_approach for the three outward gate faces. Routes onto the gate cells and back into the City keep their normal door checks.
+
 [S129 Palace feedback](S129_PALACE.md) uses the same City direction check as the Arena. The separate PALACE_APPROACHES table targets the exterior only. Both examination and attempted travel call _report_closed_approach.
 
 ## S127 and S128 Arena feedback

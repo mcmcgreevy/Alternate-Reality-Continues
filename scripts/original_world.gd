@@ -9,6 +9,12 @@ const TAVERN_CELLS := [Vector2i(39, 33), TAVERN_POSITION]
 const LOST_OASIS_POSITION := Vector2i(20, 1)
 # Match only exterior approaches by attempted direction, including backward
 # travel. Interior doors and other walls can share the same boundary codes.
+# The gate cells remain walkable. Only the outward faces lead to Wilderness.
+const WILDERNESS_BARRIERS := {
+	Vector2i(35, 0): Vector2i.UP,
+	Vector2i(0, 36): Vector2i.LEFT,
+	Vector2i(35, 63): Vector2i.DOWN,
+}
 const PALACE_APPROACHES := {
 	Vector2i(59, 16): Vector2i.DOWN,
 	Vector2i(52, 22): Vector2i.RIGHT,
@@ -280,7 +286,9 @@ func _report_closed_approach(direction_index: int) -> bool:
 	if chapter != "city":
 		return false
 	var direction: Vector2i = DIRECTIONS[direction_index]
-	if PALACE_APPROACHES.get(position) == direction:
+	if WILDERNESS_BARRIERS.get(position) == direction:
+		journal = "The Wilderness is not accessible yet."
+	elif PALACE_APPROACHES.get(position) == direction:
 		journal = "The Palace is not accessible yet."
 	elif ARENA_APPROACHES.get(position) == direction:
 		journal = "The Arena is not accessible yet."
