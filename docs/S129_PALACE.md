@@ -1,6 +1,8 @@
 # S129 · Palace and gate approaches
 
-January 1, 2027 · [#178](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/178) · Evidence review
+January 1, 2027 · [#178](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/178) · Playtest accepted
+
+Michael confirmed the Palace playtest passed January 1. Closeout checks reproduced both exterior messages, the existing inner gate behavior and isolated reloads. All 72 bounded S129 replays and the S127 and S128 regression checks passed.
 
 **January 1 player decision.** Michael requested Arena-style feedback at the Palace. Both reachable exterior approaches show “The Palace is not accessible yet.” Access, interior doors and saves remain unchanged. This feedback is a remake adaptation. The historical gate street and Palace entrance have different dispatch paths.
 
