@@ -132,16 +132,27 @@ def check(x, heading, command, speed, slot, *, y=8, destination=(24, 8),
         category(0x10c6, 0x827e)
         return
     if target_cell & 31 == 0:
-        category(0x10c6, 0x81b8)
+        if source_cell & 31 == 6:
+            # Injected gate exit. This tests movement only, not whether
+            # the scenario interface ever offers a movement command.
+            category(0x10c6, 0x824e)
+            service(0x70, 0x82)
+            service(0x86, 0x8a)
+            category(0x2bc, 0x81b2)
+        else:
+            category(0x10c6, 0x81b8)
         assert read(-0x400c) == 0
         if slot < 8:
             record_roundtrip(target_cell)
         return
-    assert target_cell in (0x2e06, 0x2f06, 0x3006)
-    arena = target_cell == 0x2e06
-    handler = 0xf0 if arena else 0xf6
-    request = 0x301 if arena else 0x501
-    disk_label = b'Arena' if arena else b'Palace'
+    if target_cell == 0x2e06:
+        handler, request, disk_label = 0xf0, 0x301, b'Arena'
+    elif target_cell in (0x2f06, 0x3006):
+        handler, request, disk_label = 0xf6, 0x501, b'Palace'
+    else:
+        # Only these three full cell words are verified gate targets.
+        assert target_cell in (0x4906, 0x4a46, 0x4b46)
+        handler, request, disk_label = 0x102, 0x401, b'Wilderness'
     # Omit marker display and screen refresh. Execute City leave.
     category(0x10c6, 0x81be)
     run(0x2d8, 0x2e0, STREET)

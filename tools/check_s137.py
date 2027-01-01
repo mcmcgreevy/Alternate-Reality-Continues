@@ -10,7 +10,7 @@ root = Path(__file__).resolve().parents[1]
 docs = root / "docs"
 
 
-def raster():
+def raster(row_count=770):
     png = (root / "assets/documentation/kroah-city-st-v2/Map.png").read_bytes()
     assert hashlib.sha256(png).hexdigest() == "6f90a1f6ad1da0dabb53b5242f3e112c52dc66f9d273fb684208ae732c8af835"
     pos = 8
@@ -25,7 +25,7 @@ def raster():
     # Reverse PNG scanline filters for this pinned 8-bit RGBA image.
     above = bytes(4096)
     lines = []
-    for start in range(0, 4097*770, 4097):
+    for start in range(0, 4097*row_count, 4097):
         mode = raw[start]
         line = bytearray(raw[start+1:start+4097])
         for i, value in enumerate(line):
