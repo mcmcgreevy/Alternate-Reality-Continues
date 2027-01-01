@@ -20,7 +20,7 @@ assert sha256(boot).hexdigest() == '64e86317334eea5f6b63afbddc89443fd6453c69c2a8
 
 
 def check(x, heading, command, speed, slot, *, y=8, destination=(24, 8),
-          source_cell=None, target_cell=0x2e06, blocked=False):
+          source_cell=None, target_cell=0x2e06, blocked=False, street_input=False):
     # Cell words combine the marker byte and the category byte. A street
     # bearing a scenario marker must still take the ordinary City path.
     reverse_fixture = (x, y) == (24, 8)
@@ -100,15 +100,37 @@ def check(x, heading, command, speed, slot, *, y=8, destination=(24, 8),
     if slot < 8:
         record_roundtrip(source_cell)
     before = read(0x1830, 12)
+    if street_input:
+        # Normalized movement command after input dispatch, sober status.
+        assert source_cell & 31 == 0
+        run(0x29a, 0x2d0, STREET)
+        assert STREET_CODE[0x2d2:0x2d4] == bytes.fromhex('8092')
+        assert read(0x2c2, 1) == command
     if blocked:
-        category(0xfc2, 0x8248)
+        category(0xfc2, 0x81b8 + 24 * (source_cell & 31))
         assert (read(0x1832), read(0x1834), read(0x1830)) == (x,y,heading)
+        assert read(0x183c, 10) == before & ((1 << 80) - 1)
         return
 
     run(0xfc2, 0x10c2)
     assert (read(0x1832), read(0x1834)) == destination and read(0x1830) == heading
     assert read(-0x253e) == target_cell
     assert read(0x183c, 10) == before & ((1 << 80) - 1)
+    if target_cell == 0x3808:
+        # S131: verify the actual index selected, stopping before guild services.
+        guild = SOURCE.with_name('module-15.bin').read_bytes()
+        assert sha256(guild).hexdigest() == '6c2c2738fe15eb862f92adf6df7c65da95d877a81a4a78d71c883aabdb8b8cbb'
+        category(0x10c6, 0x81be)
+        run(0x2d8, 0x2e0, STREET)
+        category(0x2bc, 0x8272)
+        cpu.mem_write(SPECIAL, guild)
+        run(0xa, 0x36, SPECIAL)
+        assert read(0x1938) == 1 and read(0x1936) == 2
+        return
+    if source_cell & 31 == 8:
+        # Injected reverse movement only. No claim that the guild offers it.
+        category(0x10c6, 0x827e)
+        return
     if target_cell & 31 == 0:
         category(0x10c6, 0x81b8)
         assert read(-0x400c) == 0

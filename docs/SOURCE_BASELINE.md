@@ -1,5 +1,7 @@
 # Canonical source baseline
 
+January 1, 2027. [S131](S131_CONCEALED.md) reconciles the marker 56 attribution with Kroah's Blue Wizards' Guild entry. The candidate crosses three code-6 approaches without a separate examination in the tested path. The current west shortcut at (34,46) conflicts with candidate code 13. [S153](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/214) owns disposition and save review. No gameplay decision is implied.
+
 January 1, 2027. Michael approved [S129 Palace feedback](S129_PALACE.md) at the two City exterior approaches. The shared Palace message is a remake choice. Keep historical dispatch distinct and preserve access and saves.
 
 December 31, 2026. Michael extended the S127 message to [four S128 exterior approaches](S128_ARENA.md). This is a City feedback choice. Candidate marker 51/type 0 remains distinct from scenario marker 46/type 6.

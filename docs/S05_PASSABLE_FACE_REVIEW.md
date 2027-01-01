@@ -16,7 +16,9 @@ Do not apply a whole-cell replacement: these cells mix different directions, and
 
 ## Three wall/colonnade differences
 
-Current5/candidate6 appears at (27,7) west, (26,9) east and (17,16) east. The first two have opposite candidate14; this matches the established shared-colonnade artwork with different blocking sides. The third leads to marker56/type8 (Thieves' Guild) and has opposite candidate5. Its canonical crop includes a door-like boundary but does not prove identical appearance from both sides.
+Current5/candidate6 appears at (27,7) west, (26,9) east and (17,16) east. The first two have opposite candidate14, consistent with shared colonnade artwork and different blocking sides. The third leads to marker56/type8 (Blue Wizards' Guild) and has opposite candidate5. Its canonical crop includes a door-like boundary but does not prove identical appearance from both sides.
+
+January 1, 2027. [S131](S131_CONCEALED.md) corrects the original Thieves' Guild attribution using Kroah's marker table. No source bytes or identities were changed.
 
 Current closed5 is wall-like; candidate6 uses colonnade artwork. Both are below the inspected candidate movement threshold, but the remake requires examination of current5. Keep appearance, approach behavior and guild activation separate.
 
