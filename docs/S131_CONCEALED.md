@@ -1,8 +1,10 @@
 # S131 · Concealed approaches and asymmetric wall
 
-January 1, 2027 · [#180](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/180) · Player evidence review
+January 1, 2027 · [#180](https://github.com/mcmcgreevy/Alternate-Reality-Continues/issues/180) · Accepted by Michael
 
-**Recommendation.** Accept the four directional findings. Keep gameplay unchanged for this research story. The two colonnade approaches are one-way in both movement models. The guild entrance selects the Blue Wizards’ Guild in the candidate. The west shortcut is the only crossing that the remake permits and the tested candidate blocks.
+Michael accepted all four findings on January 1. The two colonnade approaches are one-way in both movement models. The guild entrance selects the Blue Wizards’ Guild in the candidate. Of the four approaches, only the west shortcut permits crossing in the remake while blocking it in the tested candidate. Gameplay remains unchanged pending the separate S153 decision.
+
+Closeout verification passed all 48 movement replays, eight local face checks, isolated Godot passage and reload checks, and the detached detour test.
 
 ## Four original holds
 
